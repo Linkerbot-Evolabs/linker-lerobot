@@ -1,26 +1,12 @@
 # Linker LeRobot
 
-**用机械臂与灵巧手的示范数据，训练并部署 π0.5 动作策略。**
+**面向机械臂与灵巧手的数据采集、模型训练与部署工具。**
 
-[English](README.md) · [示例入口](examples/README.md) · [文档导航](docs/README.md)
+[English](README.md)
 
-Linker LeRobot 把浏览器数采工作台接到一个 π0.5 动作学生上。采集时记录相机视角、关节顺序、单位和动作定义；训练和部署时用同一份硬件契约核对数据、模型与目标站点。
+Linker LeRobot 在 [Hugging Face LeRobot](https://github.com/huggingface/lerobot) 上扩展了机械臂与灵巧手控制、Pico / 手柄遥操作和浏览器工作台，支持示范采集、数据处理、策略训练与部署。
 
-## 从示范到策略
-
-1. **检查流程。** [安装 core 环境](#安装)，用 [mock 工作台](#体验工作台)检查录制与导出流程。模拟数据不能代替真实任务示范。
-2. **训练基线。** [采集并校验](docs/tutorials/01-setup-and-deploy.md#8-校验训练集)与目标设备匹配的 LeRobot v3 数据，在独立的[模型环境](docs/tutorials/01-setup-and-deploy.md#9-模型训练)准备学生权重和 tokenizer。先用 `pi05`，设置 `RTC_DELAY=0`，关闭 RECAP。
-3. **验收学生。** 用留出的观测离线重载检查点。到目标站点后，核对硬件契约，先做[只读 shadow 推理](docs/tutorials/01-setup-and-deploy.md#115-只读检查与-shadow)，再验证实际动作。记录每次尝试，包括失败和人工接管。
-
-| 可选机制                                            | 训练                                                                                                                                                                               | 部署                                                                                                   |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| [SLA 空间监督](docs/technical/sla-pi05.md)          | `sla_pi05` 给同一个学生增加空间损失。另行取得教师源码与权重，[缓存教师特征](examples/training/cache_sla.py)，再[离线训练](examples/training/train_sla.sh)，默认关闭 RTC 和 RECAP。 | 检查点会加载投影头参数，动作采样时不执行投影头和教师。                                                 |
-| [RTC 延迟补偿](docs/technical/train-rtc.md)         | 前缀训练保留干净动作前缀，只在后缀计算损失。                                                                                                                                       | RPC 支持无需前缀训练的 `guided` 和要求 `rtc_training_max_delay > 0` 的 `trained`。本地推理不启用 RTC。 |
-| [RECAP 优势条件](docs/tutorials/04-recap-dagger.md) | 用完整任务结果、接管标记和价值模型生成逐帧优势标签。                                                                                                                               | 启用 RECAP 的检查点会自动在提示中加入正优势条件，动作推理无需运行价值模型。                            |
-
-按[消融对照说明](examples/training/ablations.md)使用[汇总脚本](examples/training/summarize_ablations.py)：在同一任务、同一数据上比较基线、只加 SLA、只加 RTC、只加 RECAP，另做同配方 SLA 系数 0 与 0.5 的配对对照。这里没有发布受控真机实验的成功率。
-
-**验证范围。** 软件测试覆盖配置、mock 流程和部分模型路径。真实模型仍需用匹配的数据和权重单独离线验收。shadow 读取实时传感器但不下发动作，任务效果要在具体站点上实测。仓库保留 [Hugging Face LeRobot 0.6.1](docs/development/upstream.md) 的其他策略，不承诺它们已在 Linker 硬件上通过验收。
+框架基于 **LeRobot 0.6.1**，并保留 Linker 的采集、训练与部署扩展。上游基线与集成变更见[上游差异说明](docs/development/upstream.md)。Python 发行包名为 `linker-lerobot`，导入命名空间为 `lerobot` 和 `linker_lerobot`。
 
 ## 架构
 
@@ -28,22 +14,58 @@ Linker LeRobot 把浏览器数采工作台接到一个 π0.5 动作学生上。�
 
 架构图自下而上依次为硬件层与设备驱动、ROS 2 接入边界、采集工作台、模型训练和推理部署。绿色模块为 Linker 集成，蓝色模块为 LeRobot 基础，硬件层包含 Linker ETG 高精度电磁追踪手套。数据集携带图像、状态/动作、统计量和硬件契约；DAgger 采集还记录任务结果和接管帧，供 π0.5 RECAP 训练使用。导出的任务模型保留预处理配置、统计量和硬件契约，用于在同一站点校验和执行。带人工接管的策略 rollout 回流到 DAgger 采集。模块边界与扩展点见[开发者指南](docs/development/README.md)。
 
+## 最新动态
+
+- [2026/12] 🎉 预告：**仿真平台**即将开放。仿真环境将支持 Pico / 手柄 / 键盘数据采集、数据处理、模型部署等真机功能，代码将另行发布。
+- [2026/12] 🔥 新增基于 π0.5 的 **SLA（Spatial-Language-Action）策略**，支持通过冻结的三维视觉模型学习空间特征，并可同时启用 RTC 动作前缀训练和 RECAP 优势条件训练。[策略与训练指南 →](docs/technical/sla-pi05.md)
+- [2026/11] 🎉 **Linker ETG 高精度电磁追踪手套**已上线。戴上手套摆出手姿，即可录入自定义手势原语。手套 SDK 需向厂商获取。[功能介绍 →](#linker-etg-高精度电磁追踪手套) · [手套教程 →](docs/tutorials/03-data-glove.md)
+- [2026/11] 🔥 **网页端采集 DAgger 数据**：设备配置页勾选 **外部策略控制** 后，会话自动发现已就绪的模型权重和预处理配置；遥操与录制页可录制 Pico 示教，也可开启策略 rollout，rollout 中按住 Grip 即人工接管，逐帧记录接管标记供 RECAP 训练。[采集流程 →](#π05-recap-与-dagger-数采)
+- [2026/11] 🔥 **Pico 按键自定义会话操作**：遥操与录制界面的开始录制、结束录制并判定成功 / 失败、废弃本轮采集、双臂恢复初始位姿、策略 rollout 开 / 停均可绑定到 Pico 控制器按键，戴着头显即可完成整条录制。[Pico 配置 →](docs/tutorials/02-web-data-collection.md#52-pico-映射-pico)
+- [2026/11] 🔥 新增 **π0.5 RECAP**：支持价值学习、优势条件训练、策略执行与人工接管，以及完整 episode 数据集导出。[原理与使用 →](docs/tutorials/04-recap-dagger.md)
+- [2026/12] 🎉 Linker LeRobot v0.3.0 首个公开源码版本，基于 LeRobot 0.6.1。新增机械臂与灵巧手控制、手势原语、Pico / 手柄遥操作、Web 数采工作台、原生 π0.5 训练与部署，以及本轮公开源码修复。
+- [2026/11] 🔥 原生 π0.5 PyTorch 精度对齐结果：**95/95** 项前向检查、**35/35** 项局部梯度检查、**32/32** 个 BF16 采样案例逐位一致；与 OpenPI JAX 对照 1,000 次更新，训练 loss RMSE 为 **1.31 × 10⁻⁴**。[报告 →](docs/technical/pi05-alignment.md)
+- [2026/10] 🔥 π0.5 支持 LeRobot RTC 训练与部署：训练对前缀动作不加噪、随机化前缀长度，并只在剩余动作上计算 loss；部署复用已执行前缀并补偿延迟。[训练 →](docs/technical/train-rtc.md) · [部署 →](docs/technical/train-rtc.md#4-部署时的-delay-选择)
+- [2026/10] 🔥 硬件契约从采集、训练、导出贯穿到部署，按站点校验关节定义、手型配置与状态/动作维度。[模型训练 →](docs/tutorials/01-setup-and-deploy.md#9-模型训练)
+- [2026/09] 🔥 浏览器数采工作台覆盖 **Setup 配置 → Record 采集 → Review 审查 → Process 处理 → Export 导出**，支持自定义多关键帧手势、Episode 审查及 HDF5 / LeRobot v2.1 / Hugging Face Hub 导出。[指南 →](docs/tutorials/02-web-data-collection.md)
+
 ## 核心特性
 
+Linker LeRobot 保留 LeRobot 的模型、数据集与训练栈，并补齐 Linker 机械臂与灵巧手所需的硬件接入、数采、训练和部署层。
+
+- **原生 π0.5 精度对齐**：在 LeRobot PyTorch 实现中对齐 OpenPI JAX，覆盖算子、梯度、采样与 action expert 稠密训练。[结果与配置 →](docs/technical/pi05-alignment.md)
+- **SLA 策略训练**将动作流匹配与中间层视觉特征的空间损失结合。启用 RTC 时，策略接收随机长度的无噪声动作前缀，只在剩余动作上计算动作损失。RECAP 使用正负优势标签作为动作预测的条件。[训练指南 →](docs/technical/sla-pi05.md)
+- **π0.5 RECAP 训练**：从任务结果学习价值函数，生成优势标签，再用标签训练动作策略；训练数据可在工作台以 DAgger 方式采集。[使用指南 →](docs/tutorials/04-recap-dagger.md)
 - **网页端 DAgger 数采**：在同一会话中切换策略 rollout 与 Pico 人工接管，记录接管帧与任务结果。[采集流程 →](#π05-recap-与-dagger-数采)
 - **无需数据手套的手势原语数采**：通过命名手势、按键及受支持的进度控制协调多个手指，采集关节级灵巧手示范。
 - **Pico VR 与手柄遥操作**：通过控制器的空间运动完成单臂或双臂数采，也可用普通手柄控制单侧机械臂与灵巧手；录制、结果判定、恢复初始位姿和策略 rollout 都可绑定到 Pico 按键。
 - **Linker ETG 高精度电磁追踪手套**：用手套摆出手姿，实时写入自定义手势原语的关键帧。[功能介绍 →](#linker-etg-高精度电磁追踪手套) · [使用教程 →](docs/tutorials/03-data-glove.md)
 - **Web 数采工作台**：在同一流程中完成设备配置、episode 录制、数据审查、处理与 LeRobot 数据集导出。
 - **匹配硬件的训练配置**：将采集数据中的关节定义、手型配置、状态与动作维度带入训练和 checkpoint。
+- **面向同一站点的部署**：支持本地或 RPC 推理、RTC 动作执行与硬件兼容性检查，通过 mock 预设支持无设备开发。
 
 ### 原生 π0.5 精度对齐
 
-以下数据全部来自**早期 LeRobot 0.4.2 环境**。当前 0.6.1 基线尚未完成同规模 GPU 与 JAX 复验。这些指标衡量实现差异，不是机器人任务成功率。
+以下结果在早期 LeRobot 0.4.2 验证环境中测得。
 
 - **算子与梯度对齐。** 在 LeRobot 原生 PyTorch 路径中对齐 OpenPI JAX 的精度边界和计算过程，FP32 与 BF16 各通过 **95/95 项前向检查**和 **35/35 项局部梯度检查**。[实现细节 →](docs/technical/pi05-alignment.md#实现改进)
 - **完整采样链路对齐。** 在 32 个固定案例的十步去噪采样中，BF16 最终动作 **32/32 逐位一致**，共 **51,200 个元素**；FP32 最大绝对误差为 **8.8513 × 10⁻⁶**。[精度结果与容差 →](docs/technical/pi05-alignment.md#固定参考的精度结果)
 - **原生 LeRobot 稠密训练对照。** 对 **4.30 亿个 action expert 可训练参数**进行 **1,000 次更新**，与 OpenPI JAX 的训练损失 RMSE 为 **1.31 × 10⁻⁴**。[训练协议与曲线 →](docs/technical/pi05-alignment.md#动作专家的稠密训练)
+
+逐元素比较使用以下绝对与相对容差，其中 $`y_i`$ 表示一个输出元素：
+
+```math
+\left|y_i^{\mathrm{native}} - y_i^{\mathrm{JAX}}\right|
+\leq \mathrm{atol} + \mathrm{rtol}\,\left|y_i^{\mathrm{JAX}}\right|,
+\qquad \forall i
+```
+
+训练损失曲线的误差按 $`T = 1{,}000`$ 次更新计算，其中 $`L_t`$ 表示第 $`t`$ 次更新的损失：
+
+```math
+\mathrm{RMSE}_{\mathrm{loss}}
+= \sqrt{\frac{1}{T}\sum_{t=1}^{T}
+\left(L_t^{\mathrm{native}} - L_t^{\mathrm{JAX}}\right)^2}
+```
 
 [使用配置 →](docs/technical/pi05-alignment.md#使用配置) · [完整对齐报告 →](docs/technical/pi05-alignment.md)
 
@@ -115,11 +137,9 @@ RECAP 用完整任务的成败结果训练价值网络，按每一步动作的�
 
 ### 匹配硬件的训练与部署
 
-训练会按数据和检查点验证硬件契约，部署前再核对目标站点。普通推理可选本地或 RPC；RTC 通过 RPC 启用。[训练](docs/tutorials/01-setup-and-deploy.md#9-模型训练) · [部署](docs/tutorials/01-setup-and-deploy.md#11-部署推理)
+数据集把关节定义、手型配置和状态/动作维度记录为硬件契约。训练时校验契约与数据、checkpoint 一致，部署前再按目标站点重新校验；RTC 执行与本地 / RPC 推理沿用同一契约，mock 预设可在无设备时走通流程。[模型训练 →](docs/tutorials/01-setup-and-deploy.md#9-模型训练) · [部署 →](docs/tutorials/01-setup-and-deploy.md#11-部署推理)
 
 ## 真机演示
-
-视频只展示动作过程，未提供试验总次数、失败次数或成功率。
 
 | 单物体抓取入筐                                                                            | 双物体依次抓取入筐                                                                      |
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -162,7 +182,7 @@ npm --prefix web ci
 npm --prefix web run build
 ```
 
-新环境默认安装 `core`。需要手势和手部消息包时显式选用 `--profile full`，从固定版本的 [primitive](https://github.com/linker-bot/primitive) 获取依赖。再次安装会沿用已保存的环境配置，除非显式指定 profile。
+需要手势与机械手消息包时使用 `--profile full`。完整安装会获取固定版本的 [`primitive`](https://github.com/linker-bot/primitive) 子模块，厂商 SDK 单独安装。不要在同一环境安装上游 `lerobot` 发行包，以免 Python 导入路径冲突。
 
 ## 体验工作台
 
@@ -178,17 +198,15 @@ bash scripts/run_mock_workbench.sh --port 8899 --data-root "$HOME/linker-lerobot
 
 ## 硬件支持
 
-| 组件           | 接入方式                                              | 使用要求                                                                        |
-| -------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 机械臂         | 6 / 7 轴外部 ROS 2 `JointTrajectory` 驱动与 Python IK | 关节反馈、单位、限位、URDF 和 TCP 必须匹配实际设备。                            |
-| 原生机械臂控制 | 七轴 Pico Servo                                       | 需另行安装厂商驱动和 SDK。控制器源码随源码仓库及 sdist 提供，wheel 不含此插件。 |
-| 灵巧手         | O6、L6、L20 / L25、G20、O20、O30 手势映射             | 各手型需要兼容执行后端；随附 CAN / C++ 驱动路径限 O6。                          |
-| 遥操作         | Pico 单臂 / 双臂，手柄单侧                            | 按站点配置设备映射与坐标系。                                                    |
-| 相机           | ROS 相机 topic 与 V4L2 USB 采集                       | 匹配的驱动、图像格式、帧率与标定。                                              |
+| 组件           | 接入方式                                              | 使用要求                                               |
+| -------------- | ----------------------------------------------------- | ------------------------------------------------------ |
+| 机械臂         | 6 / 7 轴外部 ROS 2 `JointTrajectory` 驱动与 Python IK | 关节反馈、单位、限位、URDF 和 TCP 必须匹配实际设备。   |
+| 原生机械臂控制 | arm SDK 七轴 Pico Servo                               | 匹配的厂商 SDK 与站点配置。                            |
+| 灵巧手         | O6、L6、L20 / L25、G20、O20、O30 手势映射             | 各手型需要兼容执行后端；随附 CAN / C++ 驱动路径限 O6。 |
+| 遥操作         | Pico 单臂 / 双臂，手柄单侧                            | 按站点配置设备映射与坐标系。                           |
+| 相机           | ROS 相机 topic 与 V4L2 USB 采集                       | 匹配的驱动、图像格式、帧率与标定。                     |
 
 [硬件适配指南](docs/development/hardware.md)介绍后端接口和扩展方法。本仓库不包含厂商 SDK、数据集、任务权重和站点标定。训练与部署需使用同一套硬件配置。
-
-**已知限制。** 采集环境和模型环境分开安装。手套 SDK 需向厂商获取。DECXIN 真机使用站点内的设备绑定和匹配的标定，包内只提供图像几何与采集参数。[站点配置](docs/tutorials/01-setup-and-deploy.md#5-创建站点)
 
 ## 文档
 
@@ -209,20 +227,6 @@ bash scripts/run_mock_workbench.sh --port 8899 --data-root "$HOME/linker-lerobot
 - [RTC 训练](docs/technical/train-rtc.md)：前缀掩码训练原理、配置字段、部署时 delay 的选择
 - [RECAP 技术文档](docs/technical/recap.md)：模型架构、训练与推理数据流、公式逐步计算、CPU/GPU 验证附录
 - [开发者指南](docs/development/README.md)：模块架构、硬件适配、接口参考、LeRobot 上游差异和发行检查
-
-## 最新动态
-
-- [2026/12] 仿真平台预告：计划单独发布模拟环境下的遥操、数据处理与模型部署代码。
-- [2026/12] π0.5 新增 [SLA 空间监督](docs/technical/sla-pi05.md)，可先缓存冻结教师的目标，再离线训练学生。
-- [2026/11] **Linker ETG 高精度电磁追踪手套**已上线。戴上手套摆出手姿，即可录入自定义手势原语。手套 SDK 需向厂商获取。[功能介绍 →](#linker-etg-高精度电磁追踪手套) · [手套教程 →](docs/tutorials/03-data-glove.md)
-- [2026/11] **网页端采集 DAgger 数据**：设备配置页勾选 **外部策略控制** 后，会话自动发现已就绪的模型权重和预处理配置；遥操与录制页可录制 Pico 示教，也可开启策略 rollout，rollout 中按住 Grip 即人工接管，逐帧记录接管标记供 RECAP 训练。[采集流程 →](#π05-recap-与-dagger-数采)
-- [2026/11] **Pico 按键自定义会话操作**：遥操与录制界面的开始录制、结束录制并判定成功 / 失败、废弃本轮采集、双臂恢复初始位姿、策略 rollout 开 / 停均可绑定到 Pico 控制器按键，戴着头显即可完成整条录制。[Pico 配置 →](docs/tutorials/02-web-data-collection.md#52-pico-映射-pico)
-- [2026/11] 新增 **π0.5 RECAP**：支持价值学习、优势条件训练、策略执行与人工接管，以及完整 episode 数据集导出。[原理与使用 →](docs/tutorials/04-recap-dagger.md)
-- [2026/12] Linker LeRobot v0.3.0 基于 LeRobot 0.6.1，集成采集工作台、π0.5 训练与部署。[变更记录](CHANGELOG.md)
-- [2026/11] 发布早期 LeRobot 0.4.2 环境中的 [π0.5 与 OpenPI JAX 数值对照](docs/technical/pi05-alignment.md)。
-- [2026/10] π0.5 支持 LeRobot RTC 训练与部署：训练对前缀动作不加噪、随机化前缀长度，并只在剩余动作上计算 loss；部署复用已执行前缀并补偿延迟。[训练 →](docs/technical/train-rtc.md) · [部署 →](docs/technical/train-rtc.md#4-部署时的-delay-选择)
-- [2026/10] 硬件契约从采集、训练、导出贯穿到部署，按站点校验关节定义、手型配置与状态/动作维度。[模型训练 →](docs/tutorials/01-setup-and-deploy.md#9-模型训练)
-- [2026/09] 浏览器数采工作台覆盖 **Setup 配置 → Record 采集 → Review 审查 → Process 处理 → Export 导出**，支持自定义多关键帧手势、Episode 审查及 HDF5 / LeRobot v2.1 / Hugging Face Hub 导出。[指南 →](docs/tutorials/02-web-data-collection.md)
 
 ## 仓库结构
 
