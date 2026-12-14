@@ -1,0 +1,14 @@
+# Updates the reference of one running cartesian_impedance Action.
+# TCP relative to the SDK arm base: metres, quaternion [x,y,z,w]. No planning.
+uint8[16] goal_id
+uint64 sequence
+string frame "sdk_base"
+geometry_msgs/Pose pose
+# Finish normally and restore the controllers after SDK stop confirmation.
+bool finish false
+---
+bool accepted
+# Reference acceptance is not feedback readiness or arrival at the target.
+uint64 session_id
+uint64 stream_id
+string message

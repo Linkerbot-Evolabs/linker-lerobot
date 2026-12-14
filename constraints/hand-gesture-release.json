@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "upstream": {
+    "repository": "https://github.com/linker-bot/primitive.git",
+    "commit": "5d0599eaf56e3f4cec9ff22dae57f4bddab40bd9"
+  },
+  "source_inventory_sha256": "563f3f6099f271e8550ce55d37bf3f81b1a998ad27d2e2719aa73ade8954ef19"
+}

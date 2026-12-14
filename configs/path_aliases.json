@@ -1,0 +1,34 @@
+{
+  "schema": "linker_config_path_aliases_v1",
+  "aliases": {
+    "config/arm.yaml": "configs/hardware/arm.yaml",
+    "config/arm_safety/README.md": "configs/hardware/arm_safety/README.md",
+    "config/hand_o6.yaml": "configs/hardware/hand_o6.yaml",
+    "config/pico_dual/arm.template.json": "configs/stations/pico_dual/arm.template.json",
+    "config/pico_dual/hand-left.template.json": "configs/stations/pico_dual/hand-left.template.json",
+    "config/pico_dual/hand-right.template.json": "configs/stations/pico_dual/hand-right.template.json",
+    "config/pico_dual/preset.template.json": "configs/stations/pico_dual/preset.template.json",
+    "config/station_dual_o6_pico.json": "configs/teleop/ar507_o6_dual_pico.json",
+    "config/station_dual_o6_pico_nocam.json": "configs/teleop/ar507_o6_dual_pico_no_camera.json",
+    "config/station_dual_o6_pico_nocam_servo.json": "configs/teleop/ar507_o6_dual_pico_no_camera_servo.json",
+    "config/station_dual_o6_pico_servo.json": "configs/teleop/ar507_o6_dual_pico_servo.json",
+    "config/station_right_o6.json": "configs/teleop/ar507_o6_right_gamepad.json",
+    "config/station_right_o6_pico.json": "configs/teleop/ar507_o6_right_pico.json",
+    "config/station_right_o6_pico_nocam.json": "configs/teleop/ar507_o6_right_pico_no_camera.json",
+    "config/station_right_o6_pico_nocam_servo.json": "configs/teleop/ar507_o6_right_pico_no_camera_servo.json",
+    "config/station_right_o6_pico_servo.json": "configs/teleop/ar507_o6_right_pico_servo.json",
+    "configs/pi05_box_rtc.json": "configs/tasks/box/model.json",
+    "configs/pi05_deploy_box_rtc.json": "configs/tasks/box/deploy.json",
+    "configs/pi05_deploy_durian.json": "configs/tasks/durian/deploy.json",
+    "configs/pi05_durian.json": "configs/tasks/durian/model.json",
+    "configs/pi05_inference.json": "configs/policies/pi05/inference.json",
+    "configs/pi05_rtc_training.json": "configs/policies/pi05/rtc_training.json",
+    "configs/policy_box_rtc.json": "configs/tasks/box/session.json",
+    "configs/policy_durian.json": "configs/tasks/durian/session.json",
+    "configs/policy_session.json": "configs/policies/pi05/session.json"
+  },
+  "source_links": {},
+  "retired_field_stations": {
+    "config/stations/pico-dual-servo-20261014": "configs/stations"
+  }
+}

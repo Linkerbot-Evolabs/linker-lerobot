@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1200" viewBox="0 0 1320 1200" role="img" aria-labelledby="title description">
+<title id="title">Linker LeRobot layered architecture</title>
+<desc id="description">Based on LeRobot 0.6.1. Layered architecture from hardware and device drivers, including the Linker ETG data glove, through a ROS 2 access boundary, data collection software with demonstration and DAgger collection and RECAP dataset export, model training with native pi0.5 alignment, LeRobot RTC training and pi0.5 RECAP, and inference deployment with LeRobot RTC inference back to the same station. Policy rollouts with human takeover return to DAgger collection.</desc>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#6b8299"/></marker>
+  <marker id="arrow-return" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#7a9a8a"/></marker>
+  <marker id="arrow-dagger" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#5fa88c"/></marker>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; }
+    .title { fill: #18324b; font-size: 28px; font-weight: 700; }
+    .subtitle { fill: #5b7186; font-size: 14.5px; }
+    .legend { fill: #5b7186; font-size: 13px; }
+    .layer-num { fill: #25445f; font-size: 24px; font-weight: 700; }
+    .layer-label { fill: #25445f; font-size: 17px; font-weight: 700; }
+    .layer-en { fill: #6b8299; font-size: 12.5px; }
+    .box-title { fill: #22435d; font-size: 16px; font-weight: 700; }
+    .box-detail { fill: #5b7186; font-size: 14px; }
+    .band-label { fill: #25445f; font-size: 15px; font-weight: 700; }
+    .band-text { fill: #425b72; font-size: 14px; }
+    .band-small { fill: #6b8299; font-size: 12.5px; }
+    .note { fill: #6b8299; font-size: 12.5px; }
+    .arrow-label { fill: #425b72; font-size: 13.5px; }
+    .return-label { fill: #5b7186; font-size: 12.5px; }
+    .flow { fill: none; stroke: #6b8299; stroke-width: 1.7; }
+    .flow-return { fill: none; stroke: #7a9a8a; stroke-width: 1.7; }
+    .flow-dagger { fill: none; stroke: #5fa88c; stroke-width: 1.7; }
+  </style>
+</defs>
+<rect width="1320" height="1200" fill="#ffffff"/>
+<text class="title" x="28" y="42">Linker LeRobot 系统架构</text>
+<text class="subtitle" x="28" y="68">LeRobot 0.6.1 · 硬件 → 驱动 → ROS 2 → 数据采集 → 训练 → 部署 → DAgger 回流</text>
+<rect x="735" y="28" width="14" height="14" rx="3" fill="#e9f7f2" stroke="#9bcfbc" stroke-width="1"/>
+<text class="legend" x="756" y="40">Linker 集成</text>
+<rect x="848" y="28" width="14" height="14" rx="3" fill="#eaf3ff" stroke="#a6c8eb" stroke-width="1"/>
+<text class="legend" x="869" y="40">LeRobot 基础</text>
+<rect x="980" y="28" width="14" height="14" rx="3" fill="#f1f3f6" stroke="#b9c4d0" stroke-width="1"/>
+<text class="legend" x="1001" y="40">硬件 / 驱动</text>
+<rect x="20" y="85" width="1200" height="135" rx="12" fill="#f4f7fa" stroke="#d7e0ea" stroke-width="1.4"/>
+<text class="layer-num" x="34" y="112">01</text>
+<text class="layer-label" x="34" y="135">硬件层</text>
+<text class="layer-en" x="34" y="154">Hardware</text>
+<rect x="185" y="103" width="160" height="95" rx="8" fill="#fff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="box-title" x="198" y="128">Pico VR</text>
+<text class="box-detail" x="198" y="150">头显 + 左右控制器</text>
+<rect x="357" y="103" width="160" height="95" rx="8" fill="#fff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="box-title" x="370" y="128">Gamepad</text>
+<text class="box-detail" x="370" y="150">摇杆 · 按钮 · 扳机</text>
+<rect x="529" y="103" width="160" height="95" rx="8" fill="#fff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="box-title" x="542" y="128">Linker ETG 手套</text>
+<text class="box-detail" x="542" y="150">高精度电磁追踪</text>
+<text class="box-detail" x="542" y="167">21 个手部关键点</text>
+<rect x="701" y="103" width="160" height="95" rx="8" fill="#fff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="box-title" x="714" y="128">机械臂</text>
+<text class="box-detail" x="714" y="150">6轴 / 7轴</text>
+<rect x="873" y="103" width="160" height="95" rx="8" fill="#fff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="box-title" x="886" y="128">灵巧手</text>
+<text class="box-detail" x="886" y="150">O6 · L6 · L20/L25</text>
+<text class="box-detail" x="886" y="167">G20 · O20 · O30</text>
+<rect x="1045" y="103" width="160" height="95" rx="8" fill="#fff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="box-title" x="1058" y="128">相机</text>
+<text class="box-detail" x="1058" y="150">ROS 2 topic / V4L2</text>
+<rect x="20" y="260" width="1200" height="135" rx="12" fill="#eef3f7" stroke="#cbd8e4" stroke-width="1.4"/>
+<text class="layer-label" x="34" y="294">接入</text>
+<text class="layer-en" x="34" y="313">Access</text>
+<text class="layer-en" x="34" y="332">驱动 / ROS 2</text>
+<rect x="185" y="273" width="1020" height="48" rx="8" fill="#ffffff" stroke="#cbd9e5" stroke-width="1.3"/>
+<text class="band-label" x="197" y="294">设备驱动</text>
+<text class="band-text" x="285" y="293">厂商 SDK / 驱动 · O6 CAN · V4L2 · Pico bridge · USB HID · 手套 SDK</text>
+<text class="band-small" x="285" y="311">厂商驱动单独安装与启动</text>
+<rect x="185" y="330" width="1020" height="52" rx="8" fill="#eaf3ff" stroke="#a6c8eb" stroke-width="1.3"/>
+<text class="band-label" x="197" y="352">ROS 2 接口</text>
+<text class="band-text" x="285" y="351">上行：关节状态 · 图像</text>
+<text class="band-text" x="285" y="367">下行：关节轨迹 · 手部目标</text>
+<text class="band-small" x="570" y="351">机械臂 / 手 / 相机主要经 ROS 2</text>
+<text class="band-small" x="570" y="367">Pico / 手柄经 bridge / HID；专用臂控与 O6 CAN 走本机驱动</text>
+<rect x="20" y="435" width="1200" height="245" rx="12" fill="#eef8f3" stroke="#b9dccb" stroke-width="1.4"/>
+<text class="layer-num" x="34" y="462">02</text>
+<text class="layer-label" x="34" y="485">数据采集软件层</text>
+<text class="layer-en" x="34" y="504">Data collection</text>
+<rect x="185" y="455" width="333" height="95" rx="8" fill="#fff" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="198" y="480">站点配置</text>
+<text class="box-detail" x="198" y="502">站点预设 · 外部策略控制</text>
+<text class="box-detail" x="198" y="519">设备 / 遥操映射 · Pico 按键会话操作</text>
+<text class="box-detail" x="198" y="536">标定 · 位姿 · 限位</text>
+<rect x="528" y="455" width="333" height="95" rx="8" fill="#fff" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="541" y="480">示教采集</text>
+<text class="box-detail" x="541" y="502">Web 工作台 · Episode 录制</text>
+<text class="box-detail" x="541" y="519">Pico / 手柄遥操</text>
+<text class="box-detail" x="541" y="536">手势原语 · 手套录入</text>
+<rect x="871" y="455" width="334" height="95" rx="8" fill="#fff" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="884" y="480">DAgger 数据采集</text>
+<text class="box-detail" x="884" y="502">策略 rollout · 按住 Grip 人工接管</text>
+<text class="box-detail" x="884" y="519">逐帧接管标记</text>
+<text class="box-detail" x="884" y="536">成功 / 失败结果</text>
+<rect x="185" y="560" width="333" height="95" rx="8" fill="#fff" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="198" y="585">数据预处理</text>
+<text class="box-detail" x="198" y="607">审查与标注</text>
+<text class="box-detail" x="198" y="624">降采样 · 裁剪/缩放</text>
+<text class="box-detail" x="198" y="641">清洗 · 合并 · 统计</text>
+<rect x="528" y="560" width="333" height="95" rx="8" fill="#fff" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="541" y="585">数据格式转换</text>
+<text class="box-detail" x="541" y="607">LeRobot 数据集</text>
+<text class="box-detail" x="541" y="624">HDF5（ACT/ALOHA）</text>
+<text class="box-detail" x="541" y="641">Hugging Face Hub</text>
+<rect x="871" y="560" width="334" height="95" rx="8" fill="#fff" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="884" y="585">RECAP 训练集导出</text>
+<text class="box-detail" x="884" y="607">完整 episode 逐个转换并合并</text>
+<text class="box-detail" x="884" y="624">episode_success 结果</text>
+<text class="box-detail" x="884" y="641">linker.is_intervention 接管帧</text>
+<rect x="20" y="720" width="1200" height="195" rx="12" fill="#eef3fb" stroke="#b8cde6" stroke-width="1.4"/>
+<text class="layer-num" x="34" y="747">03</text>
+<text class="layer-label" x="34" y="770">模型训练层</text>
+<text class="layer-en" x="34" y="789">Model training</text>
+<rect x="185" y="740" width="196" height="135" rx="8" fill="#eaf3ff" stroke="#a6c8eb" stroke-width="1.3"/>
+<text class="box-title" x="198" y="765">LeRobot 训练</text>
+<text class="box-detail" x="198" y="787">PI05 等策略</text>
+<text class="box-detail" x="198" y="804">数据管线 · 优化器</text>
+<text class="box-detail" x="198" y="821">训练与模型保存</text>
+<rect x="391" y="740" width="196" height="135" rx="8" fill="#e9f7f2" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="404" y="765">原生 π0.5 对齐</text>
+<text class="box-detail" x="404" y="787">PyTorch / Triton</text>
+<text class="box-detail" x="404" y="804">算子 · 梯度 · 采样</text>
+<text class="box-detail" x="404" y="821">对照 OpenPI JAX</text>
+<rect x="597" y="740" width="196" height="135" rx="8" fill="#eaf3ff" stroke="#a6c8eb" stroke-width="1.3"/>
+<text class="box-title" x="610" y="765">LeRobot RTC 训练</text>
+<text class="box-detail" x="610" y="787">前缀动作不加噪</text>
+<text class="box-detail" x="610" y="804">随机前缀长度训练</text>
+<text class="box-detail" x="610" y="821">LeRobot 原生支持</text>
+<rect x="803" y="740" width="196" height="135" rx="8" fill="#e9f7f2" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="816" y="765">π0.5 RECAP</text>
+<text class="box-detail" x="816" y="787">价值网络评分</text>
+<text class="box-detail" x="816" y="804">逐帧优势标签</text>
+<text class="box-detail" x="816" y="821">优势条件策略训练</text>
+<rect x="1009" y="740" width="196" height="135" rx="8" fill="#e9f7f2" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="1022" y="765">任务模型</text>
+<text class="box-detail" x="1022" y="787">权重 · 预处理配置</text>
+<text class="box-detail" x="1022" y="804">统计量 · 硬件契约</text>
+<text class="box-detail" x="1022" y="821">与数据和硬件契约绑定</text>
+<rect x="20" y="955" width="1200" height="215" rx="12" fill="#eef8f3" stroke="#b9dccb" stroke-width="1.4"/>
+<text class="layer-num" x="34" y="982">04</text>
+<text class="layer-label" x="34" y="1005">推理部署层</text>
+<text class="layer-en" x="34" y="1024">Deployment</text>
+<rect x="185" y="975" width="245" height="135" rx="8" fill="#eaf3ff" stroke="#a6c8eb" stroke-width="1.3"/>
+<text class="box-title" x="198" y="1000">模型服务</text>
+<text class="box-detail" x="198" y="1022">本地 / RPC</text>
+<text class="box-detail" x="198" y="1039">独立模型环境</text>
+<text class="box-detail" x="198" y="1056">加载与预热</text>
+<rect x="443" y="975" width="245" height="135" rx="8" fill="#e9f7f2" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="456" y="1000">策略会话</text>
+<text class="box-detail" x="456" y="1022">只读检查</text>
+<text class="box-detail" x="456" y="1039">试运行</text>
+<text class="box-detail" x="456" y="1056">真机运行</text>
+<text class="box-detail" x="456" y="1073">rollout · 人工接管</text>
+<rect x="701" y="975" width="245" height="135" rx="8" fill="#eaf3ff" stroke="#a6c8eb" stroke-width="1.3"/>
+<text class="box-title" x="714" y="1000">LeRobot RTC 推理</text>
+<text class="box-detail" x="714" y="1022">复用已执行前缀</text>
+<text class="box-detail" x="714" y="1039">续写剩余动作</text>
+<text class="box-detail" x="714" y="1056">延迟补偿</text>
+<rect x="959" y="975" width="245" height="135" rx="8" fill="#e9f7f2" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="box-title" x="972" y="1000">契约与安全</text>
+<text class="box-detail" x="972" y="1022">模型 / 数据 / 站点匹配</text>
+<text class="box-detail" x="972" y="1039">初始位姿 · 关节限位</text>
+<text class="box-detail" x="972" y="1056">反馈超时 · 目标校验</text>
+<rect x="185" y="1120" width="1020" height="32" rx="8" fill="#dff2e8" stroke="#9bcfbc" stroke-width="1.3"/>
+<text class="band-text" x="695" y="1141" text-anchor="middle">输出：ROS 2 关节 / 手部目标 → 同一站点；反馈闭环</text>
+<path class="flow" d="M695 220L695 258" marker-end="url(#arrow)"/>
+<text class="arrow-label" x="708" y="243">设备驱动</text>
+<path class="flow" d="M695 395L695 433" marker-end="url(#arrow)"/>
+<text class="arrow-label" x="708" y="418">观测 + 遥操事件</text>
+<path class="flow" d="M695 680L695 718" marker-end="url(#arrow)"/>
+<text class="arrow-label" x="708" y="703" stroke="#ffffff" stroke-width="4" paint-order="stroke">LeRobot 数据集 + 统计量 + 硬件契约 + 任务结果 / 接管帧</text>
+<path class="flow" d="M695 915L695 953" marker-end="url(#arrow)"/>
+<text class="arrow-label" x="708" y="938" stroke="#ffffff" stroke-width="4" paint-order="stroke">模型权重 + 预处理配置 + 统计量 + 契约</text>
+<path class="flow-return" d="M1205 1136H1276V170H1208" marker-end="url(#arrow-return)" stroke-dasharray="6 4"/>
+<text class="return-label" x="1292" y="650" text-anchor="middle" transform="rotate(-90 1292 650)">同一站点 · 执行 + 反馈</text>
+<path class="flow-dagger" d="M1220 1042H1240V502H1208" marker-end="url(#arrow-dagger)" stroke-dasharray="6 4"/>
+<text class="return-label" x="1254" y="772" text-anchor="middle" transform="rotate(-90 1254 772)">策略 rollout + 人工接管 → DAgger 数据</text>
+</svg>

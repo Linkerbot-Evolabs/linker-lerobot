@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(policy_receiver_probe)
+find_package(ament_cmake REQUIRED)
+find_package(joint_trajectory_controller REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(trajectory_msgs REQUIRED)
+add_executable(receiver receiver.cpp)
+ament_target_dependencies(receiver joint_trajectory_controller rclcpp trajectory_msgs)

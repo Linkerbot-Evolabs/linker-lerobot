@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Minimal 7-DoF serial arm used by mock sessions and tests. -->
+<robot name="arm7">
+  <link name="base_link"/>
+  <link name="link1"/><link name="link2"/><link name="link3"/><link name="link4"/><link name="link5"/><link name="link6"/><link name="link7"/>
+  <link name="ee_link"/>
+  <joint name="joint1" type="revolute"><parent link="base_link"/><child link="link1"/><origin xyz="0 0 0.20"/><axis xyz="0 0 1"/><limit lower="-2.9" upper="2.9" effort="80" velocity="2"/></joint>
+  <joint name="joint2" type="revolute"><parent link="link1"/><child link="link2"/><origin xyz="0 0 0.13"/><axis xyz="0 1 0"/><limit lower="-1.8" upper="1.8" effort="80" velocity="2"/></joint>
+  <joint name="joint3" type="revolute"><parent link="link2"/><child link="link3"/><origin xyz="0 0 0.25"/><axis xyz="0 0 1"/><limit lower="-2.9" upper="2.9" effort="80" velocity="2"/></joint>
+  <joint name="joint4" type="revolute"><parent link="link3"/><child link="link4"/><origin xyz="0.08 0 0.10"/><axis xyz="0 -1 0"/><limit lower="-3.0" upper="0.0" effort="80" velocity="2"/></joint>
+  <joint name="joint5" type="revolute"><parent link="link4"/><child link="link5"/><origin xyz="-0.08 0 0.30"/><axis xyz="0 0 1"/><limit lower="-2.9" upper="2.9" effort="40" velocity="2"/></joint>
+  <joint name="joint6" type="revolute"><parent link="link5"/><child link="link6"/><origin xyz="0 0 0.10"/><axis xyz="0 -1 0"/><limit lower="-0.1" upper="3.7" effort="40" velocity="2"/></joint>
+  <joint name="joint7" type="revolute"><parent link="link6"/><child link="link7"/><origin xyz="0.09 0 0"/><axis xyz="0 0 -1"/><limit lower="-2.9" upper="2.9" effort="40" velocity="2"/></joint>
+  <joint name="ee_fixed" type="fixed"><parent link="link7"/><child link="ee_link"/><origin xyz="0 0 0.10"/></joint>
+</robot>

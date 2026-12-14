@@ -1,0 +1,10 @@
+# MCAP 存储配置文件,参考https://github.com/ros2/rosbag2/blob/humble/rosbag2_storage_mcap/README.md
+
+noChunkCRC: false
+noChunking: false
+noMessageIndex: false
+noSummary: false
+chunkSize: 786432
+compression: "Zstd"
+compressionLevel: "Fastest"
+forceCompression: false

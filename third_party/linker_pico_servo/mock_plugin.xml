@@ -1,0 +1,3 @@
+<library path="pico_servo_mock">
+  <class name="linker_pico_servo/MockSystem" type="linker_pico_servo::MockSystem" base_class_type="hardware_interface::SystemInterface"/>
+</library>

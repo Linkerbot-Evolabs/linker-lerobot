@@ -1,0 +1,19 @@
+"""Optional offline video sink. Live recording retains the existing image writer."""
+
+from typing import Protocol
+
+import numpy as np
+
+
+class EpisodeVideoWriter(Protocol):
+    def bind(self, metadata) -> None: ...
+
+    def begin_episode(self, episode_index: int, frame_count: int) -> None: ...
+
+    def append(self, key: str, frame_index: int, image: np.ndarray) -> None: ...
+
+    def finish_episode(self, episode_index: int, frame_count: int) -> tuple[dict, dict]: ...
+
+    def finalize(self) -> None: ...
+
+    def close(self) -> None: ...

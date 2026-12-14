@@ -1,0 +1,5 @@
+<library path="linker_standalone_hand">
+  <class name="linker_hand_driver/LinkerHandHardware" type="linkerhand_hardware::LinkerHandHardware" base_class_type="hardware_interface::SystemInterface">
+    <description>Independent O6 hand with driver-level read-only commissioning</description>
+  </class>
+</library>

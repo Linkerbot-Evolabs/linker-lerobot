@@ -1,0 +1,15 @@
+---
+string sdk_variant
+string robot_family
+string[] implemented_operations
+bool automatic_control_handover
+bool cartesian_target_updates
+string[] cartesian_target_modes
+string[] query_operations
+string observation_topic
+# Observation backend availability, independent of the optional legacy wrench topic.
+bool external_wrench_sampling_enabled
+# Compilation is not real-robot commissioning. No operation is declared verified here.
+bool hardware_verified
+string joint_impedance_entry
+string detail

@@ -1,0 +1,31 @@
+{
+  "name": "linker-lerobot-workbench",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.app.json && vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.app.json",
+    "test:e2e": "npm run build && playwright test && playwright test --config playwright.review.config.ts",
+    "test:review": "npm run build && playwright test --config playwright.review.config.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.47.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.2.1",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "^5.9.2",
+    "vite": "7.3.7",
+    "vue-tsc": "^3.0.5"
+  },
+  "overrides": {
+    "source-map-js": "1.2.2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "cameras": [
+    {
+      "name": "head_left",
+      "input_topic": "/clawbot_cam_head/left_color/image_raw",
+      "output_topic": "/linker_capture/head_left/image_raw/compressed",
+      "container": "/clawbot_cam_head_container",
+      "input_reliability": "reliable"
+    },
+    {
+      "name": "left_left",
+      "input_topic": "/clawbot_cam_left/left_color/image_raw",
+      "output_topic": "/linker_capture/left_left/image_raw/compressed",
+      "container": "/clawbot_cam_left_container",
+      "input_reliability": "reliable"
+    },
+    {
+      "name": "right_left",
+      "input_topic": "/clawbot_cam_right/left_color/image_raw",
+      "output_topic": "/linker_capture/right_left/image_raw/compressed",
+      "container": "/clawbot_cam_right_container",
+      "input_reliability": "reliable"
+    }
+  ]
+}

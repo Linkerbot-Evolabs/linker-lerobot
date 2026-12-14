@@ -1,0 +1,7 @@
+{
+  "station": "~/.config/linker-lerobot/stations/policy-right",
+  "policy_config": "session.json",
+  "service_config": "model.json",
+  "model_env": "linker-lerobot-policy",
+  "pose_file": "~/.config/linker-lerobot/stations/policy-right/initial_pose.json"
+}

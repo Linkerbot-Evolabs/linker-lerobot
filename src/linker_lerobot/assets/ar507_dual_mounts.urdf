@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Nominal assembly mounts, not measured workcell calibration. -->
+<robot name="ar507_dual_mounts">
+  <link name="world" />
+  <link name="l_base_link" />
+  <link name="r_base_link" />
+  <joint name="l_fixed" type="fixed">
+    <parent link="world" />
+    <child link="l_base_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267949 0 0" />
+  </joint>
+  <joint name="r_fixed" type="fixed">
+    <parent link="world" />
+    <child link="r_base_link" />
+    <origin xyz="0 -0.18 0" rpy="1.5707963267949 0 0" />
+  </joint>
+</robot>

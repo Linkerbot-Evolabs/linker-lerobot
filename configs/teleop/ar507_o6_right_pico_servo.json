@@ -1,0 +1,147 @@
+{
+  "name": "ar507-o6-right-pico-servo",
+  "robot": {
+    "type": "linker_arm_hand",
+    "side": "right",
+    "arm": {
+      "type": "ros2_pico_servo",
+      "joint_names": [
+        "r_joint_1",
+        "r_joint_2",
+        "r_joint_3",
+        "r_joint_4",
+        "r_joint_5",
+        "r_joint_6",
+        "r_joint_7"
+      ],
+      "state_topic": "/joint_states",
+      "urdf_path": "@PROJECT_ROOT@/src/linker_lerobot/assets/ar507_right_tcp.urdf",
+      "ee_frame": "r_tcp",
+      "max_relative_target": 0.04,
+      "home_position": null,
+      "max_ee_position_lead_m": 0.01,
+      "max_ee_rotation_lead_rad": 0.035,
+      "hold_on_neutral": true,
+      "joint_limit_margin_rad": 0.0872664626,
+      "joint_limit_slowdown_rad": 0.1745329252,
+      "recovery_enabled": true,
+      "driver_kind": "rokae"
+    },
+    "hand": {
+      "type": "ros2_control_forward",
+      "model": "o6",
+      "joint_prefix": "r_hand_",
+      "state_topic": "/joint_states",
+      "velocity_feedback": false
+    },
+    "cameras": {
+      "head_left": {
+        "type": "ros2_image",
+        "driver_package": "linker_decxin_camera",
+        "topic": "/linker_capture/head_left/image_raw/compressed",
+        "encoding": "compressed",
+        "fps": 30,
+        "width": 640,
+        "height": 394,
+        "qos_reliability": "reliable",
+        "warmup_s": 5
+      },
+      "left_left": {
+        "type": "ros2_image",
+        "driver_package": "linker_decxin_camera",
+        "topic": "/linker_capture/left_left/image_raw/compressed",
+        "encoding": "compressed",
+        "fps": 30,
+        "width": 640,
+        "height": 400,
+        "qos_reliability": "reliable",
+        "warmup_s": 5
+      },
+      "right_left": {
+        "type": "ros2_image",
+        "driver_package": "linker_decxin_camera",
+        "topic": "/linker_capture/right_left/image_raw/compressed",
+        "encoding": "compressed",
+        "fps": 30,
+        "width": 640,
+        "height": 400,
+        "qos_reliability": "reliable",
+        "warmup_s": 5
+      }
+    }
+  },
+  "teleop": {
+    "type": "linker_pico",
+    "sides": [
+      "right"
+    ],
+    "hand_model": "o6",
+    "mapping_profile": "dual_collection",
+    "enable_home": false,
+    "autostart_bridge": false,
+    "state_topic": "/pico/state",
+    "diagnostics_topic": "/pico/input_status",
+    "position_scale": 0.3,
+    "rotation_scale": 0.3,
+    "fine_scale": 0.3,
+    "linear_speed_m_s": 0.02,
+    "angular_speed_rad_s": 0.03,
+    "max_step_m": 0.001,
+    "max_step_rad": 0.002,
+    "follow_orientation": true,
+    "grip_threshold": 0.5,
+    "axis_click_threshold": 0.8,
+    "long_press_s": 0.6,
+    "stale_timeout_s": 0.5,
+    "xr_to_robot": [
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "yaw_offset_deg": 0.0,
+    "input_bindings": {
+      "right": {
+        "primary": "mark_invalid",
+        "secondary_short": "primitive_confirm",
+        "secondary_long": "primitive_init",
+        "axis_negative": "primitive_previous",
+        "axis_positive": "primitive_next",
+        "axis_click": "record_toggle",
+        "menu": "stop_recording"
+      }
+    },
+    "arm_control_backend": "pico_servo",
+    "control_hz": 100
+  },
+  "fps": 30,
+  "hand_mode": "inprocess",
+  "primitive_speed": 0.25,
+  "recording": {
+    "camera_names": [
+      "head_left",
+      "left_left",
+      "right_left"
+    ],
+    "ros_topics": [
+      "/joint_states",
+      "/pico/state",
+      "/pico/input_status",
+      "/right_arm_controller/accepted"
+    ],
+    "depth_topics": {}
+  },
+  "include_images": false,
+  "description": "AR5_07右臂＋O6右手＋三路相机；Pico按站点手柄方向映射（前后X、左右Z、上下Y）；右侧姿态跟随开启，低速参数保持；独立 100 Hz Pico 臂控制，采集帧率保持不变"
+}

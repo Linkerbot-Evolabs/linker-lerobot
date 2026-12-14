@@ -1,0 +1,16 @@
+name: Nightly native regression
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test-ros2:
+    uses: ./.github/workflows/native-tests.yml
+
+  test-upstream-cpu:
+    uses: ./.github/workflows/upstream-tests.yml

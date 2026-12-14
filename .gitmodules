@@ -1,0 +1,6 @@
+[submodule "primitive"]
+	path = third_party/primitive
+	url = https://github.com/linker-bot/primitive.git
+[submodule "rokae_description_source"]
+	path = third_party/rokae_description_source
+	url = https://github.com/RokaeRobot/rokae_ros2.git

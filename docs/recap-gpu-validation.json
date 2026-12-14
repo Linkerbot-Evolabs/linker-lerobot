@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-06",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "vram_total_mib": 24564,
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.7.1+cu126",
+    "cuda": "12.6",
+    "transformers": "4.53.3",
+    "triton": "3.3.1",
+    "accelerate": "1.14.0"
+  },
+  "cuda_test_groups": [
+    {
+      "name": "pi05_cuda",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 10.584,
+      "max_allocated_bytes": 19140096
+    },
+    {
+      "name": "value_cuda",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.752,
+      "max_allocated_bytes": 19946496
+    },
+    {
+      "name": "alignment_kernels_cuda",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.732,
+      "max_allocated_bytes": null
+    }
+  ],
+  "full_pi05_smokes": [
+    {
+      "passed": true,
+      "device": "NVIDIA GeForce RTX 4090",
+      "dtype": "float32",
+      "torch": "2.7.1+cu126",
+      "cuda": "12.6",
+      "native_alignment": true,
+      "recap_enabled": true,
+      "checkpoint": "existing local pi05_base_lerobot, read-only (not bundled)",
+      "config_sha256": "367869712a2847c27e95c431ecb03f17bec4eee01a63995e2fb2d91940752b53",
+      "source_weight_size": 14467165872,
+      "source_file_metadata_unchanged": true,
+      "synthetic_inputs": true,
+      "normalization": "IDENTITY",
+      "batch_size": 1,
+      "image_count": 3,
+      "token_budget": 200,
+      "action_shape": [
+        1,
+        50,
+        32
+      ],
+      "sampling_steps": 10,
+      "trainable_parameters": 430098464,
+      "updates": [
+        {
+          "loss": 0.04181307554244995,
+          "grad_norm": 0.4838443696498871,
+          "tag": "positive",
+          "loss_dimensions": 32
+        },
+        {
+          "loss": 0.05581367760896683,
+          "grad_norm": 0.5116885900497437,
+          "tag": "negative",
+          "loss_dimensions": 32
+        }
+      ],
+      "action_max_abs_change_after_updates": 0.024682365357875824,
+      "max_allocated_mib": 19158.90283203125,
+      "max_reserved_mib": 19690.0,
+      "elapsed_seconds": 12.665745628997684
+    },
+    {
+      "passed": true,
+      "device": "NVIDIA GeForce RTX 4090",
+      "dtype": "bfloat16",
+      "torch": "2.7.1+cu126",
+      "cuda": "12.6",
+      "native_alignment": true,
+      "recap_enabled": true,
+      "checkpoint": "existing local pi05_base_lerobot, read-only (not bundled)",
+      "config_sha256": "367869712a2847c27e95c431ecb03f17bec4eee01a63995e2fb2d91940752b53",
+      "source_weight_size": 14467165872,
+      "source_file_metadata_unchanged": true,
+      "synthetic_inputs": true,
+      "normalization": "IDENTITY",
+      "batch_size": 1,
+      "image_count": 3,
+      "token_budget": 200,
+      "action_shape": [
+        1,
+        50,
+        32
+      ],
+      "sampling_steps": 10,
+      "trainable_parameters": 430098464,
+      "updates": [
+        {
+          "loss": 0.04215812683105469,
+          "grad_norm": 0.4905116856098175,
+          "tag": "positive",
+          "loss_dimensions": 32
+        },
+        {
+          "loss": 0.05685264989733696,
+          "grad_norm": 0.5404995679855347,
+          "tag": "negative",
+          "loss_dimensions": 32
+        }
+      ],
+      "action_max_abs_change_after_updates": 0.005551770329475403,
+      "max_allocated_mib": 19449.7841796875,
+      "max_reserved_mib": 19946.0,
+      "elapsed_seconds": 24.149116926826537
+    }
+  ],
+  "initial_kernel_test_note": {
+    "dense_bf16_projection_vs_fp32_exact_failed": true,
+    "max_absolute_difference": 0.00048828125,
+    "resolution": "Projection layout test now uses a sparse signed-permutation matrix and exact analytic indexing; no tolerance relaxation. Dense BF16 GEMM equivalence to FP32 einsum is not claimed. Production code unchanged."
+  },
+  "cleanup": [
+    {
+      "path": "/tmp/linker-recap-gpu-20261106-edcfqfoe",
+      "file_count": 6218,
+      "bytes": 105937361
+    },
+    {
+      "path": "<workspace>/tests/gpu/__pycache__",
+      "file_count": 4,
+      "bytes": 62645
+    }
+  ],
+  "cleanup_complete": true,
+  "post_run_gpu_used_mib": 15,
+  "post_run_compute_processes": 0,
+  "limitations": [
+    "Full PI05 runs use synthetic normalized inputs and handcrafted positive/negative labels; not a task-quality or convergence evaluation.",
+    "Full PI05 checkpoints were not exported; save/resume is tested with actual tiny CUDA models.",
+    "Original weight file size/mtime and config SHA verified unchanged; full source weight content was not rehashed.",
+    "Frozen full-model VLM checked by no gradients, optimizer exclusion, and first 16 elements per frozen tensor.",
+    "No real robot, multi-GPU, or new JAX-parity evaluation."
+  ]
+}

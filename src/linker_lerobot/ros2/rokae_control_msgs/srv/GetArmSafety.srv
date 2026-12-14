@@ -1,0 +1,18 @@
+bool refresh false
+---
+uint32 protocol_version 1
+bool valid
+bool limits_enabled
+# Controller model loaded for FK/IK feasibility checks; no external evidence file required.
+bool coupling_verified
+string profile_id
+string sdk_variant
+string robot_id
+string robot_type
+string controller_version
+string robot_family
+string source
+string message
+string[] joint_names
+float64[7] lower
+float64[7] upper

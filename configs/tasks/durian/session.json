@@ -1,0 +1,37 @@
+{
+  "preset": null,
+  "capture_data_root": null,
+  "capture_config": "~/.config/linker-lerobot/stations/policy-right/preset.json",
+  "duration_s": 60,
+  "output_dir": "~/linker-lerobot/data/policy-runs/durian",
+  "policy": {
+    "backend": "rpc",
+    "checkpoint": "~/linker-lerobot/models/durian/pretrained_model",
+    "dataset_info": "~/linker-lerobot/data/datasets/durian/meta/info.json",
+    "task": "Put the durian on the metal tray",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "tokenizer": null,
+    "server_address": "127.0.0.1:8081",
+    "request_timeout_s": 10,
+    "max_observation_age_s": 1.0,
+    "max_sensor_skew_s": 0.1,
+    "chunk_steps": 50,
+    "refresh_steps": 2,
+    "image_map": {},
+    "image_resize_mode": "letterbox",
+    "rtc": false,
+    "rtc_horizon": 20,
+    "rtc_guidance_weight": 1.0,
+    "rtc_prefix_schedule": "EXP",
+    "rtc_delay_margin_steps": 1,
+    "execution": {
+      "validation_headroom_fraction": 0.05,
+      "smoothing_enabled": true,
+      "arm_velocity_rad_s": 0.3,
+      "arm_acceleration_rad_s2": 1.5,
+      "hand_velocity_rad_s": 1.0,
+      "hand_acceleration_rad_s2": 5.0
+    }
+  }
+}

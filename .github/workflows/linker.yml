@@ -1,0 +1,59 @@
+name: Linker LeRobot
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    defaults:
+      run: { shell: "bash -el {0}" }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { persist-credentials: false }
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          activate-environment: linker-lerobot-ci-lint
+          python-version: "3.12"
+          auto-activate-base: false
+          channels: conda-forge
+      - run: python3 scripts/ci_run.py -- python3 src/linker_lerobot/runtime_resources.py compute -- python -m pip install ruff==0.16.9
+      - run: python3 scripts/ci_run.py -- python3 src/linker_lerobot/runtime_resources.py compute -- python scripts/check_quality.py
+      - run: python scripts/check_standalone.py
+
+  build-web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run: { shell: "bash -el {0}" }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { persist-credentials: false }
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          activate-environment: linker-lerobot-ci-web
+          python-version: "3.12"
+          auto-activate-base: false
+          channels: conda-forge
+      - run: python3 scripts/ci_run.py -- python3 src/linker_lerobot/runtime_resources.py compute -- conda install --yes --override-channels --channel conda-forge nodejs=22
+      - run: python3 scripts/ci_run.py -- python3 src/linker_lerobot/runtime_resources.py compute -- npm --prefix web ci
+      - run: python3 scripts/ci_run.py -- python3 src/linker_lerobot/runtime_resources.py compute -- npm --prefix web run build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: compiled-web
+          path: src/linker_lerobot/web/static/
+          retention-days: 7
+
+  test-ros2:
+    uses: ./.github/workflows/native-tests.yml
+
+  test-upstream-cpu:
+    uses: ./.github/workflows/upstream-tests.yml

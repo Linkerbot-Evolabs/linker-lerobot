@@ -1,0 +1,30 @@
+LinkerHand O30 HOP layer
+
+Copyright 2026 LinkerHand Robotics (Beijing) Technology Co., Ltd.
+Copyright 2026 Linker Bot contributors.
+
+The C++ HOP implementation under hop/ is maintained by LinkerHand
+manufacturing. It is a translated and modified C++ port of the HOP v0.0.3
+reference implementation in the public LinkerHand O30 ROS 2 SDK:
+
+  Repository: https://github.com/linker-bot/linkerhand-o30-ros2
+  Implementation reference:
+    linker_hand_o30_ros2_sdk/linker_hand_o30_ros2_sdk/core/canfd/linker_hand_o30_control.py
+    at v1.0.0 (39cc2c80951f433eb0367af235cfa0fadc921ba8)
+    sha256 471b67f747e4f60965256688f22486ef5c2356e2112370cd697e768f23c2a3cd
+
+The v1.0.0 tag predates the repository's current LICENSE file. The Apache-2.0
+license basis is the repository LICENSE published at v3.0.2/main
+(d7276ab5e7a330359d3f5ecaf91117c6a0bfb56c). That later revision corresponds to
+HOP v0.0.4 and uses a different JOINT_ENABLE index; this package follows the
+v0.0.3 mapping (MI 0x0C for joint enable), not the v0.0.4 mapping (0x0D).
+With v0.0.4 firmware, the v0.0.3 0x0C write targets JOINT_FAULT instead of
+JOINT_ENABLE, so joints may not enable and fault/capability state may be
+miswritten. Upgrading to v0.0.4 requires changing kMiJointEnable to 0x0D and
+validating joint enable plus feedback on the target hardware.
+
+The C++ port retains the Apache-2.0 copyright and NOTICE attribution. The
+vendor libcanbus transport library is proprietary, is not bundled in this
+source repository, and is not covered by the Apache-2.0 grant; the vendor
+wrapper installs libcanbus.so from a user-supplied proprietary SDK snapshot.
+See LICENSE for the Apache-2.0 text.

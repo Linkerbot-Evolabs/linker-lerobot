@@ -1,0 +1,23 @@
+{
+  "preset": "mock_right_o6",
+  "capture_data_root": null,
+  "capture_config": null,
+  "duration_s": 10,
+  "output_dir": "~/linker-lerobot/data/policy-runs/mock",
+  "policy": {
+    "backend": "test",
+    "checkpoint": null,
+    "dataset_info": null,
+    "task": "Offline joint target integration check",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "tokenizer": null,
+    "server_address": "127.0.0.1:8081",
+    "request_timeout_s": 10,
+    "max_observation_age_s": 0.2,
+    "max_sensor_skew_s": 0.1,
+    "chunk_steps": 5,
+    "refresh_steps": 2,
+    "image_map": {}
+  }
+}

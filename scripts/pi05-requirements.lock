@@ -1,0 +1,2 @@
+# Compatibility include. Runtime setup uses the hashed lock through Conda.
+-r ../constraints/pi05-py312-amd64.lock

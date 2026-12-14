@@ -1,0 +1,23 @@
+# Upstream-only simulation regression. Never combine with the ROS ABI lock.
+# Reachy2 requires NumPy <2.3; the older Placo/Pinocchio stack permits NumPy 2.2.
+# Newer Placo selects cmeel-boost 1.89 / NumPy >=2.3 and cannot coexist with Reachy2.
+numpy==2.2.6
+placo==0.9.9
+# Keep the same supported torch family as the Linker profile.
+torch==2.7.1
+torchvision==0.22.1
+torchcodec==0.5
+# Pinocchio/Placo wheels link the urdfdom 4 / tinyxml2 10 SONAMEs.
+cmeel-urdfdom==4.0.1
+cmeel-tinyxml2==10.0.0
+
+# Shared framework versions used by the 0.6.1 regression checks.
+datasets==4.8.5
+pandas==2.3.3
+draccus==0.11.6
+huggingface-hub==1.33.0
+transformers==5.5.4
+tokenizers==0.22.2
+protobuf==6.31.1
+diffusers==0.39.0
+wandb==0.27.2

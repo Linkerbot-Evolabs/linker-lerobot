@@ -1,0 +1,17 @@
+# One configuration entry for the standalone arm process.
+# Paths are relative to this file. Use the same URDF in the LeRobot arm config.
+driver_kind: rokae
+urdf_path: ../../src/linker_lerobot/assets/ar507_right_tcp.urdf
+update_rate: 100
+# Keep successive streaming targets continuous; set false here for an A/B test.
+interpolate_from_desired_state: true
+
+# Include only connected arms. For two arms, use a URDF containing both and add
+# a left entry with its own remote_ip/local_ip. Joint order is r/l_joint_1..7.
+arms:
+  right:
+    remote_ip: ""  # Robot controller address; required for a real launch.
+    local_ip: ""   # This computer's address on the robot network.
+    rt_network_tolerance: 40  # Existing RokaeHardware default, percent.
+    power_off_on_deactivate: true
+    auto_reconnect_rt: true

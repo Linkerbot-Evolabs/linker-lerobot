@@ -1,0 +1,313 @@
+{
+  "source": "web/package-lock.json",
+  "packages": [
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.8",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.8",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@lucide/vue",
+      "version": "1.47.0",
+      "declared_license": "ISC",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/compiler-core",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/compiler-dom",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/compiler-sfc",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/compiler-ssr",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/devtools-api",
+      "version": "6.6.4",
+      "declared_license": "MIT",
+      "lockfile_path": "node_modules/vue-router/node_modules/@vue/devtools-api",
+      "license_files": [],
+      "license_source": "https://raw.githubusercontent.com/vuejs/vue-devtools/dd2ab5d4275187cbd81952a2a3d53c335643c1f4/LICENSE",
+      "package_source": "https://raw.githubusercontent.com/vuejs/vue-devtools/dd2ab5d4275187cbd81952a2a3d53c335643c1f4/packages/api/package.json",
+      "license_sha256": "050bbca6960784db52ff387271bf2ecc5cbed7cf8581b415d528a6ecb6585015",
+      "notice_file": "web/public/THIRD_PARTY_NOTICES.txt",
+      "note": "The published package includes only lib/cjs and lib/esm; its MIT notice is retained from the matching upstream source revision."
+    },
+    {
+      "name": "@vue/devtools-api",
+      "version": "7.7.10",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/devtools-kit",
+      "version": "7.7.10",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/devtools-shared",
+      "version": "7.7.10",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/reactivity",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/runtime-core",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/runtime-dom",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/server-renderer",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@vue/shared",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "birpc",
+      "version": "2.9.0",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "copy-anything",
+      "version": "4.1.0",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "entities",
+      "version": "7.0.1",
+      "declared_license": "BSD-2-Clause",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "estree-walker",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "hookable",
+      "version": "5.5.3",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "magic-string",
+      "version": "0.30.21",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "mitt",
+      "version": "3.0.1",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.19",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "perfect-debounce",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "declared_license": "ISC",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "pinia",
+      "version": "3.0.4",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.28",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "rfdc",
+      "version": "1.4.1",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.2.2",
+      "declared_license": "BSD-3-Clause",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "speakingurl",
+      "version": "14.0.1",
+      "declared_license": "BSD-3-Clause",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "superjson",
+      "version": "2.2.6",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vue",
+      "version": "3.5.43",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vue-router",
+      "version": "4.6.4",
+      "declared_license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+<library path="pico_servo_controller">
+  <class name="linker_pico_servo/PicoServoController" type="linker_pico_servo::PicoServoController" base_class_type="controller_interface::ControllerInterface"/>
+</library>

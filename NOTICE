@@ -1,0 +1,42 @@
+Linker LeRobot
+Copyright 2026 Linker Bot contributors.
+
+This product includes first-party Linker implementations and the third-party
+components listed in `provenance/first-party.md` and
+`web/public/THIRD_PARTY_NOTICES.txt`.
+
+Notable retained attributions:
+
+- Hugging Face LeRobot, Apache-2.0, https://github.com/huggingface/lerobot
+- MINT-SJTU/Evo-RL, Apache-2.0, https://github.com/MINT-SJTU/Evo-RL
+- OpenHelix-Team/Spatial-Forcing, MIT/Apache-2.0, https://github.com/OpenHelix-Team/Spatial-Forcing
+- hxdoit/lerobot, Apache-2.0, https://github.com/hxdoit/lerobot
+- LinkerBot Primitive, MIT/Apache-2.0, https://github.com/linker-bot/primitive
+- LinkerHand O30 ROS 2 SDK, Apache-2.0, https://github.com/linker-bot/linkerhand-o30-ros2
+  (HOP v0.0.3 reference; C++ port maintained by LinkerHand manufacturing)
+- XRoboToolkit-PC-Service, Apache-2.0, https://github.com/XR-Robotics/XRoboToolkit-PC-Service
+  (PXREAService protocol used by the Pico teleoperation bridge)
+- usb_cam capture code, BSD, https://github.com/ros-drivers/usb_cam
+- Bernd Pfrommer image_transport publisher, Apache-2.0
+- Alibaba Wan2.2 components, Apache-2.0, https://github.com/Wan-Video/Wan2.2
+- Rokae manufacturer URDF sources, Apache-2.0, https://github.com/RokaeRobot/rokae_ros2
+
+Model weights and tokenizers are not included. Their upstream licenses apply
+separately:
+
+| Model family | Upstream location | License |
+| --- | --- | --- |
+| π0 / π0.5 base weights | `lerobot/pi0_base`, `lerobot/pi05_base` | Gemma Terms of Use |
+| PaliGemma tokenizer/backbone | `google/paligemma-3b-pt-224` | Gemma Terms of Use |
+| Gemma text backbone | `google/gemma-3-270m` | Gemma Terms of Use |
+| GR00T N1.7 | `nvidia/GR00T-N1.7-3B` | NVIDIA Open Model License |
+| Cosmos Reason2 | `nvidia/Cosmos-Reason2-2B` | NVIDIA Open Model License |
+| GR00T N1.5 (legacy reference) | `nvidia/GR00T-N1.5-3B` | NVIDIA OneWay Noncommercial License |
+| MolmoAct2 | `allenai/MolmoAct2` | See the model card; no Apache-2.0 grant is implied |
+| WALL-OSS | `x-square-robot/wall-oss-flow` | See the model card |
+| InternVL3 | `OpenGVLab/InternVL3-1B-hf` | Qwen license terms |
+| SLA_base | `haofuly/SLA_base` | See the model card; obtain separately |
+| SLA training components / OmniVGGT | `haofuly/SLA_training_component` | Apache-2.0 |
+
+The repository's Apache-2.0 license covers its source code, not these external
+weights or tokenizers.

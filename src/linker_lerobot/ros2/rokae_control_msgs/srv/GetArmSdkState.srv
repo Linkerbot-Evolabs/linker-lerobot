@@ -1,0 +1,4 @@
+# Preserve existing on-demand device queries by default.
+bool cache_only false
+---
+ArmSdkState state

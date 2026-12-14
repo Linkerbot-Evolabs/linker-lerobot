@@ -1,0 +1,16 @@
+name: linker-lerobot-policy
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools>=80,<81
+  - wheel
+  - packaging>=24.2,<26
+  - ffmpeg=6.1.*
+  - cmake>=3.29,<4
+  - ninja
+  - pkg-config
+  - git
+  - make

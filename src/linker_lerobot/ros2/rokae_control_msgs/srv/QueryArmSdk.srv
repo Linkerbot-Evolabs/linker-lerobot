@@ -1,0 +1,22 @@
+# Read-only, on-demand native SDK RPC. Not a continuous feedback channel.
+# operation: toolset | end_wrench
+string operation "toolset"
+# Native SDK frame for end_wrench: world | flange | tool. Never ROS world.
+string frame "world"
+---
+uint8 OK=0
+uint8 UNSUPPORTED=2
+uint8 INVALID_ARGUMENT=3
+uint8 BUSY=4
+uint8 SDK_ERROR=5
+uint8 code
+string message
+bool toolset_valid
+ArmSdkToolset toolset
+bool wrench_valid
+geometry_msgs/WrenchStamped external_wrench
+string sdk_frame
+string timestamp_source "host_rpc_completion"
+float64 acquisition_duration_sec
+float64[7] measured_torques
+float64[7] external_torques

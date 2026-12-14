@@ -1,0 +1,15 @@
+name: Manual public regression
+
+# Uses the same disposable CPU environments as pull requests. Field acceptance
+# remains an operator action outside CI; no self-hosted workstation executes PRs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-ros2:
+    uses: ./.github/workflows/native-tests.yml
+  test-upstream-cpu:
+    uses: ./.github/workflows/upstream-tests.yml

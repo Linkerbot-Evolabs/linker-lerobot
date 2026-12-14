@@ -1,0 +1,13 @@
+string profile_id
+string request_id
+float64[7] positions
+float64 margin_rad 0.0872664626
+---
+string request_id
+string profile_id
+uint8 OK=0
+uint8 REJECTED=1
+uint8 UNAVAILABLE=2
+uint8 code 2
+bool valid
+string message

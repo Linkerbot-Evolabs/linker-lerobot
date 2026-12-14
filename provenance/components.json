@@ -1,0 +1,310 @@
+{
+  "schema": "linker_component_inventory_v1",
+  "description": "Source scope and review evidence; this inventory does not itself grant redistribution rights.",
+  "components": [
+    {
+      "id": "lerobot",
+      "paths": [
+        "src/lerobot"
+      ],
+      "source": "https://github.com/huggingface/lerobot",
+      "revision": "v0.6.1",
+      "license": "Apache-2.0 with retained component notices",
+      "evidence": [
+        "LICENSE",
+        "provenance/upstream/README.md"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "sdist",
+        "wheel"
+      ]
+    },
+    {
+      "id": "evo_rl_recap",
+      "paths": [
+        "src/lerobot/values/pistar06",
+        "src/lerobot/values/annotations.py",
+        "src/lerobot/values/rewards.py",
+        "src/lerobot/configs/value.py",
+        "src/lerobot/configs/value_reward.py",
+        "src/lerobot/configs/value_train.py",
+        "src/lerobot/scripts/lerobot_value_train.py",
+        "src/lerobot/scripts/lerobot_value_infer.py",
+        "src/lerobot/rl/recap.py",
+        "src/lerobot/processor/recap_processor.py",
+        "tests/value/test_pistar06_algorithms.py",
+        "tests/value/test_pistar06_configuration.py",
+        "tests/value/test_pistar06_value_stack.py"
+      ],
+      "source": "https://github.com/MINT-SJTU/Evo-RL",
+      "revision": "ec9842d8a8dd0371b4b50021547552e4608ec5ee",
+      "license": "Apache-2.0 with retained component notices; local adaptations documented in provenance/evo-rl/README.md",
+      "evidence": [
+        "provenance/evo-rl/LICENSE",
+        "provenance/evo-rl/README.md"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "source_checkout",
+        "sdist",
+        "wheel"
+      ]
+    },
+    {
+      "id": "sla_pi05",
+      "paths": [
+        "src/lerobot/policies/sla_pi05",
+        "scripts/convert_sla_pi05.py"
+      ],
+      "source": "https://github.com/OpenHelix-Team/Spatial-Forcing",
+      "revision": "db09d6141f58b113261aaba840a835df5883c2cc",
+      "license": "MIT (Spatial-Forcing) and Apache-2.0 (SLA/openpi fork). External VGGT implementations and model weights are supplied separately.",
+      "evidence": [
+        "provenance/spatial-forcing/LICENSE",
+        "LICENSE",
+        "docs/technical/sla-pi05.md"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "source_checkout",
+        "sdist",
+        "wheel"
+      ]
+    },
+    {
+      "id": "hxdoit_td3_bc",
+      "paths": [
+        "src/lerobot/policies/sac/modeling_sac.py",
+        "src/lerobot/policies/sac/reward_model/modeling_classifier.py",
+        "src/lerobot/rl/actor.py",
+        "src/lerobot/rl/gym_manipulator.py",
+        "src/lerobot/rl/learner.py",
+        "src/lerobot/rl/queue.py",
+        "src/lerobot/teleoperators/keyboard/teleop_keyboard.py"
+      ],
+      "source": "https://github.com/hxdoit/lerobot",
+      "revision": "td3_bc 320c16728345c6a5b2fd8b4abbc8db912cddf51f; td3_bc_online 24ed68688d9fb52f83475fdf9c344af7fcc74a78",
+      "license": "Apache-2.0 (fork of huggingface/lerobot, no NOTICE file); retained changes documented in provenance/hxdoit-lerobot/README.md",
+      "evidence": [
+        "LICENSE",
+        "provenance/hxdoit-lerobot/README.md"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "source_checkout",
+        "sdist",
+        "wheel"
+      ]
+    },
+    {
+      "id": "first_party_core",
+      "paths": [
+        "src/linker_lerobot/recording",
+        "src/linker_lerobot/data_eng",
+        "src/linker_lerobot/pico",
+        "src/linker_lerobot/ros2/hand_driver/CMakeLists.txt",
+        "src/linker_lerobot/ros2/hand_driver/LICENSE",
+        "src/linker_lerobot/ros2/hand_driver/NOTICE",
+        "src/linker_lerobot/ros2/hand_driver/SOURCES.md",
+        "src/linker_lerobot/ros2/hand_driver/include",
+        "src/linker_lerobot/ros2/hand_driver/package.xml",
+        "src/linker_lerobot/ros2/hand_driver/plugin.xml",
+        "src/linker_lerobot/ros2/hand_driver/src",
+        "src/linker_lerobot/ros2/hand_driver/test",
+        "src/linker_lerobot/cameras/native_jpeg",
+        "src/linker_lerobot/cameras/decxin_driver",
+        "src/linker_lerobot/convert"
+      ],
+      "source": "This repository",
+      "revision": "Audit source_commit and source_tree_sha256",
+      "license": "Apache-2.0 with retained third-party notices; first-party Linker implementations",
+      "evidence": [
+        "provenance/first-party.md",
+        "NOTICE",
+        "src/linker_lerobot/ros2/hand_driver/SOURCES.md",
+        "src/linker_lerobot/cameras/native_jpeg/SOURCES.md",
+        "src/linker_lerobot/cameras/decxin_driver/SOURCES.md"
+      ],
+      "authorization_status": "owner_authorized",
+      "distributions": [
+        "sdist",
+        "wheel"
+      ],
+      "authorization_evidence": "Project owner statement: independently implemented; no internal framework source copied; third-party components retain their licenses.",
+      "authorization_reviewed_by": "Linker Bot maintainers"
+    },
+    {
+      "id": "linkerhand_o30_hop",
+      "paths": [
+        "src/linker_lerobot/ros2/hand_driver/hop"
+      ],
+      "source": "https://github.com/linker-bot/linkerhand-o30-ros2",
+      "revision": "HOP v0.0.3 implementation reference: v1.0.0 (39cc2c80951f433eb0367af235cfa0fadc921ba8, file sha256 471b67f747e4f60965256688f22486ef5c2356e2112370cd697e768f23c2a3cd); license basis: Apache-2.0 at v3.0.2 (d7276ab5e7a330359d3f5ecaf91117c6a0bfb56c); local port source commit not publicly identified",
+      "license": "Apache-2.0 (repository license at v3.0.2/main); translated and modified C++ port of the HOP v0.0.3 reference at v1.0.0; copyright and NOTICE retained",
+      "evidence": [
+        "src/linker_lerobot/ros2/hand_driver/hop/ORIGIN.md",
+        "src/linker_lerobot/ros2/hand_driver/LICENSE",
+        "src/linker_lerobot/ros2/hand_driver/NOTICE"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "source_checkout",
+        "sdist",
+        "wheel"
+      ]
+    },
+    {
+      "id": "ar507_assets",
+      "paths": [
+        "src/linker_lerobot/assets/ar507_right_tcp.urdf",
+        "src/linker_lerobot/assets/ar507_left_tcp.urdf",
+        "src/linker_lerobot/assets/ar507_dual_driver.urdf",
+        "src/linker_lerobot/assets/ar507_dual_mounts.urdf"
+      ],
+      "source": "https://github.com/RokaeRobot/rokae_ros2",
+      "revision": "d6a508c38513d4c39b2f10f14275d0e26df7fb43",
+      "license": "Apache-2.0; local kinematics and mount adaptations documented in ar507_SOURCE.md",
+      "evidence": [
+        "src/linker_lerobot/assets/ar507_SOURCE.md",
+        "src/linker_lerobot/assets/ar507_LICENSE.txt",
+        "third_party/README.md"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "sdist",
+        "wheel"
+      ]
+    },
+    {
+      "id": "rokae_description_source",
+      "paths": [
+        "third_party/rokae_description_source"
+      ],
+      "source": "https://github.com/RokaeRobot/rokae_ros2.git",
+      "revision": "d6a508c38513d4c39b2f10f14275d0e26df7fb43",
+      "license": "Apache-2.0",
+      "evidence": [
+        ".gitmodules",
+        "third_party/README.md",
+        "src/linker_lerobot/assets/ar507_SOURCE.md",
+        "src/linker_lerobot/assets/ar507_LICENSE.txt"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "source_checkout_dependency"
+      ]
+    },
+    {
+      "id": "primitive",
+      "paths": [
+        "third_party/primitive"
+      ],
+      "source": "https://github.com/linker-bot/primitive.git",
+      "revision": "5d0599eaf56e3f4cec9ff22dae57f4bddab40bd9",
+      "license": "MIT / Apache-2.0 and component notices",
+      "evidence": [
+        ".gitmodules",
+        "provenance/README.md",
+        "provenance/primitive/LICENSE",
+        "provenance/primitive/README.md"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "source_checkout_dependency"
+      ]
+    },
+    {
+      "id": "frontend_dependencies",
+      "paths": [
+        "web/package-lock.json",
+        "web/public/THIRD_PARTY_NOTICES.txt"
+      ],
+      "source": "web/package-lock.json",
+      "revision": "Resolved versions in frontend-dependencies.json",
+      "license": "Per-package license inventory",
+      "evidence": [
+        "provenance/frontend-dependencies.json",
+        "web/public/THIRD_PARTY_NOTICES.txt"
+      ],
+      "authorization_status": "upstream_license_recorded",
+      "distributions": [
+        "sdist",
+        "wheel"
+      ],
+      "generated_paths": [
+        "src/linker_lerobot/web/static"
+      ]
+    },
+    {
+      "id": "project_integration",
+      "paths": [
+        "src/linker_lerobot",
+        "src/lerobot_robot_linker",
+        "src/lerobot_camera_linker",
+        "src/lerobot_teleoperator_linker",
+        "third_party/README.md",
+        "scripts",
+        "web/src"
+      ],
+      "source": "This repository; specific inherited paths are recorded separately",
+      "revision": "Audit source_commit and source_tree_sha256",
+      "license": "Apache-2.0 with retained third-party notices; first-party Linker integration work",
+      "evidence": [
+        "README.md",
+        "MAINTAINERS.md",
+        "provenance/first-party.md",
+        "NOTICE"
+      ],
+      "authorization_status": "owner_authorized",
+      "distributions": [
+        "source_checkout",
+        "sdist",
+        "wheel"
+      ],
+      "authorization_evidence": "Project owner statement: this repository is first-party integration work; third-party notices are recorded in provenance/first-party.md and NOTICE.",
+      "authorization_reviewed_by": "Linker Bot maintainers"
+    },
+    {
+      "id": "linker_pico_servo",
+      "paths": [
+        "third_party/linker_pico_servo"
+      ],
+      "source": "This repository",
+      "revision": "Audit source_commit and source_tree_sha256",
+      "license": "Apache-2.0",
+      "evidence": [
+        "provenance/first-party.md",
+        "third_party/linker_pico_servo/package.xml"
+      ],
+      "authorization_status": "owner_authorized",
+      "authorization_evidence": "Project owner statement: first-party Pico servo controller; messages and impedance parser are maintained in this package.",
+      "authorization_reviewed_by": "Linker Bot maintainers",
+      "distributions": [
+        "source_checkout",
+        "sdist"
+      ]
+    },
+    {
+      "id": "rokae_control_msgs",
+      "paths": [
+        "src/linker_lerobot/ros2/rokae_control_msgs"
+      ],
+      "source": "This repository",
+      "revision": "Audit source_commit and source_tree_sha256",
+      "license": "Apache-2.0",
+      "evidence": [
+        "provenance/first-party.md",
+        "src/linker_lerobot/ros2/rokae_control_msgs/package.xml"
+      ],
+      "authorization_status": "owner_authorized",
+      "authorization_evidence": "Project owner statement: original ROS 2 message definitions maintained by Linker.",
+      "authorization_reviewed_by": "Linker Bot maintainers",
+      "distributions": [
+        "source_checkout",
+        "sdist",
+        "wheel"
+      ]
+    }
+  ]
+}

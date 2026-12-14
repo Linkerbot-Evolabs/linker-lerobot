@@ -1,0 +1,23 @@
+ArmSdkCommand command
+---
+uint8 OK=0
+uint8 DISABLED=1
+uint8 UNSUPPORTED=2
+uint8 INVALID_ARGUMENT=3
+uint8 BUSY=4
+uint8 SDK_ERROR=5
+uint8 CANCELLED=6
+uint8 TIMEOUT=7
+uint8 STOP_UNCONFIRMED=8
+uint8 code
+string message
+# Confirms this SDK command stopped; successful handover may reactivate old controllers.
+bool stop_confirmed
+bool toolset_valid
+ArmSdkToolset toolset
+bool calibration_requested
+bool calibration_completion_verified false
+float64 calibration_wait_sec
+---
+string phase
+float64 elapsed_sec

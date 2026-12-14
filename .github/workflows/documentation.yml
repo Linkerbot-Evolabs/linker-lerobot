@@ -1,0 +1,30 @@
+name: Documentation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["docs/**", "README*.md", "CONTRIBUTING.md", "scripts/check_standalone.py", "scripts/check_docs.py", "src/**", "configs/**", "examples/linker/**", "third_party/README.md"]
+  pull_request:
+    paths: ["docs/**", "README*.md", "CONTRIBUTING.md", "scripts/check_standalone.py", "scripts/check_docs.py", "src/**", "configs/**", "examples/linker/**", "third_party/README.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    defaults:
+      run: { shell: "bash -el {0}" }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: { persist-credentials: false }
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          activate-environment: linker-lerobot-ci-tools
+          python-version: "3.12"
+          auto-activate-base: false
+          channels: conda-forge
+      - run: python src/linker_lerobot/runtime_resources.py compute -- python -m pip install PyYAML==6.0.3
+      - run: python scripts/check_standalone.py
+      - run: python src/linker_lerobot/runtime_resources.py compute -- python scripts/check_docs.py --smoke --example mock-hardware-contract

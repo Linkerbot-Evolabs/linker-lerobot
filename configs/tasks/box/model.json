@@ -1,0 +1,40 @@
+{
+  "model_id": "local/pi05-box",
+  "model_revision": null,
+  "model_sha256": null,
+  "checkpoint_path": "~/linker-lerobot/models/box/pretrained_model",
+  "observations_path": null,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "compile_model": false,
+  "native_alignment": true,
+  "warmup_runs": 3,
+  "benchmark_runs": 30,
+  "seed": 42,
+  "sample_frames": [
+    0,
+    30,
+    60
+  ],
+  "dataset_id": "local/box",
+  "dataset_revision": null,
+  "tokenizer_id": "google/paligemma-3b-pt-224",
+  "tokenizer_revision": "35e4f46485b4d07967e7e9935bc3786aad50687c",
+  "tokenizer_path": null,
+  "service_host": "127.0.0.1",
+  "service_port": 8081,
+  "request_timeout_s": 10.0,
+  "service_fps": 30,
+  "libero_suite": "libero_spatial",
+  "libero_task_ids": [
+    0
+  ],
+  "libero_episodes": 2,
+  "libero_device": "cuda",
+  "libero_cpu_threads": 6,
+  "libero_assets_revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+  "libero_gl": "egl",
+  "libero_egl_vendor": null,
+  "dataset_root": "~/linker-lerobot/data/datasets/box",
+  "session_config": null
+}

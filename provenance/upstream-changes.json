@@ -1,0 +1,3262 @@
+{
+  "schema": "linker_upstream_changes_v1",
+  "description": "Source differences and maintenance boundaries, not a test execution or authorization report.",
+  "baseline": {
+    "repository": "https://github.com/huggingface/lerobot",
+    "tag": "v0.6.1",
+    "commit": "7e241bd630a3719a56157a497ce5d08f244784f1"
+  },
+  "scope": "src/lerobot",
+  "baseline_files": {
+    "src/lerobot/__init__.py": "df43e7172a888b8f8d950b10e234abd683cf4872",
+    "src/lerobot/__version__.py": "d12aafaa9e573f408ce0d06654b519ba97832738",
+    "src/lerobot/annotations/__init__.py": "67782f192752b124a5fec11a68b11a6691263955",
+    "src/lerobot/annotations/steerable_pipeline/__init__.py": "a8da5e05e3476cc67bb8657128c47fa7fedb735b",
+    "src/lerobot/annotations/steerable_pipeline/config.py": "eebd2cdeb565a445b7cadf822f8de192f847e056",
+    "src/lerobot/annotations/steerable_pipeline/executor.py": "0be496f075de7fdff067f7af99ecc514ebb95697",
+    "src/lerobot/annotations/steerable_pipeline/frames.py": "403581132a1fbae34f4fe331a254f2aaf038ff93",
+    "src/lerobot/annotations/steerable_pipeline/modules/__init__.py": "e9ff8ed23d9b1017450695a303ebe02cd18033d4",
+    "src/lerobot/annotations/steerable_pipeline/modules/general_vqa.py": "cdc87b579d7be7ec9b0d6700fab3f73a3b6ee59f",
+    "src/lerobot/annotations/steerable_pipeline/modules/interjections_and_speech.py": "616f9ce1b7166d9902cb437b9bfc657bbd3ac083",
+    "src/lerobot/annotations/steerable_pipeline/modules/plan_subtasks_memory.py": "fa39b5f896316d7c8b907a062fc6d421a1ec00cf",
+    "src/lerobot/annotations/steerable_pipeline/prompts/__init__.py": "de884f11de7953f6cdfb9eea0848c7056fb34f62",
+    "src/lerobot/annotations/steerable_pipeline/prompts/interjections_initial_speech.txt": "625ce920c897d8586034850cae424c627aec3f0a",
+    "src/lerobot/annotations/steerable_pipeline/prompts/interjections_interjection.txt": "4a4719f54e1d6cf427508e77230a6a318af997a0",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_memory.txt": "b5278368bcbd6332162de0a3dda42c7641edc761",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_subtask_describe.txt": "6b709e41dfb046b53d4b997ca7e437dd7acc5f06",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_subtask_relabel.txt": "336abfe05e1632fb8965540f5d3a959fb8999c2c",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_subtasks.txt": "8227245a46e589fad523cf868dc2f61ff25b6613",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_task_aug_axes.txt": "8b19a0a8e955d1e2274df1c2d3f8ef27de2a9eae",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_task_rephrasings.txt": "602892bd3eb6eba17a701efcce17fb0016741aa6",
+    "src/lerobot/annotations/steerable_pipeline/prompts/plan_video_task.txt": "fcaae7046130454c0a193f62b378c3a46b25677f",
+    "src/lerobot/annotations/steerable_pipeline/prompts/vqa.txt": "23590b381b6513753386246d148e96fd1527b212",
+    "src/lerobot/annotations/steerable_pipeline/reader.py": "22fe4ac26db73557a83bfda618c896ab80a24067",
+    "src/lerobot/annotations/steerable_pipeline/staging.py": "0b47c4dd62ed1280eb78616a545906120c3ac24e",
+    "src/lerobot/annotations/steerable_pipeline/validator.py": "f08074c9a524ea49abbbbc09cbbd94bf2cda993f",
+    "src/lerobot/annotations/steerable_pipeline/vlm_client.py": "7b0c8609cc466c11f98ffe2f797c04512912b796",
+    "src/lerobot/annotations/steerable_pipeline/writer.py": "70be0c84c043a57e5151f88c410fa31e960ea833",
+    "src/lerobot/async_inference/__init__.py": "8d7a22584a5b708db9952b659cde4aaf76eedb23",
+    "src/lerobot/async_inference/configs.py": "2e3fe576db3bbf34c4dfad2e33bdcdbd76b64b65",
+    "src/lerobot/async_inference/constants.py": "56910e67f17f7dd62b65ed5ff3e39b2abb00132a",
+    "src/lerobot/async_inference/helpers.py": "54f0ca69f4f0b5e5fbff568c027d56a6c4d5d54b",
+    "src/lerobot/async_inference/policy_server.py": "c43aeed8031c10300fc1dea82889ce74da846f0e",
+    "src/lerobot/async_inference/robot_client.py": "a250a08fbff83ca87954a785fc92394fed3162be",
+    "src/lerobot/cameras/__init__.py": "3598d58aab4113da0afad85e0025a64bf2f1ebde",
+    "src/lerobot/cameras/camera.py": "2a53d25446734cf2411a7aadcb8fcb474cf00125",
+    "src/lerobot/cameras/configs.py": "987b7477510d85edb336899cf544fd9cc8567c86",
+    "src/lerobot/cameras/opencv/__init__.py": "377dafc05f2475c9238f1e73a6bc4dc2c80d3de4",
+    "src/lerobot/cameras/opencv/camera_opencv.py": "bdcc7e17db93b0ce3bb4e024649123aa32d2314c",
+    "src/lerobot/cameras/opencv/configuration_opencv.py": "8ae57fe3c8e6f435a0ffc4e8fe1e812f64564a5b",
+    "src/lerobot/cameras/reachy2_camera/__init__.py": "d979a7db598a6c2dc5235404f4ea669fc55ae3ff",
+    "src/lerobot/cameras/reachy2_camera/configuration_reachy2_camera.py": "b40bfe71bb396de212419f383c1b9c58bac19eed",
+    "src/lerobot/cameras/reachy2_camera/reachy2_camera.py": "3ee7f190a32334cf188beecb3ced5592221177ce",
+    "src/lerobot/cameras/realsense/__init__.py": "eb20c9973eb46f8d2c84e0346678026017a271c4",
+    "src/lerobot/cameras/realsense/camera_realsense.py": "0672c992e0d047f7fcc3bbd6fd039cca1653a9e2",
+    "src/lerobot/cameras/realsense/configuration_realsense.py": "c4f1c0e83c666d69f717400d6dba88711620986d",
+    "src/lerobot/cameras/utils.py": "7fb2c3bb1844f1fe032dc257cad50e9df0b070d4",
+    "src/lerobot/cameras/zmq/__init__.py": "d760c5325f6bc1f9ae2d38ba49504bb5406b4992",
+    "src/lerobot/cameras/zmq/camera_zmq.py": "cd32a117b83c48704d3460bee71a8b4bc9835653",
+    "src/lerobot/cameras/zmq/configuration_zmq.py": "13690e14c834d8e8fe7e5a1754f74b8c9b6245b8",
+    "src/lerobot/cameras/zmq/image_server.py": "dac1d06be3a00b20cac76ad0ddcfbad6c118ccb8",
+    "src/lerobot/common/__init__.py": "782ef5b775c143c4d474c0a1a96a93c7494867da",
+    "src/lerobot/common/control_utils.py": "6a5e8bded239bcaaf5fea779c292bfadbc663900",
+    "src/lerobot/common/train_utils.py": "a300cc76c93659bbc01e100eeaa4c13327a3f75b",
+    "src/lerobot/common/wandb_utils.py": "c229b5eaa8f88a8985158e724719cd1087626e6e",
+    "src/lerobot/configs/__init__.py": "c32e3368bbeb6bc4f501f3dd562db269a233b109",
+    "src/lerobot/configs/dataset.py": "ac4a872d3f48f0899cfea24542e5493dcd032791",
+    "src/lerobot/configs/default.py": "0734d0bc2704ec318c6e2ac7846eaba3b550ce2b",
+    "src/lerobot/configs/eval.py": "c285025adfcb2ab44c1629fdc2c2a82b084cddcd",
+    "src/lerobot/configs/parser.py": "02002b453ef537ada900caa00e06c1efd9d235c7",
+    "src/lerobot/configs/policies.py": "faf3633f031d9605057a19024ec25a2aa98659d2",
+    "src/lerobot/configs/recipe.py": "28e5a0db3b3c51c9d431d5711bded81f8624dd4d",
+    "src/lerobot/configs/rewards.py": "48a8d3d21e759edcfd878d1ad28a886b8cd0d835",
+    "src/lerobot/configs/train.py": "1240b749ce006d4825e50603015e2375274ee1af",
+    "src/lerobot/configs/types.py": "18359ef0575a4f560a65f21e2d6ddf534edc770f",
+    "src/lerobot/configs/video.py": "4b956f30ed7d355fcaf7cd91ec488cbaea93c520",
+    "src/lerobot/data_processing/__init__.py": "cd55d46fc055a901c19cfa32dd82fcb8abfbde76",
+    "src/lerobot/data_processing/sarm_annotations/__init__.py": "cd4c38f33de43e3ecf04ced6cdc05c4b66eb57de",
+    "src/lerobot/data_processing/sarm_annotations/subtask_annotation.py": "b26257d4476550e8aefe4af12f60e3dd902ae5e7",
+    "src/lerobot/datasets/__init__.py": "7715a115e0965acb44751f9aff7b2fd3a9b4db83",
+    "src/lerobot/datasets/aggregate.py": "f08fc667016f8ada72348dc66e14bb6543720463",
+    "src/lerobot/datasets/card_template.md": "1eced9f4c3dc0b8c39f3cacf1c5c804c183c20ac",
+    "src/lerobot/datasets/compute_stats.py": "02ecd81a4c14e50486f5b52a65a8bda045ebac2a",
+    "src/lerobot/datasets/dataset_metadata.py": "5b823a9ed769b49a21d587893fcb5c861462d246",
+    "src/lerobot/datasets/dataset_reader.py": "f4e1f6a31aaf98dee77d06dc50d3ef7ed8c2e072",
+    "src/lerobot/datasets/dataset_tools.py": "317841a653c37425baffc3ddce68c6073cd69dd1",
+    "src/lerobot/datasets/dataset_writer.py": "90cbf5f2d8caf98f681821fb4a03733e09a5f85e",
+    "src/lerobot/datasets/depth_utils.py": "a4e187eb469c8f87696eb45c3f50da76559e740c",
+    "src/lerobot/datasets/factory.py": "a727bf9242b795504c67bc374476d2685a1064e0",
+    "src/lerobot/datasets/feature_utils.py": "343b2fdcc2517fa9c89408f245ceced7430a8a87",
+    "src/lerobot/datasets/image_writer.py": "41790b46aefcd0fe7c2064a3a6856ca7151e4b42",
+    "src/lerobot/datasets/io_utils.py": "868a114f54229ceebee8c3ba9f5b47a84dc299cb",
+    "src/lerobot/datasets/language.py": "124c25221d6415d0ada3d2f8de945d3221b23eb7",
+    "src/lerobot/datasets/language_render.py": "999fa19adc351bf0a9acb01b4466feb7d30f5112",
+    "src/lerobot/datasets/lerobot_dataset.py": "4c44bc543384688ac47c3911cf37acc340249668",
+    "src/lerobot/datasets/multi_dataset.py": "cc15fdec7115e33bdf99c1db105197875ef50f4d",
+    "src/lerobot/datasets/pipeline_features.py": "f35744097581c0e2d14dc127a552c4b256156519",
+    "src/lerobot/datasets/pyav_utils.py": "7b7d1e5dea56a4919289e9df32bc3ac0f8cdc0b2",
+    "src/lerobot/datasets/sampler.py": "aee6ce46d746db829aed77980b9a8f9dcd151b5b",
+    "src/lerobot/datasets/streaming_dataset.py": "d6cc24197e43d062132d57d72970cccc7ca63e56",
+    "src/lerobot/datasets/utils.py": "9fde26067f21837642fe1220713aeb91d76d8a4e",
+    "src/lerobot/datasets/video_utils.py": "ef3005dd850e004b33b3275c48eb2adcd777c4ae",
+    "src/lerobot/envs/__init__.py": "277fd04f4e1a2d6e3c822c80545ec54bd3f57759",
+    "src/lerobot/envs/configs.py": "312b02625f7aad976c1d7c4f2eeb0d15597a0f57",
+    "src/lerobot/envs/factory.py": "317cf2e6fc887b59afeead3dd48005167e5acd38",
+    "src/lerobot/envs/libero.py": "17fc22bbd8c32a953f9bcb6f7c9d2864bfda60da",
+    "src/lerobot/envs/metaworld.py": "fabe428ef35f44687fa9ebf563bcee89af464b82",
+    "src/lerobot/envs/metaworld_config.json": "41a417fef8b1429b4bed1fb382e3bd2408962400",
+    "src/lerobot/envs/robocasa.py": "f4f6ec8db401f80350751f7f50441a4623766d96",
+    "src/lerobot/envs/robomme.py": "69d665bd45315ad5ea9df7bf50fdc501e7bba748",
+    "src/lerobot/envs/robotwin.py": "65d0186c7608ad3f89afe0c4909afc58b8f0d94d",
+    "src/lerobot/envs/utils.py": "1f57f41a7478a9377592fe0d0bdb3d2f6792439d",
+    "src/lerobot/envs/vlabench.py": "9fd7a777e9b251c6badb84340406b3087e93b594",
+    "src/lerobot/jobs/__init__.py": "4f9bd917461134605996289007321bd714485c1e",
+    "src/lerobot/jobs/annotate.py": "d7baad0242e924073f4968e5af853322e282e761",
+    "src/lerobot/jobs/dataset.py": "497f8445edc03be78ce4f895072796da2e9aea57",
+    "src/lerobot/jobs/hf.py": "80d40ad629293ffb43f23dba6cd173a59e7b46ff",
+    "src/lerobot/lerobot_types.py": "9de504870b04facaf838840c80e6301c91847b89",
+    "src/lerobot/model/__init__.py": "2f82e5053123b256f5e693714d8cd494c8b53063",
+    "src/lerobot/model/kinematics.py": "45bd7d4384441f044e34d5bf568535f441aa5231",
+    "src/lerobot/motors/__init__.py": "63ac14a389033a8ad23907591671ce31d8425455",
+    "src/lerobot/motors/calibration_gui.py": "3410cb28ad06cce2ee547c71345958ccf34ab6f6",
+    "src/lerobot/motors/damiao/__init__.py": "5a98fa4d22cef7400a1744d65658f966a0b92d6e",
+    "src/lerobot/motors/damiao/damiao.py": "afbec85d3e7e3b52b11dd53add47d08eeb04d3c5",
+    "src/lerobot/motors/damiao/tables.py": "22d1624fae95bb98f1a8d587402ce44d1bf1bad7",
+    "src/lerobot/motors/dynamixel/__init__.py": "01fcadf4ffaca5afbd927cb27e42aad0d0a34b71",
+    "src/lerobot/motors/dynamixel/dynamixel.py": "4502bd66807c46235987e4e6b8f8bd1cabc66095",
+    "src/lerobot/motors/dynamixel/tables.py": "0bdcf38610d71a4f7a747363bf4f20ca3b879eba",
+    "src/lerobot/motors/encoding_utils.py": "195cdbe2c068b020c0b47cb81aa23bc5c3f9d82f",
+    "src/lerobot/motors/feetech/__init__.py": "6c06d8b953f1b83feb51b6ace9d5681c10f89cea",
+    "src/lerobot/motors/feetech/feetech.py": "353148b5369789fec1307108d59003463fe5f7b8",
+    "src/lerobot/motors/feetech/tables.py": "56500e527d310af1463523056f99cfb6b8de675c",
+    "src/lerobot/motors/motors_bus.py": "f4a747b442a0fa425c5e24985b086e2145c6e352",
+    "src/lerobot/motors/robstride/__init__.py": "4729b3968c02c9857d7a7ea7f21ed36d2e8a82df",
+    "src/lerobot/motors/robstride/robstride.py": "359fc9385980299fa451735b5b8668b6993ca36b",
+    "src/lerobot/motors/robstride/tables.py": "06b90df3a3ca8e241a77aa395ff201d50884318d",
+    "src/lerobot/optim/__init__.py": "2d564c25fb864d257921bfcfd4e813a2dccf4053",
+    "src/lerobot/optim/factory.py": "ce519e0b20da786ba942734eee3073baa230ad33",
+    "src/lerobot/optim/optimizers.py": "0a462e1aa4cde0080f428ffda8a470357f8bf276",
+    "src/lerobot/optim/schedulers.py": "2a80f74fbf65a12a13e459dd2a228fa618570e33",
+    "src/lerobot/policies/__init__.py": "a95d23b913e9afe466d485112cfa99156cc3bf4c",
+    "src/lerobot/policies/act/README.md": "04602009852778a28be44647b6e7ba445dae3a95",
+    "src/lerobot/policies/act/__init__.py": "44f15189f7908ef0f4aedab5b8b2b4dfab240a72",
+    "src/lerobot/policies/act/configuration_act.py": "b5c3d68f1f0ea498b19264379bf73982be809383",
+    "src/lerobot/policies/act/modeling_act.py": "1432b68a5f2447fb253a498f9833e63472a214b8",
+    "src/lerobot/policies/act/processor_act.py": "d3109aeb3b325f6e0b0d49a7caa83f26fedd7e21",
+    "src/lerobot/policies/common/flow_matching.py": "f66b0aacf67cdf1e260929d7eeaeec3cf5feb25c",
+    "src/lerobot/policies/common/vla_utils.py": "b728a49f433b0d4a05b9280fc995df9f6aa9a566",
+    "src/lerobot/policies/diffusion/README.md": "d332d79c89ecbb7abca0ad9d2aefb3db409cbb3f",
+    "src/lerobot/policies/diffusion/__init__.py": "4f6ee820aeb99399367a97a49658f5059c3669dd",
+    "src/lerobot/policies/diffusion/configuration_diffusion.py": "eba395e93187bbfee7ea09c146abb6b86c2a114f",
+    "src/lerobot/policies/diffusion/modeling_diffusion.py": "aeee355058765bf241ca910098db2e373bd6b234",
+    "src/lerobot/policies/diffusion/processor_diffusion.py": "28d77dc83056cbc9df60d7b894212cec02ad5a5b",
+    "src/lerobot/policies/eo1/README.md": "3f36fd805a15a2392d5e11690267dfb88a492f6f",
+    "src/lerobot/policies/eo1/__init__.py": "8298affcd80b707fdf95a7cd6a33fc2b3f437f65",
+    "src/lerobot/policies/eo1/configuration_eo1.py": "aa0861b480d5720a99b13da082ee06b1d5cb51c3",
+    "src/lerobot/policies/eo1/modeling_eo1.py": "436b1df6c977a87d7336d28ac451f24eff89e20b",
+    "src/lerobot/policies/eo1/processor_eo1.py": "18859339daa38768ac1bbedce8e85a070e8134db",
+    "src/lerobot/policies/evo1/README.md": "6c4284fb98de7e535a1d350fa3cff5c72c9688b8",
+    "src/lerobot/policies/evo1/__init__.py": "581b2b8245904ce9ff36d603db5b677fcbe7b35b",
+    "src/lerobot/policies/evo1/configuration_evo1.py": "534e84f755b732fe1d14f8901f63773295eb7d3b",
+    "src/lerobot/policies/evo1/evo1_model.py": "129071fdad91f73a7c0ad898309bdc5a6a6ea8e7",
+    "src/lerobot/policies/evo1/flow_matching.py": "207d470399ff7050e08d430ef3510d1760199a84",
+    "src/lerobot/policies/evo1/internvl3_embedder.py": "295a4c343fc5c08a8db24814a3211fce7b3ba506",
+    "src/lerobot/policies/evo1/modeling_evo1.py": "b9369f4b07f810b11c53505320a792cd97844481",
+    "src/lerobot/policies/evo1/processor_evo1.py": "d0ddf22b512ba80e22298a82d0d0d7be7fb90878",
+    "src/lerobot/policies/factory.py": "3527a1821598f507699d99f6f50c7bc4ed19c6e1",
+    "src/lerobot/policies/fastwam/README.md": "d78b9ef361b06ee796f145bf22abd0f543c7e104",
+    "src/lerobot/policies/fastwam/__init__.py": "8488e7b7872beacd0083209a14d56a8d5a9be796",
+    "src/lerobot/policies/fastwam/configuration_fastwam.py": "a3ef4f6023b173e116cf6a58effc82f26d83f044",
+    "src/lerobot/policies/fastwam/modeling_fastwam.py": "10671e7176810599bea030682b49456248c2cb46",
+    "src/lerobot/policies/fastwam/processor_fastwam.py": "318c7ff97982169659dc30c206f34f3027a69513",
+    "src/lerobot/policies/fastwam/wan/README.md": "7b7d6103309f78c3c7903b63cfdf4dc79f66e15a",
+    "src/lerobot/policies/fastwam/wan/__init__.py": "11c0aaf6febb49065e7dae6d8cd0f000dda6f304",
+    "src/lerobot/policies/fastwam/wan/adapters.py": "a2e8a10684548b17f36b798027b3d5d39044d9f1",
+    "src/lerobot/policies/fastwam/wan/components.py": "59a9b610e599f36bd59ee57b23a20ad83152a1f6",
+    "src/lerobot/policies/fastwam/wan/model.py": "329d1c48a2d4f8d6445612b09a733dbe684a33fa",
+    "src/lerobot/policies/fastwam/wan/modular.py": "fac96776b1e6822702d2d794ad5a8e7e8253a290",
+    "src/lerobot/policies/fastwam/wan/video_dit.py": "a98f06cde2a4cd6c4a45d9ec96c259c0ac7162b5",
+    "src/lerobot/policies/gaussian_actor/__init__.py": "c3c5855ac92e473273bee9fe0f61e48b2f1a2d53",
+    "src/lerobot/policies/gaussian_actor/configuration_gaussian_actor.py": "cfc926007b324ddb52fb97b6a9acd2044986c38e",
+    "src/lerobot/policies/gaussian_actor/modeling_gaussian_actor.py": "a833d01cc05bfb767e77e5bec70af64d4720cef7",
+    "src/lerobot/policies/gaussian_actor/processor_gaussian_actor.py": "fede487ff4066a526e24d49e1591cf43e35752f5",
+    "src/lerobot/policies/groot/README.md": "ff4937f5c25888cda9942094ed36e684a72dd564",
+    "src/lerobot/policies/groot/__init__.py": "c8933ff56929676384496c10f485bfd1c8af6ba1",
+    "src/lerobot/policies/groot/action_head/__init__.py": "63ffc39e6e548e9f6fd6dd1a277dbe46f86d4946",
+    "src/lerobot/policies/groot/action_head/cross_attention_dit.py": "6974592402fe518d4f9f29391df60c02a125a95e",
+    "src/lerobot/policies/groot/configuration_groot.py": "97e08bb763e76e8759bcaee6e10d1f9d4985e7b6",
+    "src/lerobot/policies/groot/groot_n1_7.py": "c377e95ffdc45cf914f09283b578def68374fc94",
+    "src/lerobot/policies/groot/modeling_groot.py": "8c5dfba349c4123eccb41ba450b7e13443d21908",
+    "src/lerobot/policies/groot/processor_groot.py": "3cdd25b187e20a62745f1678f390fad561499579",
+    "src/lerobot/policies/groot/utils.py": "9a65404fe85404380824d7a17ee2394f7df13ad0",
+    "src/lerobot/policies/lingbot_va/README.md": "2ec3c82af7c94fc6e0bea73c4b606b7f62d0a950",
+    "src/lerobot/policies/lingbot_va/__init__.py": "db2ab17d183d6436a83e2daf77d723965ebb5642",
+    "src/lerobot/policies/lingbot_va/configuration_lingbot_va.py": "424ea7c63a6651e7b111acf9b97c219bf8a46a0d",
+    "src/lerobot/policies/lingbot_va/modeling_lingbot_va.py": "0f70ad290e1f85a288484c5f8c3f017f1fecd7d7",
+    "src/lerobot/policies/lingbot_va/processor_lingbot_va.py": "d183b8c3474d59d1c740374126b0ad480da8358d",
+    "src/lerobot/policies/lingbot_va/utils.py": "86f885549a9b22703ed9487e4ddf524897ae4c75",
+    "src/lerobot/policies/molmoact2/README.md": "9756785d90ff3f951f789e2bcb7f82accdd6fe83",
+    "src/lerobot/policies/molmoact2/__init__.py": "a4e7695c26cbbf6458cf834b2a8ab53c8846cf57",
+    "src/lerobot/policies/molmoact2/configuration_molmoact2.py": "bf9437ba9568e539370dc731ec91c7b06f07098e",
+    "src/lerobot/policies/molmoact2/modeling_molmoact2.py": "b05091900688b0e511cd469534b1540819717bb0",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/__init__.py": "4436c9fda87f85a823c6670295a6a04e4bcfb72d",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/action_tokenizer.py": "11a228731eee549847fd6100f0e681e75e5f0eaa",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/configuration_molmoact2.py": "df5449befa627f03b76075de59550d7403185082",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/image_processing_molmoact2.py": "acc709cb526b1826658dd2c2352cb5bc2a7e6d35",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/inference.py": "428800a8c6a8e1591c8f08a4a9f4bd89c494fc9b",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/modeling_molmoact2.py": "bdd030c0f4acd714d5e1f78ca478375540c73a35",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/processing_molmoact2.py": "6a73d2465ef8f5a9e700a7c0aaa2bc84e39b5d93",
+    "src/lerobot/policies/molmoact2/molmoact2_hf_model/video_processing_molmoact2.py": "bf4e44ddeb3d00ce3c0ff731f959a1f7e893603e",
+    "src/lerobot/policies/molmoact2/processor_molmoact2.py": "701092225cf79f60da9f8e8825acf35c6587c171",
+    "src/lerobot/policies/multi_task_dit/README.md": "0311278c939638284cfb39b858700b274e7bf8fa",
+    "src/lerobot/policies/multi_task_dit/__init__.py": "52a209d47141d639b64de8c31594d808f16826f4",
+    "src/lerobot/policies/multi_task_dit/configuration_multi_task_dit.py": "33be3113f66197d38084fab57c68202d85d9f724",
+    "src/lerobot/policies/multi_task_dit/modeling_multi_task_dit.py": "ceb4e211cd70b91ccdd7c38cb8b899b493d465bf",
+    "src/lerobot/policies/multi_task_dit/processor_multi_task_dit.py": "7cb49d4ea33be397b3d2216cbe0a482f53b36286",
+    "src/lerobot/policies/pi0/README.md": "1b6e0cda6785b59e4be8d0051a339dbace1f881e",
+    "src/lerobot/policies/pi0/__init__.py": "ea3095b4ec9d6d95d762ed47ad1f69047519a350",
+    "src/lerobot/policies/pi0/configuration_pi0.py": "a06315f0751aca06638a53d509d49494c4c75d56",
+    "src/lerobot/policies/pi0/modeling_pi0.py": "aca9112b2d566c42e47313adf5229f9aaf8cdae7",
+    "src/lerobot/policies/pi0/processor_pi0.py": "ea6d662bd03af176549bf16154e6020fbd0346c1",
+    "src/lerobot/policies/pi05/README.md": "87a7f551ee322589d133c24b8408c05ea600c81a",
+    "src/lerobot/policies/pi05/__init__.py": "4f9a9de4af65c583cc0db4c1a089609b7a03d813",
+    "src/lerobot/policies/pi05/configuration_pi05.py": "124e85cc9f1b1f89cc3712d2732acce2dbe608d2",
+    "src/lerobot/policies/pi05/modeling_pi05.py": "ee19fd5abe8a5e3422d5e8d6aa707c2cc1f07ac8",
+    "src/lerobot/policies/pi05/processor_pi05.py": "a0b5a9f0e51654e67ab9397d3e59e21fa6388172",
+    "src/lerobot/policies/pi0_fast/__init__.py": "a0277da0fc12dc964bf0c978b8f0935e88b1eb54",
+    "src/lerobot/policies/pi0_fast/configuration_pi0_fast.py": "e5c6851f404863eff6ba80876bcc9af1e6841fec",
+    "src/lerobot/policies/pi0_fast/modeling_pi0_fast.py": "b84ba2ce3cff840835eb78d31fa748eec9704118",
+    "src/lerobot/policies/pi0_fast/processor_pi0_fast.py": "864dafcfbeba5671057220a342539cc73ecb61f0",
+    "src/lerobot/policies/pi_gemma.py": "9986f9b798d0915aef0a7538cf816b661aa26e31",
+    "src/lerobot/policies/pretrained.py": "8823e5808bfdcad9d7730a9d91c2d161e77b1bc5",
+    "src/lerobot/policies/rtc/README.md": "75d01b125197be8fe0d8eea695755c8598f6df51",
+    "src/lerobot/policies/rtc/__init__.py": "16417b3cdef1a63e0277598ad743a2aad9286d9b",
+    "src/lerobot/policies/rtc/action_interpolator.py": "c30481d3b23a2c8dc8738d797b4d770afaf63075",
+    "src/lerobot/policies/rtc/action_queue.py": "199257b12a01436f29c7755332324d700100aa04",
+    "src/lerobot/policies/rtc/configuration_rtc.py": "3d71edf26f783e08dd3a02b8c30e8d7514320e26",
+    "src/lerobot/policies/rtc/debug_tracker.py": "f143c223b3c94ba87b43ecee6782ff333bebc167",
+    "src/lerobot/policies/rtc/debug_visualizer.py": "589c86c9595ddfd0daaba62b923f2d453aba00ef",
+    "src/lerobot/policies/rtc/latency_tracker.py": "e402cf1525c9a1853cc24cbd1f33ad3f92714e16",
+    "src/lerobot/policies/rtc/modeling_rtc.py": "c1aeed328f8179859d3d94b5d881edafec777ddf",
+    "src/lerobot/policies/rtc/relative.py": "61063f3e24504fb3e9a8ed303637761754ebca7e",
+    "src/lerobot/policies/smolvla/README.md": "f8de40269b8c6c93dc9d7c048102932c5e26cfa3",
+    "src/lerobot/policies/smolvla/__init__.py": "690f15860fbb324a244e223f4188502af6af4e9c",
+    "src/lerobot/policies/smolvla/configuration_smolvla.py": "6d5288db3b70e88628ca2bfb4d568b69bec363e8",
+    "src/lerobot/policies/smolvla/modeling_smolvla.py": "2ac63b99445972ee44a9e76c42f79011dd60284d",
+    "src/lerobot/policies/smolvla/processor_smolvla.py": "e924780cd36cffdd200301d0ff8091c1c7fec42e",
+    "src/lerobot/policies/smolvla/smolvlm_with_expert.py": "289dc43e21a0ef36d4780831c807e70980f33eaa",
+    "src/lerobot/policies/tdmpc/README.md": "413ea87b8aa47343500041a62de97e6241a8b6cf",
+    "src/lerobot/policies/tdmpc/__init__.py": "5663e23c4b048ffe9f1d064b9942a8ed36512fc6",
+    "src/lerobot/policies/tdmpc/configuration_tdmpc.py": "bb8a2cf961d422094a0da6809fc893b90de09b93",
+    "src/lerobot/policies/tdmpc/modeling_tdmpc.py": "a50bb9670a6b0780380d150b8b2d83e1660b742d",
+    "src/lerobot/policies/tdmpc/processor_tdmpc.py": "08756e81960dd2172cd98f99ea28602e1e2df84c",
+    "src/lerobot/policies/utils.py": "3f7192f31b8d94e3432847ba2900d083ef3e4415",
+    "src/lerobot/policies/vla_jepa/README.md": "2aaa91ccaad1f288d7626ef3c4b9db46e3ff5a62",
+    "src/lerobot/policies/vla_jepa/__init__.py": "453a4c9a48d578f7ff27255da08076541aada6b7",
+    "src/lerobot/policies/vla_jepa/action_head.py": "d62953abf50bfc166610165f83a62c94b71f3bf4",
+    "src/lerobot/policies/vla_jepa/configuration_vla_jepa.py": "2496e868824beab14e400a2c4f42810a93fa8665",
+    "src/lerobot/policies/vla_jepa/modeling_vla_jepa.py": "0851e79405d9aef8b15e4a2016223f6f638dc80f",
+    "src/lerobot/policies/vla_jepa/processor_vla_jepa.py": "aed2b754b8ae68ec8049839e267fabf8ea85e12e",
+    "src/lerobot/policies/vla_jepa/qwen_interface.py": "bcad1f55814a5fa0ebfd9820258f509883fe3e01",
+    "src/lerobot/policies/vla_jepa/world_model.py": "87f78448c1abb62b994a1add63195f326770541c",
+    "src/lerobot/policies/vqbet/README.md": "a4ae9291acc141f92748c46c158738f135feeb2d",
+    "src/lerobot/policies/vqbet/__init__.py": "842dd5d0b532212cca9b25cbaf390517158e1c53",
+    "src/lerobot/policies/vqbet/configuration_vqbet.py": "e5c1754e8c47c7177fad64ea72e2ab2bb3681171",
+    "src/lerobot/policies/vqbet/modeling_vqbet.py": "153f7fe3c29f90f13f16de91ec26861cec34afe0",
+    "src/lerobot/policies/vqbet/processor_vqbet.py": "68182db3f4f58309a9bd88be12fe609654e52d4b",
+    "src/lerobot/policies/vqbet/vqbet_utils.py": "10180e0a4baa854520558368f7e8b83ca82340c7",
+    "src/lerobot/policies/wall_x/README.md": "4426967dec8c249524d044299fcb012afa92f428",
+    "src/lerobot/policies/wall_x/__init__.py": "16fd2c8ab899646a75aa479b3a52dfd55fa84a15",
+    "src/lerobot/policies/wall_x/configuration_wall_x.py": "f26bf61e29d10b934fad3d0130c6a98422195f04",
+    "src/lerobot/policies/wall_x/constant.py": "43e5e7fb60464c4e700302d3ea800ba8fb0fb8fd",
+    "src/lerobot/policies/wall_x/modeling_wall_x.py": "ee8532a4cc7c4b696af9671126205f4174ef2968",
+    "src/lerobot/policies/wall_x/processor_wall_x.py": "e8cec6ccbb50a324299b55ae431330c11d32dbb8",
+    "src/lerobot/policies/wall_x/qwen_model/__init__.py": "6269c247d567fb54e6de9f757e1f0198f3497ebd",
+    "src/lerobot/policies/wall_x/qwen_model/configuration_qwen2_5_vl.py": "6f59e752fdd0331e74984066f551575431c94612",
+    "src/lerobot/policies/wall_x/qwen_model/qwen2_5_vl_moe.py": "0aa1cb704796a45289f023cd116d4ed04ef4e0f0",
+    "src/lerobot/policies/wall_x/qwen_model/vision_attention.py": "f8c37aa6cbd857fbefc8ad05ddfdba03bec31c47",
+    "src/lerobot/policies/wall_x/utils.py": "495b85cd36573c2cff8eb30c14eaa0f1276eddef",
+    "src/lerobot/policies/xvla/__init__.py": "58609e91c2bfffd1cb1c51ecc12d534a9e6016ae",
+    "src/lerobot/policies/xvla/action_hub.py": "e8411de9dec17ef754617a0b4d79ed504255361e",
+    "src/lerobot/policies/xvla/configuration_xvla.py": "1393bb3c08363de1e788c14ecd2cc6095caa6655",
+    "src/lerobot/policies/xvla/modeling_xvla.py": "c58eefc6f91859296de9fc3dc740e89fcdbb13c6",
+    "src/lerobot/policies/xvla/processor_xvla.py": "4ee8fe793c69fe3df27b302e89d5c30fffeae1c3",
+    "src/lerobot/policies/xvla/soft_transformer.py": "77ceb6e26a7b1587dcf6c4087f1a42dd292d2dc2",
+    "src/lerobot/policies/xvla/utils.py": "bf31ffd82cf2f7a8cb4080401f92171075cbb103",
+    "src/lerobot/processor/__init__.py": "6ed762b6a937b20cba85bcd6ac69adfada284206",
+    "src/lerobot/processor/batch_processor.py": "27742f3b2bf51c5a87b259fb06cfef3458cc89c7",
+    "src/lerobot/processor/converters.py": "3cd9debf034527dc89214a39e0d1c9f9806c687e",
+    "src/lerobot/processor/delta_action_processor.py": "6af0d8c3601d4a2e0f5671cbf05222e4cffefcd2",
+    "src/lerobot/processor/device_processor.py": "2064b37fd3803417579090e2a177c0832c5b9c88",
+    "src/lerobot/processor/env_processor.py": "75cbb79de5b09cf6ecdd040adddbe7c5b0108c63",
+    "src/lerobot/processor/factory.py": "bb038b10885fee81fb9642a9ca828a5a02218aec",
+    "src/lerobot/processor/gym_action_processor.py": "549e2b1e0fe03e5069e4a6c05e989dcedb586894",
+    "src/lerobot/processor/hil_processor.py": "e0c9fe7330617df2dc0e1be4c753eff716b8fea8",
+    "src/lerobot/processor/migrate_policy_normalization.py": "37df4be4169c2331af9b860442c023e700de575a",
+    "src/lerobot/processor/newline_task_processor.py": "ea61bdd71f66e5c2b6242ebdaaee25face9f71d8",
+    "src/lerobot/processor/normalize_processor.py": "73c8922b60dbdf89b23dec1ea7e98a6292bf09ff",
+    "src/lerobot/processor/observation_processor.py": "12d1f82a20f78ff6095900faa6cd1f2e5fed47cc",
+    "src/lerobot/processor/pipeline.py": "54036f986bce9f48cb71293d04347d29b8ad6521",
+    "src/lerobot/processor/policy_robot_bridge.py": "bd43c0e81a52c4b75c0c3029e110541484300c89",
+    "src/lerobot/processor/relative_action_processor.py": "4fe007f796a031f23a9c2081b50b08914b498b88",
+    "src/lerobot/processor/rename_processor.py": "5ffec686867202b5a05171641bc7a4af72fcf8d7",
+    "src/lerobot/processor/render_messages_processor.py": "92ba9b8d9303d5e790dfa1c68d8a6ecbcefae2c5",
+    "src/lerobot/processor/tokenizer_processor.py": "967159144f73b7d4c0624538688c75bc5757f547",
+    "src/lerobot/rewards/__init__.py": "093a34cb229e333db2597683be426e7e6eff0c52",
+    "src/lerobot/rewards/classifier/__init__.py": "1504a9947c53bbdc759398ac699a544fbbe63347",
+    "src/lerobot/rewards/classifier/configuration_classifier.py": "f1ccaacc65adc73872b9c2c6c3992f142463d516",
+    "src/lerobot/rewards/classifier/modeling_classifier.py": "ca02b532fc4e0a208302295eda7e6b3f47d9e5f1",
+    "src/lerobot/rewards/classifier/processor_classifier.py": "a5f609d0c5428db3780e74b69583043101f6cd67",
+    "src/lerobot/rewards/factory.py": "fee90c2111c505fc90aba0869f7d0de0f1ee36d9",
+    "src/lerobot/rewards/pretrained.py": "185e66a3b3331e5f7f55b61c4f3322fb9a05e58f",
+    "src/lerobot/rewards/robometer/__init__.py": "d20d92d37a107997d6b5785f6e3ede6294804770",
+    "src/lerobot/rewards/robometer/compute_rabc_weights.py": "a4f368df0edfbd2c614deb1b5c88cfa6be828156",
+    "src/lerobot/rewards/robometer/configuration_robometer.py": "fdaf7c9fd566c7a09c536206faa54948c78e2183",
+    "src/lerobot/rewards/robometer/modeling_robometer.py": "aea49deaedb94335d6bc7b7e7512270c606dcdd7",
+    "src/lerobot/rewards/robometer/processor_robometer.py": "764833202352196d341bd76a88988c50f445b5ae",
+    "src/lerobot/rewards/sarm/__init__.py": "5d5afcfb243c77e5148a255bb6dccb096b2c7814",
+    "src/lerobot/rewards/sarm/compute_rabc_weights.py": "bdbb0d2979943b414f8396713978fbc9aab420c4",
+    "src/lerobot/rewards/sarm/configuration_sarm.py": "0d1f727f7a2bbba5117ec3ba5724a290bced389a",
+    "src/lerobot/rewards/sarm/modeling_sarm.py": "5ebd42d30ff1902f4b8befedc255df8f8c815aa1",
+    "src/lerobot/rewards/sarm/processor_sarm.py": "d0597ccc11d894deb1d7db0ad7b63c6fd8ad0d2d",
+    "src/lerobot/rewards/sarm/rabc.py": "8d7ce6bde4f1420be8b6703081d9f822748e8a89",
+    "src/lerobot/rewards/sarm/sarm_utils.py": "d2cd92cff85e68ea7ccb90c55ff2c282ac6a8470",
+    "src/lerobot/rewards/topreward/__init__.py": "9b03ca866bf37a03ec4cc927ee50adba335c68de",
+    "src/lerobot/rewards/topreward/compute_rabc_weights.py": "9789c5b63aa76c2b992132a0dea26aa8083e2ae7",
+    "src/lerobot/rewards/topreward/configuration_topreward.py": "7302734c8d6996ad041bf18c7ec356fea68e28df",
+    "src/lerobot/rewards/topreward/modeling_topreward.py": "4958d5449c7150dcbf653b8f108bbeb39482b672",
+    "src/lerobot/rewards/topreward/processor_topreward.py": "75c5fd02ae6a632aa74ee18d69770673ab79b3c2",
+    "src/lerobot/rl/__init__.py": "8b2d18c54d9b8524fd68bfec066d8875fa62b8e1",
+    "src/lerobot/rl/actor.py": "df703cc7b966b155eaff80d2123b2419408cda24",
+    "src/lerobot/rl/algorithms/__init__.py": "c09bd26fc05160b48110a00c9299d9c77413b649",
+    "src/lerobot/rl/algorithms/base.py": "2c03bfc6e69736159e12e04ff5d6452c612a2d48",
+    "src/lerobot/rl/algorithms/configs.py": "48a033312856daf32d9ec847d02f2e7084dbcecb",
+    "src/lerobot/rl/algorithms/factory.py": "2a5d9dea7ffd6f5e24deb4d202bbd5cbb3e809de",
+    "src/lerobot/rl/algorithms/sac/__init__.py": "9d076bcbb36100622f497b363b3e6b267e47681f",
+    "src/lerobot/rl/algorithms/sac/configuration_sac.py": "c4e9b334a73b44241a92a202f802a925ed03bc16",
+    "src/lerobot/rl/algorithms/sac/sac_algorithm.py": "31042596b8d2deb10bdef16ad0de182301904a76",
+    "src/lerobot/rl/buffer.py": "015868196e3e5f0911361c1173d9aa1e5d10dcfe",
+    "src/lerobot/rl/crop_dataset_roi.py": "eece13a4c9424fb18fc2a909379aebc1db1917ac",
+    "src/lerobot/rl/data_sources/__init__.py": "0cd49cb2f98245616e50331896c1f3a34ff65f0f",
+    "src/lerobot/rl/data_sources/data_mixer.py": "04d9691cc8e146e76af9637541345c5d3e9779b2",
+    "src/lerobot/rl/eval_policy.py": "0f42d7573a44a044acf22b15ee1e99fa1143ca42",
+    "src/lerobot/rl/gym_manipulator.py": "03f7b4eea21ddc6bdb8a5bce9e55a2310c73de6e",
+    "src/lerobot/rl/joint_observations_processor.py": "dc677e26c16715a08d36d0c35d1e209aa00c3e7c",
+    "src/lerobot/rl/learner.py": "ee95d831eb8b74da93de42eea241482c2015394c",
+    "src/lerobot/rl/learner_service.py": "7a4df71367bcbe44f2778dbb190f256f3605f3bb",
+    "src/lerobot/rl/queue.py": "864d798acadd13afec289f374b3167416c581843",
+    "src/lerobot/rl/train_rl.py": "e5ae0f9f56746ab80699579a177b31efe343925d",
+    "src/lerobot/rl/trainer.py": "11847c8423aa2c14bebb63dd551141ec2012e2d1",
+    "src/lerobot/robots/__init__.py": "eb8b06fb8106e56dd0b1f0d088c20fe5f7333b7f",
+    "src/lerobot/robots/bi_openarm_follower/__init__.py": "b1dcce4313e3d5b7b42ff091948326739d180b30",
+    "src/lerobot/robots/bi_openarm_follower/bi_openarm_follower.py": "b92632627b8316d8b066268a15f4ae9172258ba5",
+    "src/lerobot/robots/bi_openarm_follower/config_bi_openarm_follower.py": "d1c9335a05d982f411801b72fe4a6d91c8d373fb",
+    "src/lerobot/robots/bi_rebot_b601_follower/__init__.py": "8ef454f458ebc14b6f5c3bc5ffdc17b41a137ad2",
+    "src/lerobot/robots/bi_rebot_b601_follower/bi_rebot_b601_follower.py": "704fd9382e7477a59434aa7006a9afd5692170b6",
+    "src/lerobot/robots/bi_rebot_b601_follower/config_bi_rebot_b601_follower.py": "fce2967a84e2436fc06e4bafbaea638576d6c102",
+    "src/lerobot/robots/bi_so_follower/__init__.py": "1d63dcb2c0bab357ad57244e698cae56bd09c81a",
+    "src/lerobot/robots/bi_so_follower/bi_so_follower.py": "de963d4d05d0633147f0b7740d4346962f7ba698",
+    "src/lerobot/robots/bi_so_follower/config_bi_so_follower.py": "0c68e7cb1292616eb5c6ec7545a85f327511190e",
+    "src/lerobot/robots/config.py": "a85a831693c31fd13d3e19138887ee981a5cbc37",
+    "src/lerobot/robots/earthrover_mini_plus/__init__.py": "60546cd41ad92fd4e77c059ff574cb1c9163082d",
+    "src/lerobot/robots/earthrover_mini_plus/config_earthrover_mini_plus.py": "5ed80476b752821b5aa715c8a05dc9d401fe8672",
+    "src/lerobot/robots/earthrover_mini_plus/earthrover_mini_plus.mdx": "37509e0a908ef8b69ca33fc8718f8052b63b0d79",
+    "src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py": "250e28d43f208d09f046d1864ef614ea4978b19d",
+    "src/lerobot/robots/hope_jr/__init__.py": "94fcf86e4f9d7ae30b8978cb4b8de027b49f61ea",
+    "src/lerobot/robots/hope_jr/config_hope_jr.py": "f2af5f47c5faa00de73dc633366d863afce5b73d",
+    "src/lerobot/robots/hope_jr/hope_jr.mdx": "a076e4754acc0f88e53320da293f2fc9ec2d06cf",
+    "src/lerobot/robots/hope_jr/hope_jr_arm.py": "735e190af70e5c0471f634829693ee008369118f",
+    "src/lerobot/robots/hope_jr/hope_jr_hand.py": "9f2de6d20fc7296a8879f4201259bc116682adf2",
+    "src/lerobot/robots/koch_follower/__init__.py": "8f443592482cb0eb4cc9f15fc4f42349cc50ca0f",
+    "src/lerobot/robots/koch_follower/config_koch_follower.py": "02a95ef4eac1c6c7063133b77b7907b6a285f5b8",
+    "src/lerobot/robots/koch_follower/koch.mdx": "ef43feb06680f79223d511915a46e352d33ac480",
+    "src/lerobot/robots/koch_follower/koch_follower.py": "f72521d871a885489b00e0208fe6de44ab137df5",
+    "src/lerobot/robots/lekiwi/__init__.py": "3d2191242825470300497da35de742a47693d706",
+    "src/lerobot/robots/lekiwi/config_lekiwi.py": "79f7bd647414e153dcc0073b4f08e7fca843abaa",
+    "src/lerobot/robots/lekiwi/lekiwi.mdx": "f651589989a9ba21671a17f076a54d00f0256a5e",
+    "src/lerobot/robots/lekiwi/lekiwi.py": "17f096260c3c47401bc8aa1f5f5a2ce1c6d919ad",
+    "src/lerobot/robots/lekiwi/lekiwi_client.py": "c2d1e0ba2f0eca3229f043020c7fdccee7e15d30",
+    "src/lerobot/robots/lekiwi/lekiwi_host.py": "8d0b0bd3efa1119d82af6fdc1802f291a25f85a0",
+    "src/lerobot/robots/omx_follower/__init__.py": "328ac8d80eefc44eaccfe1e4afbf5d995565705b",
+    "src/lerobot/robots/omx_follower/config_omx_follower.py": "db4179fdf0197ea5485bcbd64e56ec8619335956",
+    "src/lerobot/robots/omx_follower/omx_follower.py": "e6e3632358b4480f0ba1baaebb4a3aa2d2e8e3d7",
+    "src/lerobot/robots/openarm_follower/__init__.py": "217432fd57522a5b712e53ab9598ef2022e5bebd",
+    "src/lerobot/robots/openarm_follower/config_openarm_follower.py": "096ec320ff1d0f1dcde8660e030dbb66e7f9fa88",
+    "src/lerobot/robots/openarm_follower/openarm_follower.py": "00adf41ab1fec6a69c3e89c0fa19e73ae395e152",
+    "src/lerobot/robots/reachy2/__init__.py": "b7afd006d7f6aa064119e67ab271453e6168c538",
+    "src/lerobot/robots/reachy2/configuration_reachy2.py": "8cb67a495ea2c96e7aa28d1274b98ee0ceab96d3",
+    "src/lerobot/robots/reachy2/robot_reachy2.py": "a8bb5e462e56ae0c5d6fdfd4ea890186526a8a91",
+    "src/lerobot/robots/rebot_b601_follower/__init__.py": "43fcbb7699121182aff88c1da6093f1d4c75a723",
+    "src/lerobot/robots/rebot_b601_follower/config_rebot_b601_follower.py": "88af07e59b2fb5f825feb049dd846fc66fc2f392",
+    "src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py": "fc44799f9623823635973be049be8bfea29a6e08",
+    "src/lerobot/robots/robot.py": "07d3fd2b876646ce2cb592106d37c29c50a441a6",
+    "src/lerobot/robots/so_follower/__init__.py": "45de205a88ad2ef3642064fcb7fbd3b406db062e",
+    "src/lerobot/robots/so_follower/config_so_follower.py": "af4dda782b562064c1b80902ab5948b07ddc43de",
+    "src/lerobot/robots/so_follower/robot_kinematic_processor.py": "98bb54f67f1d8b57891c215dfca22b7b8441e8de",
+    "src/lerobot/robots/so_follower/so100.md": "ad1154e75a74a496aa74cb1ac1b545238d5174e4",
+    "src/lerobot/robots/so_follower/so101.md": "27b89266029afbf0aa59be195cc0b4b6ee93ac26",
+    "src/lerobot/robots/so_follower/so_follower.py": "85dc43dc0706fa91fbce46c286a600340d506aed",
+    "src/lerobot/robots/unitree_g1/__init__.py": "ef3a9d05ec3b91a6553298ec2bbd0957248cb06a",
+    "src/lerobot/robots/unitree_g1/config_unitree_g1.py": "b786c2a337cb347e8733eae7a4ecf23eff97dd9e",
+    "src/lerobot/robots/unitree_g1/g1_kinematics.py": "f57320a1173481b5f901a10a44a1013d1d482091",
+    "src/lerobot/robots/unitree_g1/g1_utils.py": "91f009b26016901f8e07d941b946286e4de36424",
+    "src/lerobot/robots/unitree_g1/gr00t_locomotion.py": "12fe26073ee8a7bbbe8c551c09df12829d5ec467",
+    "src/lerobot/robots/unitree_g1/holosoma_locomotion.py": "3d3bccbdc78363f8ab3585f891fb31ff4fa86d2f",
+    "src/lerobot/robots/unitree_g1/run_g1_server.py": "b5bd0baf8494e9219e66776467fa6dde4ab055f4",
+    "src/lerobot/robots/unitree_g1/unitree_g1.py": "efbfbbe101aabc12ac1b807ec8a8ca7321e3766b",
+    "src/lerobot/robots/unitree_g1/unitree_sdk2_socket.py": "4f0b787aac4d0f53a82d16c51ff20973260d2838",
+    "src/lerobot/robots/utils.py": "f897a560edb1f5bf12ea91be9046e4c2f1439fbb",
+    "src/lerobot/rollout/__init__.py": "9808e36189a299fca71b1ed9e48e3860c2f8b871",
+    "src/lerobot/rollout/configs.py": "ad2c12524e0e32cce349aed93d4edbdbd2968554",
+    "src/lerobot/rollout/context.py": "95a87504ec26792418b1fbb827eaf9206853cfa4",
+    "src/lerobot/rollout/inference/__init__.py": "b61cb342c68e035e4b49edb0c83d3c1ff9126a08",
+    "src/lerobot/rollout/inference/base.py": "f269aa5fe544c3f69a5a0117bdeb6a6c66624e4d",
+    "src/lerobot/rollout/inference/factory.py": "e600bed633614ebb4d4498985571c619dbaff70c",
+    "src/lerobot/rollout/inference/rtc.py": "8ff44998a6941f257ce2d2643b578686d249303f",
+    "src/lerobot/rollout/inference/sync.py": "2bb05b6ab9304cd6c3d153360e5f83e67bc2c1f5",
+    "src/lerobot/rollout/ring_buffer.py": "2c0a06301ea07a4f230aaeeebd84e8a513b3b24b",
+    "src/lerobot/rollout/robot_wrapper.py": "44f744812bdcdc60424ff64d049188e228734fd6",
+    "src/lerobot/rollout/strategies/__init__.py": "2501064bd5cf75a86ad843b9a33623334c1eccdc",
+    "src/lerobot/rollout/strategies/base.py": "e47b652095f8b915d713d6220597dae18f2e2a6c",
+    "src/lerobot/rollout/strategies/core.py": "460ad12e5168752fcb70d18f57afa2f25f233162",
+    "src/lerobot/rollout/strategies/dagger.py": "dec403ea99b4b049a9ce22f05563f558794aba5c",
+    "src/lerobot/rollout/strategies/episodic.py": "e4eb9a88597a4477423ddace0c46789de5dd28b1",
+    "src/lerobot/rollout/strategies/factory.py": "3e1ce3214b436e42d26b1803e9efdb8f12ee5edf",
+    "src/lerobot/rollout/strategies/highlight.py": "385a9e2b60c5639697dc3cdf995de81e4e4330b3",
+    "src/lerobot/rollout/strategies/sentry.py": "61e38aa685261d73bd075a9a6972bc7579db7bdb",
+    "src/lerobot/scripts/augment_dataset_quantile_stats.py": "2faca7034c751b2070aea3b8eeb83c8702726ee9",
+    "src/lerobot/scripts/convert_dataset_v21_to_v30.py": "94351e202ed7da44ac710f7c38955ddc0cc2e6a4",
+    "src/lerobot/scripts/lerobot_annotate.py": "51411d1bb6734bf6824eb31ff67e1054ec977c5c",
+    "src/lerobot/scripts/lerobot_calibrate.py": "0a9cbee668e276b165e24bf76b04753da29de3a6",
+    "src/lerobot/scripts/lerobot_dataset_viz.py": "8013ba8b5c5cdd08ae147b7419672e8fe9cfcdeb",
+    "src/lerobot/scripts/lerobot_edit_dataset.py": "29f1ba9a9b36eb4d8c2ed58e92652ce9cdd94ed2",
+    "src/lerobot/scripts/lerobot_eval.py": "7629d62e9866d914e1039ca5a44fdc75eb7fd4ef",
+    "src/lerobot/scripts/lerobot_find_cameras.py": "96a1c2747086019f9e376a0fb82c650023e16ba1",
+    "src/lerobot/scripts/lerobot_find_joint_limits.py": "b269eeeff0d2c2e68c10d53458a4017e6e6e8fb6",
+    "src/lerobot/scripts/lerobot_find_port.py": "93065c4736019064a12edd1ef7fd760687e0443d",
+    "src/lerobot/scripts/lerobot_imgtransform_viz.py": "7cd4c782d20a75b600d02df8d20fba557dd5be6c",
+    "src/lerobot/scripts/lerobot_info.py": "a057836e59eb8f338fe6548353c301ce38ef618e",
+    "src/lerobot/scripts/lerobot_record.py": "532a8c6021da96e55d767cfcc907c601e76838fa",
+    "src/lerobot/scripts/lerobot_replay.py": "b2ab2b7312540a30e4702e7bdd90d073d37d1d05",
+    "src/lerobot/scripts/lerobot_rollout.py": "5456a463ef82401375925b7ba56d751c0d7837ea",
+    "src/lerobot/scripts/lerobot_setup_can.py": "b28fca44d2c03e0e72388ad9303425450c5cbe03",
+    "src/lerobot/scripts/lerobot_setup_motors.py": "5c1ced2c9f4ecbf818135c51bd795630b0e1abee",
+    "src/lerobot/scripts/lerobot_teleoperate.py": "30f13987ed81c1f591d66e923cd2fc3e8af2eeba",
+    "src/lerobot/scripts/lerobot_train.py": "8a3222df1835014f9cb69db45056f303022220f9",
+    "src/lerobot/scripts/lerobot_train_tokenizer.py": "02842f69f6e8a1be7ca93188aa7c7cf686179367",
+    "src/lerobot/teleoperators/__init__.py": "d66e4b67db9eb9686fdaa04e4798e98ed5b6792e",
+    "src/lerobot/teleoperators/bi_openarm_leader/__init__.py": "fe728b8265fa5978c63e60c062e837bb37499722",
+    "src/lerobot/teleoperators/bi_openarm_leader/bi_openarm_leader.py": "09b43fb92f9aade3e1071f9be30f05ff9dffc239",
+    "src/lerobot/teleoperators/bi_openarm_leader/config_bi_openarm_leader.py": "6425c179a9dbd050cb72efff7710e244ba1ee54f",
+    "src/lerobot/teleoperators/bi_openarm_mini/__init__.py": "ec1a2dbc8c8bca492325a23f02bf14ce234388a7",
+    "src/lerobot/teleoperators/bi_openarm_mini/bi_openarm_mini.py": "4e6f9fb904eb250013885e39cdd2c9fa9b532fc9",
+    "src/lerobot/teleoperators/bi_openarm_mini/config_bi_openarm_mini.py": "f021eaa493b8ee7f291ad061b988c7a89954d0eb",
+    "src/lerobot/teleoperators/bi_rebot_102_leader/__init__.py": "9b26d6e5993c0a4d55220dcb39e784c0b82f58b4",
+    "src/lerobot/teleoperators/bi_rebot_102_leader/bi_rebot_102_leader.py": "ebaf6e9c24de1517bec13150ff10da04a1201eff",
+    "src/lerobot/teleoperators/bi_rebot_102_leader/config_bi_rebot_102_leader.py": "2503b102c78036cd07f0fca24ffb20548abfa28f",
+    "src/lerobot/teleoperators/bi_so_leader/__init__.py": "cf78beb0ca9fa036e1bc768fc9999edad832d726",
+    "src/lerobot/teleoperators/bi_so_leader/bi_so_leader.py": "d1ec02001598e9834acbc43a5441c453c1ff9480",
+    "src/lerobot/teleoperators/bi_so_leader/config_bi_so_leader.py": "f477d0f266348965cddf257d2d870158ebdf0cdf",
+    "src/lerobot/teleoperators/config.py": "1b42b4edbe036a38d86174e2af881e1189f69020",
+    "src/lerobot/teleoperators/gamepad/__init__.py": "3c2709dc708eda829b8bf8ebb275f21d13f9c519",
+    "src/lerobot/teleoperators/gamepad/configuration_gamepad.py": "9a220deb7febfccbbfa1a2ada97ba6543c542d0d",
+    "src/lerobot/teleoperators/gamepad/gamepad_utils.py": "22dbb7cca6a4ce28ef33aea737fecd596564309a",
+    "src/lerobot/teleoperators/gamepad/teleop_gamepad.py": "7202f044da25625f143eef620da310ebafb35410",
+    "src/lerobot/teleoperators/homunculus/__init__.py": "ee1544e4c68bd93a3e6d0b182ad42dea8d5ea55c",
+    "src/lerobot/teleoperators/homunculus/config_homunculus.py": "da465215ab700bf82d665dbe63c2ff48d132d3c8",
+    "src/lerobot/teleoperators/homunculus/homunculus_arm.py": "4ceade847f7e8be60f5f5a91a9e660870808a265",
+    "src/lerobot/teleoperators/homunculus/homunculus_glove.py": "cd503c20a4eae70eadab9dd43fc551434b72f598",
+    "src/lerobot/teleoperators/homunculus/joints_translation.py": "f14f7b3ef5b1d4d84bb9f3e6caa411d667775566",
+    "src/lerobot/teleoperators/keyboard/__init__.py": "c6b123b78018a5949cf12250cc313dcad839a71c",
+    "src/lerobot/teleoperators/keyboard/configuration_keyboard.py": "158717434edec9dabc3061dbf6ca724bee3d23a7",
+    "src/lerobot/teleoperators/keyboard/teleop_keyboard.py": "8c60b65990450459c3fbe04684fbef6b778c2cbd",
+    "src/lerobot/teleoperators/koch_leader/__init__.py": "7176649eca6c19d028adc9ea4029e5b0fe68e5f6",
+    "src/lerobot/teleoperators/koch_leader/config_koch_leader.py": "64aaae123581f1f7ff310b68ae234cd1ced3e872",
+    "src/lerobot/teleoperators/koch_leader/koch_leader.py": "87084b6b9e7972fdac9cf74d3548381add8cd713",
+    "src/lerobot/teleoperators/omx_leader/__init__.py": "259e26143d3fb84cb0c742570ab40f09e6c481da",
+    "src/lerobot/teleoperators/omx_leader/config_omx_leader.py": "a0eca38f7471be8a3af26378a259323a721ab3e6",
+    "src/lerobot/teleoperators/omx_leader/omx_leader.py": "4264b048530f90607857bc452b433efdee539ed6",
+    "src/lerobot/teleoperators/openarm_leader/__init__.py": "172cf82283d8411ac1d609604fab7cd9503058b3",
+    "src/lerobot/teleoperators/openarm_leader/config_openarm_leader.py": "8e3d480f6876456d87c231ca0bb58521f70a8b36",
+    "src/lerobot/teleoperators/openarm_leader/openarm_leader.py": "0a4140257abcc110d46b1aae0d6fab90cc679b66",
+    "src/lerobot/teleoperators/openarm_mini/__init__.py": "18f4566f3befbdd0000ff7eaa557e020802c1da5",
+    "src/lerobot/teleoperators/openarm_mini/config_openarm_mini.py": "74a8bf6061f90816442713355f5bd9f760c45802",
+    "src/lerobot/teleoperators/openarm_mini/openarm_mini.py": "6b95a63f898377e722b031825d23b69a800ed5bc",
+    "src/lerobot/teleoperators/phone/__init__.py": "2656a501484855b6d8bb7b69576df9247fbb2b26",
+    "src/lerobot/teleoperators/phone/config_phone.py": "380d5f5ff0b5ec63ae02892572f89a2ff90fd469",
+    "src/lerobot/teleoperators/phone/phone_processor.py": "c54b6dffece590c60c85e590a416622c6d025691",
+    "src/lerobot/teleoperators/phone/teleop_phone.py": "19eac81782504f013e2c361cfd5c20b17fd3e601",
+    "src/lerobot/teleoperators/reachy2_teleoperator/__init__.py": "aab1aec1426c89129358d0cc8d477faa85608361",
+    "src/lerobot/teleoperators/reachy2_teleoperator/config_reachy2_teleoperator.py": "4e615d36328b17417b15bcb1c07f3b12c0665202",
+    "src/lerobot/teleoperators/reachy2_teleoperator/reachy2_teleoperator.py": "9afb34fd7a1dadd463e50eac9ec8ed0c6da31409",
+    "src/lerobot/teleoperators/rebot_102_leader/__init__.py": "a13524707b275bac4af137ba919cb087244263e1",
+    "src/lerobot/teleoperators/rebot_102_leader/config_rebot_102_leader.py": "81a1c2c392572d0725bf49d18f298437a1ff60a5",
+    "src/lerobot/teleoperators/rebot_102_leader/rebot_102_leader.py": "13dbbb2b677302c2c634275cf4901d9823d3eb73",
+    "src/lerobot/teleoperators/so_leader/__init__.py": "26ef66677d2d6fe21187105204cd03d564bd401a",
+    "src/lerobot/teleoperators/so_leader/config_so_leader.py": "6f3d6cc947a2ddbaa1296d5d9c5008d438beccfb",
+    "src/lerobot/teleoperators/so_leader/so100.md": "ad1154e75a74a496aa74cb1ac1b545238d5174e4",
+    "src/lerobot/teleoperators/so_leader/so101.md": "27b89266029afbf0aa59be195cc0b4b6ee93ac26",
+    "src/lerobot/teleoperators/so_leader/so_leader.py": "99f0ee403f7811e9a06dfa8e0516f1ba19a799cd",
+    "src/lerobot/teleoperators/teleoperator.py": "9368c97da61cf9d2a5c0cf60318cdf9e567d1964",
+    "src/lerobot/teleoperators/unitree_g1/__init__.py": "5e67538b8db62e1d40f1b799b1e959a5bb68138d",
+    "src/lerobot/teleoperators/unitree_g1/config_unitree_g1.py": "66c4e7f31b1f6364e87f832765cb6cbcf99ac67c",
+    "src/lerobot/teleoperators/unitree_g1/exo_calib.py": "e977cd8b76363dc2c93066743e845f534d186ada",
+    "src/lerobot/teleoperators/unitree_g1/exo_ik.py": "3fd18d2f80da9c9e85b16b2ce759063b9893a90e",
+    "src/lerobot/teleoperators/unitree_g1/exo_serial.py": "ce5492537dcd88aa05d6a02a29f05a6a48a201b1",
+    "src/lerobot/teleoperators/unitree_g1/unitree_g1.py": "242613e7e75ea47652030bf0034cdafd5b200b5a",
+    "src/lerobot/teleoperators/utils.py": "0f0eaf07fec48d242fa0d67650b1b7f4c1219f47",
+    "src/lerobot/templates/lerobot_modelcard_template.md": "c0eb9893e9207194a759ce1d0c404243eccf2a89",
+    "src/lerobot/templates/lerobot_rewardmodel_modelcard_template.md": "163aa530b5def6c68cec623439324cdede0c1bd1",
+    "src/lerobot/transforms/__init__.py": "cbf8e8ae438348830c84bfc3e672cd1bc6057cfa",
+    "src/lerobot/transforms/transforms.py": "c1c2a937259a7776064320624e50a1a87222f2ed",
+    "src/lerobot/transport/__init__.py": "92ed74188afd849f155d03bb43ec4fec401fbaa2",
+    "src/lerobot/transport/services.proto": "ea0c12de673564d1479ff1181741d284414be884",
+    "src/lerobot/transport/services_pb2.py": "05f2d174fd4486f9e3c6a39c9556d4527b65b400",
+    "src/lerobot/transport/services_pb2_grpc.py": "35a01b6754ecf6d8dab41a9629da4badc83d5632",
+    "src/lerobot/transport/utils.py": "2ef63c2cce69cbb2fa368cf24ae5c7603fe13edb",
+    "src/lerobot/utils/__init__.py": "ee480835325b4701239839ed98249c68eb1f9180",
+    "src/lerobot/utils/action_interpolator.py": "222dc33b54f12913ca1762cedae730e55fcf0af8",
+    "src/lerobot/utils/bimanual.py": "1e212340b09be56bfdc0e543645c3562d38b16f4",
+    "src/lerobot/utils/collate.py": "fce7e6b42d2fdc432f4eefa03a7ae619b69b022b",
+    "src/lerobot/utils/constants.py": "8f735fe6d6d907e853f3629a00cfe4619979c322",
+    "src/lerobot/utils/decorators.py": "75171f63728b637e69530a89c1650b987327af06",
+    "src/lerobot/utils/device_utils.py": "1ac301a4776dfc8e7e7056c51d0bc85e7d76ee04",
+    "src/lerobot/utils/errors.py": "31b73eacabc8e1065fd536f0e8822b31869b644c",
+    "src/lerobot/utils/feature_utils.py": "38516d6ab2f2b3f274babdb5e57a6cf88933ff34",
+    "src/lerobot/utils/foxglove_visualization.py": "90b5019b1ad38480cfdc2a2eff0bc4852ea1fa04",
+    "src/lerobot/utils/hub.py": "57eb819f82d729f0d97ff2a1abcc0450368dd9d9",
+    "src/lerobot/utils/import_utils.py": "0deaf0fcf4c246b11e2f2ae4521d7bff66c2e24a",
+    "src/lerobot/utils/io_utils.py": "3ef793a28cba91c20b430a39a9331a73701cbfeb",
+    "src/lerobot/utils/keyboard_input.py": "00c0f53ec6fbc5d3ac0c5470977295018aab44cc",
+    "src/lerobot/utils/logging_utils.py": "fd3021feae3a1378daf7aa05cf1ae822f5335817",
+    "src/lerobot/utils/pedal.py": "88f3db1f939167a49887a2edb9bbf9d83942fd6c",
+    "src/lerobot/utils/process.py": "d855ad8ab511f5499c0b8256a07a9d106b73f7d5",
+    "src/lerobot/utils/random_utils.py": "6edcf2155b9d76b349492851a38ffb01c0a28268",
+    "src/lerobot/utils/rerun_visualization.py": "b7f0cceef236a4339048b491271189a2a9d31677",
+    "src/lerobot/utils/robot_utils.py": "04b09a4fe77f947350f6916c39542149e26f7089",
+    "src/lerobot/utils/rotation.py": "280d33bf0d24e54fc462af6071d08dab170e8456",
+    "src/lerobot/utils/sample_weighting.py": "83eec3126c0f90ce08b6dc8606ebac339cd4c40b",
+    "src/lerobot/utils/transition.py": "878114f725bd2ec1b2645bf83dc9e8255b3299a6",
+    "src/lerobot/utils/utils.py": "1b162c9119469deac1fa7ac0d44106f580d8e1b5",
+    "src/lerobot/utils/visualization_utils.py": "482342a03228996d36411100d15e383f5c461a7f"
+  },
+  "changes": [
+    {
+      "path": "src/lerobot/__init__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "df43e7172a888b8f8d950b10e234abd683cf4872",
+      "current_sha256": "1918ebe98c7370059ce166b104b9f2419fe0be82f225ec3477bda312f2898b35",
+      "category": "runtime_identity",
+      "reason": "Keep fork package identity and the pinned source baseline explicit.",
+      "regression_tests": [
+        "tests/linker/test_source_provenance.py",
+        "tests/scripts/test_public_install.py"
+      ],
+      "extension_point": "Distribution metadata and shared version constants; keep project, upstream and dataset versions separate."
+    },
+    {
+      "path": "src/lerobot/__version__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "d12aafaa9e573f408ce0d06654b519ba97832738",
+      "current_sha256": "b09230afe339f7f302e99da1a69a7a0aaab17316b5631e2a8c5fe8b5cb3e84d5",
+      "category": "runtime_identity",
+      "reason": "Keep fork package identity and the pinned source baseline explicit.",
+      "regression_tests": [
+        "tests/linker/test_source_provenance.py",
+        "tests/scripts/test_public_install.py"
+      ],
+      "extension_point": "Distribution metadata and shared version constants; keep project, upstream and dataset versions separate."
+    },
+    {
+      "path": "src/lerobot/async_inference/constants.py",
+      "status": "modified",
+      "baseline_blob_sha1": "56910e67f17f7dd62b65ed5ff3e39b2abb00132a",
+      "current_sha256": "55172ce0567bb63c7718b2548e49b849b7e2e24d997cd60253966cd3ddc725a5",
+      "category": "async_inference",
+      "reason": "Retain RTC negotiation, ordered model execution, timing and optional deployment diagnostics.",
+      "regression_tests": [
+        "tests/async_inference/test_policy_server.py",
+        "tests/linker/test_pi05_service.py",
+        "tests/linker/test_policy_diagnostics.py"
+      ],
+      "extension_point": "Inject TelemetrySink for diagnostics; keep protocol/model-worker changes explicit until upstream supplies equivalent service hooks."
+    },
+    {
+      "path": "src/lerobot/async_inference/helpers.py",
+      "status": "modified",
+      "baseline_blob_sha1": "54f0ca69f4f0b5e5fbff568c027d56a6c4d5d54b",
+      "current_sha256": "13afabb1650493bd5c1d9df903e33600b5a9cf41e575a3ac3b1879f838f7bb61",
+      "category": "async_inference",
+      "reason": "Retain RTC negotiation, ordered model execution, timing and optional deployment diagnostics.",
+      "regression_tests": [
+        "tests/async_inference/test_policy_server.py",
+        "tests/linker/test_pi05_service.py",
+        "tests/linker/test_policy_diagnostics.py"
+      ],
+      "extension_point": "Inject TelemetrySink for diagnostics; keep protocol/model-worker changes explicit until upstream supplies equivalent service hooks."
+    },
+    {
+      "path": "src/lerobot/async_inference/model_worker.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "b1ed6eb1ab9b5a29124e81a0ea98ace90e28b9e0dc4d0df305b6e213231394b7",
+      "category": "async_inference",
+      "reason": "Retain RTC negotiation, ordered model execution, timing and optional deployment diagnostics.",
+      "regression_tests": [
+        "tests/async_inference/test_policy_server.py",
+        "tests/linker/test_pi05_service.py",
+        "tests/linker/test_policy_diagnostics.py"
+      ],
+      "extension_point": "Inject TelemetrySink for diagnostics; keep protocol/model-worker changes explicit until upstream supplies equivalent service hooks."
+    },
+    {
+      "path": "src/lerobot/async_inference/policy_server.py",
+      "status": "modified",
+      "baseline_blob_sha1": "c43aeed8031c10300fc1dea82889ce74da846f0e",
+      "current_sha256": "1397b1b1436dc7073ac4c81e920c528ca27c9115d0012d743d7bd84b84a8eb46",
+      "category": "async_inference",
+      "reason": "Retain RTC negotiation, ordered model execution, timing and optional deployment diagnostics.",
+      "regression_tests": [
+        "tests/async_inference/test_policy_server.py",
+        "tests/linker/test_pi05_service.py",
+        "tests/linker/test_policy_diagnostics.py"
+      ],
+      "extension_point": "Inject TelemetrySink for diagnostics; keep protocol/model-worker changes explicit until upstream supplies equivalent service hooks."
+    },
+    {
+      "path": "src/lerobot/cameras/reachy2_camera/configuration_reachy2_camera.py",
+      "status": "modified",
+      "baseline_blob_sha1": "b40bfe71bb396de212419f383c1b9c58bac19eed",
+      "current_sha256": "b9cb0d85a62eb7fb819a625b923a0c4144c9c8a6bdaece6978f54fad892177a1",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/cameras/zmq/camera_zmq.py",
+      "status": "modified",
+      "baseline_blob_sha1": "cd32a117b83c48704d3460bee71a8b4bc9835653",
+      "current_sha256": "94c4dcea714799d06ce23f55f6361e9639077fe433db2d075b09a601a326c4a3",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/common/train_utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "a300cc76c93659bbc01e100eeaa4c13327a3f75b",
+      "current_sha256": "560295bedd1f19ebecc6a8f4b3b20d1d5bd68e694d8730f46a6a346b5f6d5a46",
+      "category": "training_integration",
+      "reason": "Preserve training/resume hardware bindings, checkpoint selection and training-state integration.",
+      "regression_tests": [
+        "tests/linker/test_training_hooks.py",
+        "tests/linker/test_hardware_contract.py",
+        "tests/linker/test_pi05_training_checkpoint_metrics.py",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Required lerobot.training_hooks/default provider; retain core checkpoint orchestration until upstream exposes equivalent hooks."
+    },
+    {
+      "path": "src/lerobot/configs/default.py",
+      "status": "modified",
+      "baseline_blob_sha1": "0734d0bc2704ec318c6e2ac7846eaba3b550ce2b",
+      "current_sha256": "d726866162aaedc3383f6947787dacf653bc975234026887516dba23bc020e11",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/configs/train.py",
+      "status": "modified",
+      "baseline_blob_sha1": "1240b749ce006d4825e50603015e2375274ee1af",
+      "current_sha256": "af9746bec61d78751502d8173e7135fc0bec392289450f3af742724c39d79abd",
+      "category": "training_integration",
+      "reason": "Preserve training/resume hardware bindings, checkpoint selection and training-state integration.",
+      "regression_tests": [
+        "tests/linker/test_training_hooks.py",
+        "tests/linker/test_hardware_contract.py",
+        "tests/linker/test_pi05_training_checkpoint_metrics.py",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Required lerobot.training_hooks/default provider; retain core checkpoint orchestration until upstream exposes equivalent hooks."
+    },
+    {
+      "path": "src/lerobot/configs/value.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "05b7967e36d5396010ddc7c1fd83d4807702587deeb453c0d4519edaa365d384",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/configs/value_eval.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "c9341096fc3514057b5eca240dc1861dd81c4b37dbd5e275f75f8ceef78f08e6",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/configs/value_reward.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "9219dd65d787d34ba99f1e24886a442fa2f62d65a576225887fb086858bc093c",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/configs/value_train.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "56b3b2fdbc1e1c9777a569b0b55ba61243badcdf45db61c99047e4117f7f76a6",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/datasets/backward_compatibility.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e6fc804f37f7968b1a7bf8d01a21360c59b89ee8de8ac38415deb8bf339d8caa",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/compute_stats.py",
+      "status": "modified",
+      "baseline_blob_sha1": "02ecd81a4c14e50486f5b52a65a8bda045ebac2a",
+      "current_sha256": "364d0fc233a11bb65ba9b89feb843873b90c7512fc3b52efca79c253d3fac4f1",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/dataset_writer.py",
+      "status": "modified",
+      "baseline_blob_sha1": "90cbf5f2d8caf98f681821fb4a03733e09a5f85e",
+      "current_sha256": "26b0f433519fc2dadb22b73eca9a188f3d2f4f36cb7caa346f1dfdf75bb231e4",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/factory.py",
+      "status": "modified",
+      "baseline_blob_sha1": "a727bf9242b795504c67bc374476d2685a1064e0",
+      "current_sha256": "30f5060ee905c91f7794e22f322328a5f925b8259f4b5002293ab48e8e8b53ac",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/image_writer.py",
+      "status": "modified",
+      "baseline_blob_sha1": "41790b46aefcd0fe7c2064a3a6856ca7151e4b42",
+      "current_sha256": "9803f13729467a9967bf25d7b069e09f7299eee21ed3be28a29d06bf32b08e02",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/lerobot_dataset.py",
+      "status": "modified",
+      "baseline_blob_sha1": "4c44bc543384688ac47c3911cf37acc340249668",
+      "current_sha256": "1f3fa7fa8dd6d6f14c8578a47d11dda2c4301d0d06be104b3f6fb9d514761e29",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/online_buffer.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "f60e138d014767e373b16d2c5fe837aee21bd6248bd2f69898064e0313403991",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/push_dataset_to_hub/utils.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "c46e3ba71f434966a79d723f5a696497c057b655fab5bdc47bf4b6100554fb5a",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/recap.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4ef2ee55ed8a24b157a61d055eb13a6e49e8d29aaffccf8ea36faff58073ae0b",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/datasets/transforms.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e06991117ed86bfb443278e3aa7a562725c2fb0414c3cb00c0979b51028215a5",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "9fde26067f21837642fe1220713aeb91d76d8a4e",
+      "current_sha256": "efa6ab609bd8c2b05a3ba2b209cc6a1a2c146539678a22b515884b5a68f77522",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/v30/augment_dataset_quantile_stats.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "60dc1a50d7cb525e18a05716bc538e1464fed72e72207d4f4bf4213586ee312f",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/v30/convert_dataset_v21_to_v30.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "5268af97f66bab5ab924dfff601297d5b0ea42eff192c8d3a3c29ed408da1b6c",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/video_utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "ef3005dd850e004b33b3275c48eb2adcd777c4ae",
+      "current_sha256": "6b6a74063e5625413339f7204a1783c9d2f3c4c01f403906558f5d211f4f855f",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/datasets/video_writer.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e4fcadbe4e9d9b96fa05fab67ac547c8aa7354526601b03c370e659bb263c7fd",
+      "category": "dataset_media",
+      "reason": "Retain fork dataset recording, statistics, image/video handling and conversion compatibility.",
+      "regression_tests": [
+        "tests/datasets",
+        "tests/linker/test_mcap_roundtrip.py",
+        "tests/linker/test_capture_pipeline.py",
+        "tests/linker/test_streaming_video.py"
+      ],
+      "extension_point": "Use the Linker dataset adapter for new compatibility code; existing internal writer changes remain explicit fork patches."
+    },
+    {
+      "path": "src/lerobot/envs/configs.py",
+      "status": "modified",
+      "baseline_blob_sha1": "312b02625f7aad976c1d7c4f2eeb0d15597a0f57",
+      "current_sha256": "2a844af4866a31fee917a06358ea4485408bb32bdfb1debc9b83cf26a4c22eaf",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/model/kinematics.py",
+      "status": "modified",
+      "baseline_blob_sha1": "45bd7d4384441f044e34d5bf568535f441aa5231",
+      "current_sha256": "75e0559d5caab831f79dea531357bebfd65de6c4e9681c2e32a9faa7cc4e4963",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/policies/__init__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "a95d23b913e9afe466d485112cfa99156cc3bf4c",
+      "current_sha256": "1028c7a588e98ecae361d7261042a42da620ef0580eddbd21763622d5cb17e64",
+      "category": "policy_registry",
+      "reason": "Retain policy availability, factory and pretrained loading integration for the fork's supported models.",
+      "regression_tests": [
+        "tests/policies",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Policy configuration registry and pretrained model interfaces; keep factory additions separate from model algorithms."
+    },
+    {
+      "path": "src/lerobot/policies/act/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "04602009852778a28be44647b6e7ba445dae3a95",
+      "current_sha256": "146d6951776b64e59dc001ea3b0a899c69d3556dab58ae890f6cf2c34764e0d2",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/diffusion/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "d332d79c89ecbb7abca0ad9d2aefb3db409cbb3f",
+      "current_sha256": "0cae7913f1322708cd024ebc0bd07f4736ca2ba3bf52cdcc3a90999f76116b5e",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/eo1/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "3f36fd805a15a2392d5e11690267dfb88a492f6f",
+      "current_sha256": "253fb60de72a0d5b86d83a7f32ca3902d7b08e6b7d1948f5bf45d57fff684098",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/evo1/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "6c4284fb98de7e535a1d350fa3cff5c72c9688b8",
+      "current_sha256": "6eb49a0cbf7a19791e96b0389a3e8c18811a6840afecf59c4e59041c2bc96802",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/factory.py",
+      "status": "modified",
+      "baseline_blob_sha1": "3527a1821598f507699d99f6f50c7bc4ed19c6e1",
+      "current_sha256": "bb65ee54f027805ebd46d9643eb8030e05feb3855657bb1b061836984399eebc",
+      "category": "policy_registry",
+      "reason": "Retain policy availability, factory and pretrained loading integration for the fork's supported models.",
+      "regression_tests": [
+        "tests/policies",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Policy configuration registry and pretrained model interfaces; keep factory additions separate from model algorithms."
+    },
+    {
+      "path": "src/lerobot/policies/fastwam/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "d78b9ef361b06ee796f145bf22abd0f543c7e104",
+      "current_sha256": "1b807b29c7127c775010e1f881ddda7957e87fc8f1cac528d4938220404d32e0",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/groot/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "ff4937f5c25888cda9942094ed36e684a72dd564",
+      "current_sha256": "8233fadd1925681e278be5951f212a1faf8de89dd7c15ca878d44dae4a255118",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/lingbot_va/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "2ec3c82af7c94fc6e0bea73c4b606b7f62d0a950",
+      "current_sha256": "42d58b096e410ba5275063928657f0e8f0042c730cba44fd2bd57189cb951edd",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/molmoact2/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "9756785d90ff3f951f789e2bcb7f82accdd6fe83",
+      "current_sha256": "ccad6cf51784c0c147f47a4270f3c083ccb5743940b2f983d173533dc2d7180e",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/multi_task_dit/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "0311278c939638284cfb39b858700b274e7bf8fa",
+      "current_sha256": "ffb15442b57da0327c1d63a5b71837d7d1c7e3515b09c812b3e37efeb95539bb",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/pi0/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "1b6e0cda6785b59e4be8d0051a339dbace1f881e",
+      "current_sha256": "4aa81c42c97083fe824f8691118261b002202b2eca0e46943f643c652e894277",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "87a7f551ee322589d133c24b8408c05ea600c81a",
+      "current_sha256": "34c60df6860d3abeba064f01456ff1f44e54570dd9dcb529b91f49b5673234d7",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/capacity.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "61e7ddadedb0297cdc602d8b0eaeddbfe43a4433af5951c8281def42c1798089",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/configuration_pi05.py",
+      "status": "modified",
+      "baseline_blob_sha1": "124e85cc9f1b1f89cc3712d2732acce2dbe608d2",
+      "current_sha256": "28be7efb1e6bb7bd96f75ef8921c6a99bb546c13d7907b679bb635efb89fbf31",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/modeling_pi05.py",
+      "status": "modified",
+      "baseline_blob_sha1": "ee19fd5abe8a5e3422d5e8d6aa707c2cc1f07ac8",
+      "current_sha256": "1f535c7062f1f30aa16ef7c801180beb1eba5d6c571e7136d0666b94031e3f5c",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "57e7c22797b376fbeb9850bc9689b9bdaa67a136aabc2f58d64fbe0dfaa94dc8",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/adaptive_norm.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "2604c16c864c744fa2013cdff993a4d070e8cb897e62b3858b4cc91f4a2a18a3",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/attention.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "bc3dc96614a877096ecb6c6d14912e2468c29a043c0e61af3cd6849e9664bd30",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/base.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "bd7c7e207a1a813ef5e4c271be731b311699c139a9a971d20310e9cd96e61b99",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/constants.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "05d973a315210eba613182a94def92938cc25155b1354415a36d83e818bb7127",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/cublas_workspace.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "19f7a7bf8cac664c3370c4c4b000b496805c7867ed63bdf5d8aa302243b1921d",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/feed_forward.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "57062dcd5aee9511d6777eb442c7300a46f9c5a38b449e43f80049962070e1de",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/heads.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "85b3ee6e996d11b5dcf7956e972d0eee315bd3e2245f259680b9fa29cbbb4c92",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/inference_cache.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "2bad5f70068915a434c02bcc08adfbacd058ca641e858d2a2f7ad159f7380ea6",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/kernels.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "94e0db67b2478f15073a2ccfb194c937dd74648b36883b0d27576e75719e00bf",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/prefix.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "660a0f7bd4c1db88fac08739e71c0e2faf5aad8aa0d5bcd9f4d24050a113e6ed",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/rotary_attention.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "70a73347eec73dd716e8a4b18a9ec4c4da5f574133f5a1fe5b399d2ec6e15735",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/runtime.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "ddbaf96135679a4f3cf01a1aa98a28a7179355286e07a3920c0a6885ee4af579",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/sampler.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "052ce2d92caef9cbcc5c116e8866a932c051506095e5d6824b62e3e7c3110bf4",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/training.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "dd1c9b7299116c322b1ef0ba5609fd1bd21662f852b007f73e0da7921f2330dd",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/vision.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "d73372141ac62283fa36e1b95844084264fdd446e7e349e7d003be4f7f4bfaf5",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/vision_ops.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "138a65e40e81f11a68ce2d80cc3867563b6bb0876c3fd0b82558b9588c598f4f",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/vision_scan.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "1e1de88b1b268cfa2f2f350f9d3714d3d7c09440c1f5d71d18238769ffeab756",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/native_alignment/xla_tanh.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e3f3fc0ed95cc53f01d6803c2b95d849ddfe6343a406b3fa785102665ab2f7b3",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/processor_pi05.py",
+      "status": "modified",
+      "baseline_blob_sha1": "a0b5a9f0e51654e67ab9397d3e59e21fa6388172",
+      "current_sha256": "f2c68380682f7c6309fcc575d19562363e4d23c5f2a26e5e663283638c9bd8fd",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/rtc.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "754d9b8bdabf45c088fa02638a730fa19916230b0bee215d828c05abdf8a070b",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/rtc_norm.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "289e43234dd83a6bfbc8cb1018979e57034dc938f4a3244aa82ec00c4dcb8169",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi05/rtc_sampling.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "355a2ff74e130572a2fab753c682437bdb90ba5d95f9c25081b7b9e4476f6099",
+      "category": "pi05_model",
+      "reason": "Retain hardware capacity, PI05 training/inference alignment and trained or guided RTC execution.",
+      "regression_tests": [
+        "tests/linker/test_pi05_native_alignment.py",
+        "tests/linker/test_pi05_training_resume.py",
+        "tests/linker/test_policy_rtc.py"
+      ],
+      "extension_point": "Policy configuration/implementation extension; native tensor and checkpoint behavior remains a reviewed fork patch."
+    },
+    {
+      "path": "src/lerobot/policies/pi_gemma.py",
+      "status": "modified",
+      "baseline_blob_sha1": "9986f9b798d0915aef0a7538cf816b661aa26e31",
+      "current_sha256": "26894ba0dea65f886940ae97bb6e93001ba59e79756f3dc0774b13b022960fe3",
+      "category": "policy_registry",
+      "reason": "Retain policy availability, factory and pretrained loading integration for the fork's supported models.",
+      "regression_tests": [
+        "tests/policies",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Policy configuration registry and pretrained model interfaces; keep factory additions separate from model algorithms."
+    },
+    {
+      "path": "src/lerobot/policies/pretrained.py",
+      "status": "modified",
+      "baseline_blob_sha1": "8823e5808bfdcad9d7730a9d91c2d161e77b1bc5",
+      "current_sha256": "640ba769e18aa56a26ba4492454bb8a847c7a250f7eaf7079929bf3ea664aa32",
+      "category": "policy_registry",
+      "reason": "Retain policy availability, factory and pretrained loading integration for the fork's supported models.",
+      "regression_tests": [
+        "tests/policies",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Policy configuration registry and pretrained model interfaces; keep factory additions separate from model algorithms."
+    },
+    {
+      "path": "src/lerobot/policies/rtc/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "75d01b125197be8fe0d8eea695755c8598f6df51",
+      "current_sha256": "02346bd6d40b93019503a6e162fe1ab9531427365b135273c834ae777d5de2f3",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/rtc/configuration_rtc.py",
+      "status": "modified",
+      "baseline_blob_sha1": "3d71edf26f783e08dd3a02b8c30e8d7514320e26",
+      "current_sha256": "66fe3b0e1278dc561d4f9ab8e69498e23f8decde3de533006b233b1fc2d9c0ed",
+      "category": "rtc_protocol",
+      "reason": "Retain the versioned RTC request protocol, session state and warmup/negotiation behavior.",
+      "regression_tests": [
+        "tests/linker/test_policy_rtc.py",
+        "tests/linker/test_trained_rtc_deployment.py",
+        "tests/linker/test_pi05_service.py"
+      ],
+      "extension_point": "Versioned RTC protocol and service interfaces; synchronize client and server changes together."
+    },
+    {
+      "path": "src/lerobot/policies/rtc/modeling_rtc.py",
+      "status": "modified",
+      "baseline_blob_sha1": "c1aeed328f8179859d3d94b5d881edafec777ddf",
+      "current_sha256": "93f912fd71118ce4bc3283c5a3030b45d81b75dc61106c814de083332872fc43",
+      "category": "rtc_protocol",
+      "reason": "Retain the versioned RTC request protocol, session state and warmup/negotiation behavior.",
+      "regression_tests": [
+        "tests/linker/test_policy_rtc.py",
+        "tests/linker/test_trained_rtc_deployment.py",
+        "tests/linker/test_pi05_service.py"
+      ],
+      "extension_point": "Versioned RTC protocol and service interfaces; synchronize client and server changes together."
+    },
+    {
+      "path": "src/lerobot/policies/rtc/protocol.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "fb17108b91c1d9c8a336766e6da861908b2b2c6da3b61d7b1ac01bf6d079e5bf",
+      "category": "rtc_protocol",
+      "reason": "Retain the versioned RTC request protocol, session state and warmup/negotiation behavior.",
+      "regression_tests": [
+        "tests/linker/test_policy_rtc.py",
+        "tests/linker/test_trained_rtc_deployment.py",
+        "tests/linker/test_pi05_service.py"
+      ],
+      "extension_point": "Versioned RTC protocol and service interfaces; synchronize client and server changes together."
+    },
+    {
+      "path": "src/lerobot/policies/rtc/session.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "26c86c72afc7613bcb4226f27200d0d12319cdb336f75724d033c1632b8a1469",
+      "category": "rtc_protocol",
+      "reason": "Retain the versioned RTC request protocol, session state and warmup/negotiation behavior.",
+      "regression_tests": [
+        "tests/linker/test_policy_rtc.py",
+        "tests/linker/test_trained_rtc_deployment.py",
+        "tests/linker/test_pi05_service.py"
+      ],
+      "extension_point": "Versioned RTC protocol and service interfaces; synchronize client and server changes together."
+    },
+    {
+      "path": "src/lerobot/policies/rtc/warmup.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "208a421433e5e88f20497e53765b999c2c1685ae70a97e46ae571ca913eef67d",
+      "category": "rtc_protocol",
+      "reason": "Retain the versioned RTC request protocol, session state and warmup/negotiation behavior.",
+      "regression_tests": [
+        "tests/linker/test_policy_rtc.py",
+        "tests/linker/test_trained_rtc_deployment.py",
+        "tests/linker/test_pi05_service.py"
+      ],
+      "extension_point": "Versioned RTC protocol and service interfaces; synchronize client and server changes together."
+    },
+    {
+      "path": "src/lerobot/policies/sac/configuration_sac.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "53a7279b1788e2b9640f8d9bca4ace54f83eb0ce464e3d17846d5cbebacefa72",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sac/modeling_sac.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "48a24a33defe29c8ab1502a7a973319615013ed7cb2571c3dc05e4b226e3d636",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sac/processor_sac.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "6380100cc2d549a145cc6daedad29b271e80d51d08cfd142f63591131d36d0c6",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sac/reward_model/configuration_classifier.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "db3a02e5b675fcc21e2e16df1e0d88eafc4abad19f9b17f222ed971e86f54e38",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sac/reward_model/modeling_classifier.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "fadda15d07c2fa420be13497b18a4142efb2a7cec29e6d23004b1182c4f604a2",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sac/reward_model/processor_classifier.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "c988c66b56834ee69bd14eacb6a584fe920af07b4b086c6a47eed77191f86e86",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "0949a5ffa3e5eb19333857feda020589c17c345e7f05cc8c3fa32c7c57f9439b",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/cache.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "aa0d56d290c2e48dd6682f05e9d08c692029739443afa8d056e152800b9e2d1b",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/configuration_sla_pi05.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4a22447a572d7a13b4be5ea53137ca3ce8e57e7bddb885483a40fe1c3bf3b1e3",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/modeling_sla_pi05.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "ef874ef3023c342cad1f7f7c8cd4d01b78b74f98718c3f324cca344ef5d45afd",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/processor_sla_pi05.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "042a780892caac65bbe4eca487bc8977b19dd6a802c209d144da5266eb2b8028",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/projector.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "fd846d7a86a3b1b13b62916883b0b2d4f93325bdb278b71c3d99bb766befcced",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/sla_pi05/teacher.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e16b9cb6785c705b12cdbfc24869583ea38ef8b295daab9e33c9e82243909aae",
+      "category": "sla_pi05",
+      "reason": "Integrate Spatial Forcing supervision and its teacher and processors with the aligned PI05 backbone.",
+      "regression_tests": [
+        "tests/linker/test_sla_pi05_jax.py",
+        "tests/linker/test_sla_pi05_policy.py",
+        "tests/linker/test_sla_pi05_preprocessing.py",
+        "tests/linker/test_sla_pi05_resume.py",
+        "tests/linker/test_sla_cache.py"
+      ],
+      "extension_point": "Registered SLA policy, preprocessing and training-only feature extraction."
+    },
+    {
+      "path": "src/lerobot/policies/smolvla/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "f8de40269b8c6c93dc9d7c048102932c5e26cfa3",
+      "current_sha256": "518995d5cb706f7e70e8aa606b71c53279f6d6cf6ed8a988c15bb903cc5af16c",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/tdmpc/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "413ea87b8aa47343500041a62de97e6241a8b6cf",
+      "current_sha256": "6227f422719d11a585ba36fc8a724421d3005cbb34350029e3dc491518b8b388",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/vine/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "fc127dd3784bb4190d1d5c037fa82e786ba429c0d7df379945896b267c7d7c06",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/vine/configuration_vine.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "bd519784a1735ebcc660ca4b0e7081352ba257fe14912c3f2d810a61d6a58803",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/vine/modeling_vine.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "cb135faf29979694d6432d707dc9474958306e6d2e3447714bd2b3e2bacee52e",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/policies/vla_jepa/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "2aaa91ccaad1f288d7626ef3c4b9db46e3ff5a62",
+      "current_sha256": "66c698358464f71a4f79936b06e3dfce8e8c95ee858d45ee77639c6e9405bd3b",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/vqbet/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "a4ae9291acc141f92748c46c158738f135feeb2d",
+      "current_sha256": "b80931a074f1bebf79b33bcac668edf999cc657c3665937e697da4e263ce3837",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/policies/wall_x/README.md",
+      "status": "modified",
+      "baseline_blob_sha1": "4426967dec8c249524d044299fcb012afa92f428",
+      "current_sha256": "ca152cafb0954fd6e7a5b848031a222d5937164418f8bf7d71145f3e3bc83565",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/processor/__init__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "6ed762b6a937b20cba85bcd6ac69adfada284206",
+      "current_sha256": "09b62c5a5bcb9a9beed8ca3275143442e9ca9ac89717462f71fe03eb4806fa73",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/processor/converters.py",
+      "status": "modified",
+      "baseline_blob_sha1": "3cd9debf034527dc89214a39e0d1c9f9806c687e",
+      "current_sha256": "382f79a83ef56fcca3f46041467c6a53d96541f2a9e8c0cd45b625ae555cf653",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/processor/core.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "98620ce418cce9ecb891004b7f9a31b87fff927c409ab304a5485a98bf904655",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/processor/joint_observations_processor.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "a31ef2a1e77dda5bd614537e75fcd5dd63728509b28e6438c94a7b3eacc55d55",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/processor/normalize_processor.py",
+      "status": "modified",
+      "baseline_blob_sha1": "73c8922b60dbdf89b23dec1ea7e98a6292bf09ff",
+      "current_sha256": "93ba4f134e08f5395c270f1aab04b63b80d9ed60d4329edbe7f12001635c09e4",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/processor/recap_processor.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e5cd5eb3801857bc8039eecb729a28998342a54cf2520a66413693e32900a20f",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/processor/tokenizer_processor.py",
+      "status": "modified",
+      "baseline_blob_sha1": "967159144f73b7d4c0624538688c75bc5757f547",
+      "current_sha256": "d6075e3dd2032ead585806b87daa20ed5e93032a0364b40a83cc241998e32d52",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/rl/__init__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "8b2d18c54d9b8524fd68bfec066d8875fa62b8e1",
+      "current_sha256": "bf29d398465ad354ff7cc9b0d87b2a268db9f6b3de8fe0fe36f3e1fc694cec27",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/actor.py",
+      "status": "modified",
+      "baseline_blob_sha1": "df703cc7b966b155eaff80d2123b2419408cda24",
+      "current_sha256": "9a73a55ab1cbc10c030599d37ab85107216b6148e85b9ac228b092a9da930606",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/algorithm_training.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "afcedaf7b725d36b294ec8cc8ee1ede0f12d435fc6136a6d33f51159f7fff067",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/algorithms/__init__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "c09bd26fc05160b48110a00c9299d9c77413b649",
+      "current_sha256": "ef2d5e32e7f3cda3a4ac0a94aa9722052af788643aa0a3812a03b7909df2cf4c",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/algorithms/sac/__init__.py",
+      "status": "modified",
+      "baseline_blob_sha1": "9d076bcbb36100622f497b363b3e6b267e47681f",
+      "current_sha256": "1e46372045b97a0aaadc19574703e9872f8a7bc6ead38bed1132c37d982d90fe",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/buffer.py",
+      "status": "modified",
+      "baseline_blob_sha1": "015868196e3e5f0911361c1173d9aa1e5d10dcfe",
+      "current_sha256": "4667c4fab38a5886f1fe354762f9825af0c23f52caea6ecc491f23d0c675e57a",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/data_sources/data_mixer.py",
+      "status": "modified",
+      "baseline_blob_sha1": "04d9691cc8e146e76af9637541345c5d3e9779b2",
+      "current_sha256": "566c75100f0655d648756fa03baa6073b8afcdea8bc92cc9f8bd99b5f683502d",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/eval_policy.py",
+      "status": "modified",
+      "baseline_blob_sha1": "0f42d7573a44a044acf22b15ee1e99fa1143ca42",
+      "current_sha256": "360427afc8912ad03d2451d60ab802a02b041239541ce9ff6a33393099e1685c",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/gym_manipulator.py",
+      "status": "modified",
+      "baseline_blob_sha1": "03f7b4eea21ddc6bdb8a5bce9e55a2310c73de6e",
+      "current_sha256": "42fba2520f5505fec55c6ac09b8453acf6817b5d056fc80b0d0d5bdaf74fd7a0",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/joint_observations_processor.py",
+      "status": "modified",
+      "baseline_blob_sha1": "dc677e26c16715a08d36d0c35d1e209aa00c3e7c",
+      "current_sha256": "57fcc9db4906e0de1842b47164fb9de325353d84e8f1ce4944b79a4b0a258af1",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/learner.py",
+      "status": "modified",
+      "baseline_blob_sha1": "ee95d831eb8b74da93de42eea241482c2015394c",
+      "current_sha256": "018f24d6b0f56e0f1d8782d9b8369a394190662f0dbfabfb4dad77b16ec3489d",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/learner_service.py",
+      "status": "modified",
+      "baseline_blob_sha1": "7a4df71367bcbe44f2778dbb190f256f3605f3bb",
+      "current_sha256": "491b0bd9e2da92b5c93d7341d2daee3ff6c2f047085e5372f6477f5ccd3f8e23",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/portable_paths.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "2a280c6decc7b963b39ff43e3e37c47f0504564d79d3216367af23e00c061d41",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/preprocess_dataset.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "c01fa47615fe5f703fecf576119a086bf0f69b07360318bd16fc00923330cb21",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/process.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "6108e142cfbed7602b3d4d5edf16e83df464fd42ef71237b367e55569cf70a5c",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/queue.py",
+      "status": "modified",
+      "baseline_blob_sha1": "864d798acadd13afec289f374b3167416c581843",
+      "current_sha256": "c901a73ea7a7f9bcdea94615376c587ec49be1705650e4c8556814a0f1c79f30",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/recap.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "6b57775985980bd83ae24f0c95a3754148fce7b197340a01d25a40d68cbd3044",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/rl/review_dataset.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "01c8a3f8fdde40ab10db29857263e45233b61d03435bd44a72ab0fadfed0f8a4",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/select_roi.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4afaf86d262190a79fc878b217023cc644a98018115ba81e8de3839e0d8d196a",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/set_reset_position.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "22bd2367d337fbc026c826b1d617c61aed98dc42f9ddecbb08fbe65058671e81",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/train_rl.py",
+      "status": "modified",
+      "baseline_blob_sha1": "e5ae0f9f56746ab80699579a177b31efe343925d",
+      "current_sha256": "3ac718acfec9c3c73bfc05d06c3e86626e53b0cb6573f7c137e31e484146fdf8",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/trainer.py",
+      "status": "modified",
+      "baseline_blob_sha1": "11847c8423aa2c14bebb63dd551141ec2012e2d1",
+      "current_sha256": "8ddbe97f3b7970a0cfb56862c6eadbc309eb3368338dee629d176562f536bc0f",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/vine_project.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "ae201cac65c42b1fe0b7c35bf41f0fe8c3d5e1276fe02e6ebdc419908007bb07",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/vine_warmstart.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "5ecc7e29b34a94d6dc7205f8bfe387928466211646b12b1dc19aa53b6e89fa94",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/wandb_utils.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "600fdae217993a16732bc8c656bcce785aae304b3f573b69442d52c18b984e6e",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/rl/warmup.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "fcc9b406a9a497ae7d44fe9e71b203337f5d68883b773ad810cb3f54665cc3ec",
+      "category": "rl_vine",
+      "reason": "Retain existing VINE/TD3 and RL environment, replay, preprocessing and online workflow integration.",
+      "regression_tests": [
+        "tests/policies/test_vine_policy.py"
+      ],
+      "extension_point": "Policy/environment registration and standalone RL tools; do not change legacy algorithms during architecture extraction."
+    },
+    {
+      "path": "src/lerobot/robots/bi_so100_follower/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "d509ed07cf80b6c6253db83032af33f5fbb8f9ef682fb8b439c88dcbdf005f45",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/bi_so100_follower/bi_so100_follower.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e5341841e9d0b59efcce959cf8dd7b82bb5b7247ea68b7707421a2a80f2538c4",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/bi_so100_follower/config_bi_so100_follower.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "e39428fc59bec09ebcaf56d47844b3f8493b65f4b1a3d5b935d249fcc642f14b",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/earthrover_mini_plus/earthrover_mini_plus.mdx",
+      "status": "modified",
+      "baseline_blob_sha1": "37509e0a908ef8b69ca33fc8718f8052b63b0d79",
+      "current_sha256": "96f9a8c1383dfdcb5343120920c3e071ddc6698e764ef76768b05e3c9c870752",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/hope_jr/hope_jr.mdx",
+      "status": "modified",
+      "baseline_blob_sha1": "a076e4754acc0f88e53320da293f2fc9ec2d06cf",
+      "current_sha256": "22d67f395fb6de8d0c8acf29d2fab0804f5340c76ca6f16436f2100692fd71f0",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/koch_follower/koch.mdx",
+      "status": "modified",
+      "baseline_blob_sha1": "ef43feb06680f79223d511915a46e352d33ac480",
+      "current_sha256": "b5e0c2b1c5c3cc249fa2f36f519eb0ec44762995df8f39592f7d44714bdf8ba3",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/lekiwi/lekiwi.mdx",
+      "status": "modified",
+      "baseline_blob_sha1": "f651589989a9ba21671a17f076a54d00f0256a5e",
+      "current_sha256": "f04902778f188cf1d9b453e42793f22173b0eb47b66f15b331b7a141ef56fc14",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/so100_follower/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4bdfc99ea8ca2edb12d619e8eb269c64d08fd72d0e8e817050f67ad8f1b782e4",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/so100_follower/config_so100_follower.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "0b22f84d0299f44fdf175d07a18e8dc52585e94dcb9ad54ea9589c1102ebd172",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/so100_follower/robot_kinematic_processor.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "eda94a14c637f41a8980ecf39d08e6cef9f29ce7e60c03e5cf7b5c69de10ae71",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/robots/so100_follower/so100.mdx",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "15916fec0727ebb5aa05fa0ddc0da1d8867f07b331322e81bb681f2a22bf09f0",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/so100_follower/so100_follower.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "886b444619fad7cb6a37e76e7536fa80d3f394b912c964506470a564c713c6d2",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/so101_follower/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4bdfc99ea8ca2edb12d619e8eb269c64d08fd72d0e8e817050f67ad8f1b782e4",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/so101_follower/config_so101_follower.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "0b22f84d0299f44fdf175d07a18e8dc52585e94dcb9ad54ea9589c1102ebd172",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/so101_follower/so101.mdx",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "0a94b54cfc5fe7e5f4ac04a0eecd40e54de0e05447edad76f61aa89bb539fa7e",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/so101_follower/so101_follower.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "886b444619fad7cb6a37e76e7536fa80d3f394b912c964506470a564c713c6d2",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/robots/so_follower/robot_kinematic_processor.py",
+      "status": "modified",
+      "baseline_blob_sha1": "98bb54f67f1d8b57891c215dfca22b7b8441e8de",
+      "current_sha256": "ecdb9d2f097f052df791dce9939cded2c10e24ccdfd1be7e20ae5cd87fce33cc",
+      "category": "processor_kinematics",
+      "reason": "Retain processor, tokenizer and kinematics adaptations used by training and hardware workflows.",
+      "regression_tests": [
+        "tests/processor",
+        "tests/linker/test_kinematics.py",
+        "tests/linker/test_tokenizer_mirror.py"
+      ],
+      "extension_point": "Processor-step and kinematics interfaces; move application-specific behavior into registered steps when equivalent."
+    },
+    {
+      "path": "src/lerobot/robots/so_follower/so100.md",
+      "status": "modified",
+      "baseline_blob_sha1": "ad1154e75a74a496aa74cb1ac1b545238d5174e4",
+      "current_sha256": "53cb2799b0ca665f8d1a62f5fb1dc71deb2d9172f285458bdbe6a99590da30c3",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/so_follower/so101.md",
+      "status": "modified",
+      "baseline_blob_sha1": "27b89266029afbf0aa59be195cc0b4b6ee93ac26",
+      "current_sha256": "22301bb41f28a52974a0ce265fccdad3d7d37c34fe8beddb3527896622fb26ff",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/robots/unitree_g1/config_unitree_g1.py",
+      "status": "modified",
+      "baseline_blob_sha1": "b786c2a337cb347e8733eae7a4ecf23eff97dd9e",
+      "current_sha256": "0f7fec1dba0cc3dbaf83a70d5f765f4bdbe7cbd42bdfce5404be83615f94d377",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/rtc_protocol_version.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "d67328854b3f12db779ccc44ce32bda727fe1fbbefa62d909788c45e9c05c37c",
+      "category": "rtc_protocol",
+      "reason": "Retain the versioned RTC request protocol, session state and warmup/negotiation behavior.",
+      "regression_tests": [
+        "tests/linker/test_policy_rtc.py",
+        "tests/linker/test_trained_rtc_deployment.py",
+        "tests/linker/test_pi05_service.py"
+      ],
+      "extension_point": "Versioned RTC protocol and service interfaces; synchronize client and server changes together."
+    },
+    {
+      "path": "src/lerobot/scripts/lerobot_find_joint_limits.py",
+      "status": "modified",
+      "baseline_blob_sha1": "b269eeeff0d2c2e68c10d53458a4017e6e6e8fb6",
+      "current_sha256": "e266dba08b742efc7446e43374657b7729b894facea0ba64afa13c741b51fb0a",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/scripts/lerobot_train.py",
+      "status": "modified",
+      "baseline_blob_sha1": "8a3222df1835014f9cb69db45056f303022220f9",
+      "current_sha256": "2d7ea5084df4575fa7bb40ad893332653f4897dd9e17dae4ce3df06a5b52e9a6",
+      "category": "training_integration",
+      "reason": "Preserve training/resume hardware bindings, checkpoint selection and training-state integration.",
+      "regression_tests": [
+        "tests/linker/test_training_hooks.py",
+        "tests/linker/test_hardware_contract.py",
+        "tests/linker/test_pi05_training_checkpoint_metrics.py",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Required lerobot.training_hooks/default provider; retain core checkpoint orchestration until upstream exposes equivalent hooks."
+    },
+    {
+      "path": "src/lerobot/scripts/lerobot_value_eval.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "509a2a13f624581bb0ecfd3e0aff501d352e598684b6ffde00f6d9e371830706",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/scripts/lerobot_value_infer.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "b5f22646b3b5275f4abd18c9337b344a3593902ef69d4e231b7a0b8703111857",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/scripts/lerobot_value_train.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4afb521726be74c7cd04f63cc74cb443237f811475b8fdd94389c20e6d20b1ac",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/teleoperators/bi_so100_leader/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "685677375eadc00954fbb8efb7da6aeb384d970ba93a64b71680df47e857fef3",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/bi_so100_leader/bi_so100_leader.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "68f0f373c0580fe01e69d853d0e65bff857131ebd13143c8fe27248a7cd2d373",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/bi_so100_leader/config_bi_so100_leader.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "d18b0d8258996ef1dabf1aa15f4ce505fc53b33add597a852e3dfac81c43720d",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/gamepad/gamepad_utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "22dbb7cca6a4ce28ef33aea737fecd596564309a",
+      "current_sha256": "f970ad2897b3f57d3177333372dd4c58967ba790f7aa59c3cce8c325eece4df1",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/gamepad/teleop_gamepad.py",
+      "status": "modified",
+      "baseline_blob_sha1": "7202f044da25625f143eef620da310ebafb35410",
+      "current_sha256": "34c6ab32b84c1318663562191ecd091ff1a850dd895aa34b5c869b7cdb0e21b1",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/keyboard/teleop_keyboard.py",
+      "status": "modified",
+      "baseline_blob_sha1": "8c60b65990450459c3fbe04684fbef6b778c2cbd",
+      "current_sha256": "54e688d9884b3024853edb4697a801b1e0c045eb9ca44b83f9a97c6fb514d5b2",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so100_leader/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "49a2f8dfb8a0f25d41711484202796f4882d5c22d2cf1a923995795ee74b6362",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so100_leader/config_so100_leader.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "49746c30aee62538d8451b98b04d7ec0be3bc802caae83ab921ba80d2cb5c5c4",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so100_leader/so100_leader.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "35c5d0dc66776c552eea19a78da8ce28d1a22894a646d1c55747c3075628fcd0",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so101_leader/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "49a2f8dfb8a0f25d41711484202796f4882d5c22d2cf1a923995795ee74b6362",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so101_leader/config_so101_leader.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "49746c30aee62538d8451b98b04d7ec0be3bc802caae83ab921ba80d2cb5c5c4",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so101_leader/so101_leader.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "35c5d0dc66776c552eea19a78da8ce28d1a22894a646d1c55747c3075628fcd0",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so_leader/so100.md",
+      "status": "modified",
+      "baseline_blob_sha1": "ad1154e75a74a496aa74cb1ac1b545238d5174e4",
+      "current_sha256": "53cb2799b0ca665f8d1a62f5fb1dc71deb2d9172f285458bdbe6a99590da30c3",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/teleoperators/so_leader/so101.md",
+      "status": "modified",
+      "baseline_blob_sha1": "27b89266029afbf0aa59be195cc0b4b6ee93ac26",
+      "current_sha256": "22301bb41f28a52974a0ce265fccdad3d7d37c34fe8beddb3527896622fb26ff",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/teleoperators/utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "0f0eaf07fec48d242fa0d67650b1b7f4c1219f47",
+      "current_sha256": "4bd456a747490ec2d5c96ed9ef8f82d9ad9986648b41c7a885b15478fe303145",
+      "category": "devices_cli",
+      "reason": "Retain device discovery, controller compatibility and collection/replay command integration.",
+      "regression_tests": [
+        "tests/linker/test_backend_contracts.py",
+        "tests/linker/test_software_camera_discovery.py",
+        "tests/linker/test_teleops.py",
+        "tests/scripts/test_teleop_station.py"
+      ],
+      "extension_point": "Robot/Teleoperator/Camera subclasses and discovery shims; retain old commands and config identifiers."
+    },
+    {
+      "path": "src/lerobot/templates/lerobot_modelcard_template.md",
+      "status": "modified",
+      "baseline_blob_sha1": "c0eb9893e9207194a759ce1d0c404243eccf2a89",
+      "current_sha256": "f7c1aec0cea260cb303085a4159ca9a5f7a3ab558bb753f8bee6dd5e70abce1e",
+      "category": "documentation",
+      "reason": "Retain fork documentation and command/path adaptations alongside upstream attribution.",
+      "regression_tests": [
+        "scripts/check_docs.py",
+        "scripts/check_standalone.py"
+      ],
+      "extension_point": "Local documentation and compatibility entrypoints; no runtime algorithm extension is required."
+    },
+    {
+      "path": "src/lerobot/utils/control_utils.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "14b499c81fa30aa41044611e46b914e78cbc2df609917a32658c2378c01c3019",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/utils/import_utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "0deaf0fcf4c246b11e2f2ae4521d7bff66c2e24a",
+      "current_sha256": "6c54cbbf50c1fe37a4f38399b70dbfb344b20cb1b1e30b707a211cc0f280fd56",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/utils/robot_utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "04b09a4fe77f947350f6916c39542149e26f7089",
+      "current_sha256": "cbe61e5935a528e5878e591723101e8afc4c6baf0969272d389a161704d5137d",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/utils/telemetry.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "79d590f494980e3650ab41636e50f6b6762420e72c0b535033364b424c8d75c6",
+      "category": "async_inference",
+      "reason": "Retain RTC negotiation, ordered model execution, timing and optional deployment diagnostics.",
+      "regression_tests": [
+        "tests/async_inference/test_policy_server.py",
+        "tests/linker/test_pi05_service.py",
+        "tests/linker/test_policy_diagnostics.py"
+      ],
+      "extension_point": "Inject TelemetrySink for diagnostics; keep protocol/model-worker changes explicit until upstream supplies equivalent service hooks."
+    },
+    {
+      "path": "src/lerobot/utils/train_utils.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "a022ef9a7286326e7f89a7a227a60437110bbdad3fb9605b8b401e7f032ad713",
+      "category": "training_integration",
+      "reason": "Preserve training/resume hardware bindings, checkpoint selection and training-state integration.",
+      "regression_tests": [
+        "tests/linker/test_training_hooks.py",
+        "tests/linker/test_hardware_contract.py",
+        "tests/linker/test_pi05_training_checkpoint_metrics.py",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Required lerobot.training_hooks/default provider; retain core checkpoint orchestration until upstream exposes equivalent hooks."
+    },
+    {
+      "path": "src/lerobot/utils/training_hooks.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "b2b35ef8d62285e830c5b15da96aa91e68d3b981389446f92050673607941c44",
+      "category": "training_integration",
+      "reason": "Preserve training/resume hardware bindings, checkpoint selection and training-state integration.",
+      "regression_tests": [
+        "tests/linker/test_training_hooks.py",
+        "tests/linker/test_hardware_contract.py",
+        "tests/linker/test_pi05_training_checkpoint_metrics.py",
+        "tests/linker/test_pi05_training_resume.py"
+      ],
+      "extension_point": "Required lerobot.training_hooks/default provider; retain core checkpoint orchestration until upstream exposes equivalent hooks."
+    },
+    {
+      "path": "src/lerobot/utils/transition.py",
+      "status": "modified",
+      "baseline_blob_sha1": "878114f725bd2ec1b2645bf83dc9e8255b3299a6",
+      "current_sha256": "27bd0a311aee35090b45c612bf5008d4777ce7f2504b8af6fe0877a6cb4754a6",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/utils/utils.py",
+      "status": "modified",
+      "baseline_blob_sha1": "1b162c9119469deac1fa7ac0d44106f580d8e1b5",
+      "current_sha256": "ff5f59d54829c6cfdb900b81515207479727d01bc0310eb55b39fc288a5807ec",
+      "category": "shared_runtime",
+      "reason": "Retain shared runtime, transport and transition helpers required by existing integration workflows.",
+      "regression_tests": [
+        "tests/utils",
+        "tests/async_inference",
+        "tests/linker/test_pipeline_regressions.py"
+      ],
+      "extension_point": "Keep shared helpers framework-neutral; use injected services or processor interfaces for new Linker behavior."
+    },
+    {
+      "path": "src/lerobot/values/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "49c7e67af0a147631d6a1cefefbf3d01745437f0449de3777ee7146dd8fc5161",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/annotations.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "297de75e3b5c4a8ccc2a1864381a8b56a77c50cf48f860039e6765cd564db4e3",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/evaluation.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "94f7c8119128abb589af314dadc6e911e1bdc3601dd751abae625f8463797234",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/evaluation_plots.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "70f016b77dd6c5eca33944fa2b5859b2c4540781f63fcc9d5d7a53b46ab2f97f",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/pistar06/__init__.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "ec6c924ab4302933b240cdf97925b9bd8f68dca27df92b542bacf449eb30cd86",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/pistar06/configuration_pistar06.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "fe342b58a79e66c336aa863f27dbd02e42e9d7719d12a17db2f835c07bdc1af6",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/pistar06/modeling_pistar06.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "4ad0540c1e1fbbd7145b5cf41237ad80d2ed92cd54c1e10c168b74d81cba413c",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/pistar06/processor_pistar06.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "60c6005063b0a4c2bfe4483ae8c59a86109fdef1de74f5596e3f7d14101901cb",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    },
+    {
+      "path": "src/lerobot/values/rewards.py",
+      "status": "added",
+      "baseline_blob_sha1": null,
+      "current_sha256": "0c3a32a238b6d5c6ccabea01277f3a91c615009cc01c37e70570f1b451e7b110",
+      "category": "recap",
+      "reason": "Retain optional Evo-RL RECAP value learning, validated dataset sidecars and PI05 advantage conditioning.",
+      "regression_tests": [
+        "tests/value",
+        "tests/datasets/test_recap.py",
+        "tests/datasets/test_recap_loading.py",
+        "tests/processor/test_recap_processor.py",
+        "tests/linker/test_recap_pi05_alignment.py",
+        "tests/gpu/test_recap_pi05_cuda.py",
+        "tests/gpu/test_recap_value_cuda.py"
+      ],
+      "extension_point": "Standalone value models, sidecar dataset overlay and serialized processor step; preserve the aligned PI05 core and keep conditioning opt-in."
+    }
+  ]
+}

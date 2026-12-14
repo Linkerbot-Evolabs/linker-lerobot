@@ -1,0 +1,10 @@
+{
+  "fps": 30,
+  "jpeg_quality": 95,
+  "decoder": "turbo",
+  "cameras": [
+    {"role": "head", "usb_width": 5184, "usb_height": 1600, "eye_width": 2592, "eye_height": 1600},
+    {"role": "left", "usb_width": 4000, "usb_height": 1200, "eye_width": 1920, "eye_height": 1200},
+    {"role": "right", "usb_width": 4000, "usb_height": 1200, "eye_width": 1920, "eye_height": 1200}
+  ]
+}

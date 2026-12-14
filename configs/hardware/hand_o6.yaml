@@ -1,0 +1,5 @@
+# Example O6 right-hand configuration; set the CAN interface for your station.
+side: right
+can_interface: can1
+update_rate: 100
+force_feedback: false

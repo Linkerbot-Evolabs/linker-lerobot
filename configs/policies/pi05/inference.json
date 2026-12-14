@@ -1,0 +1,38 @@
+{
+  "model_id": "lerobot/pi05_libero_finetuned_v044",
+  "model_revision": "8e174154ef5f6c60a8da12ae99c303d8963138c1",
+  "model_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+  "checkpoint_path": null,
+  "observations_path": null,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "compile_model": false,
+  "native_alignment": true,
+  "warmup_runs": 3,
+  "benchmark_runs": 30,
+  "seed": 42,
+  "sample_frames": [
+    0,
+    30,
+    60
+  ],
+  "dataset_id": "lerobot/libero",
+  "dataset_revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "tokenizer_id": "google/paligemma-3b-pt-224",
+  "tokenizer_revision": "35e4f46485b4d07967e7e9935bc3786aad50687c",
+  "tokenizer_path": null,
+  "service_host": "127.0.0.1",
+  "service_port": 8081,
+  "request_timeout_s": 10.0,
+  "service_fps": 30,
+  "libero_suite": "libero_spatial",
+  "libero_task_ids": [
+    0
+  ],
+  "libero_episodes": 2,
+  "libero_device": "cuda",
+  "libero_cpu_threads": 6,
+  "libero_assets_revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+  "libero_gl": "egl",
+  "libero_egl_vendor": null
+}

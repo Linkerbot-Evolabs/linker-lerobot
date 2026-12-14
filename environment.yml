@@ -1,0 +1,20 @@
+name: linker-lerobot
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # Keep ROS extensions on their host CPython ABI. ROS itself is installed by apt.
+  - python=3.12
+  - pip
+  - setuptools>=80,<81
+  - wheel
+  - packaging>=24.2,<26
+  - nodejs=22
+  - ffmpeg=6.1.*
+  # CMake and build tooling belong to Conda, never to the Python lock.
+  # ROS builds explicitly use the host CMake/Python toolchain.
+  - cmake>=3.29,<4.2
+  - ninja
+  - pkg-config
+  - git
+  - make

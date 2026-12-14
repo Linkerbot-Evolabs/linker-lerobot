@@ -1,0 +1,44 @@
+name: Upstream LeRobot native regression
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run: { shell: "bash -el {0}" }
+    env:
+      LEROBOT_CI_CONDA_ENV: linker-lerobot-ci-${{ github.run_id }}-${{ github.run_attempt }}-upstream
+      CUDA_VISIBLE_DEVICES: ""
+      LEROBOT_TEST_DEVICE: cpu
+      PIP_NO_CACHE_DIR: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: { lfs: true, persist-credentials: false, submodules: false }
+      - name: Simulation and hardware SDK build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git curl libglib2.0-0 libegl1-mesa-dev \
+            libgl1-mesa-dev libusb-1.0-0-dev speech-dispatcher libgeos-dev portaudio19-dev
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        with:
+          activate-environment: linker-lerobot-ci-upstream-bootstrap
+          python-version: "3.12"
+          auto-activate-base: false
+          channels: conda-forge
+      - name: Install all upstream extras in an isolated Conda environment
+        run: python3 scripts/ci_run.py -- bash scripts/ci_upstream.sh install cpu
+      - name: Upstream pytest and train/resume/eval E2E (CPU)
+        run: python3 scripts/ci_run.py -- bash scripts/ci_upstream.sh test cpu
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: upstream-cpu-results
+          path: outputs/ci/
+          if-no-files-found: warn
+          retention-days: 7

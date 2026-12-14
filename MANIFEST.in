@@ -1,0 +1,87 @@
+include README.md README.zh-CN.md CONTRIBUTING.md MAINTAINERS.md SECURITY.md CODE_OF_CONDUCT.md CHANGELOG.md
+include .gitmodules third_party/README.md
+include .editorconfig .pre-commit-config.yaml
+recursive-include .github/workflows *.yml
+# Local assistant settings and working notes are not distribution resources.
+prune .claude
+prune .codex
+prune .agents
+include src/lerobot/templates/lerobot_modelcard_template.md
+include src/lerobot/datasets/card_template.md
+recursive-include src/lerobot/templates *.md
+recursive-include src/lerobot/annotations/steerable_pipeline/prompts *.txt
+include src/lerobot/envs/metaworld_config.json
+include src/lerobot/transport/services.proto
+recursive-include src/linker_lerobot/web/static *
+
+include NOTICE
+recursive-include provenance *.md *.json
+include provenance/evo-rl/LICENSE provenance/spatial-forcing/LICENSE
+include provenance/primitive/LICENSE provenance/primitive/LICENSE.apache-2.0 provenance/primitive/NOTICE
+recursive-include docs *.md *.py
+include docs/recap-gpu-validation.json
+recursive-include docs/images *.png
+recursive-include docs/images/recap *.svg
+recursive-include media/showcase *.md *.html *.svg *.webp *.png *.gif *.mp4
+include examples/README.md
+recursive-include examples/linker *.py
+recursive-include src/linker_lerobot/pico/roboteleop_msgs *
+recursive-include src/linker_lerobot/ros2/rokae_control_msgs *
+recursive-include src/linker_lerobot/cameras/native_jpeg *
+
+recursive-include src/linker_lerobot/cameras/decxin_driver *
+
+recursive-include src/linker_lerobot/ros2/hand_driver *
+recursive-include src/linker_lerobot/ros2/hand_sdk_vendor *
+
+include environment*.yml
+recursive-include configs *.json *.yaml *.md
+recursive-include scripts *.py *.sh *.lock
+recursive-include constraints *.lock *.txt *.json
+
+
+
+recursive-include third_party/linker_pico_servo *.cpp *.hpp *.xml *.msg *.srv CMakeLists.txt
+
+# Legacy symlink aliases are source-checkout conveniences; the manifest resolves them in sdists.
+exclude config/arm.yaml
+exclude config/arm_safety/README.md
+exclude config/hand_o6.yaml
+exclude config/pico_dual/arm.template.json
+exclude config/pico_dual/hand-left.template.json
+exclude config/pico_dual/hand-right.template.json
+exclude config/pico_dual/preset.template.json
+exclude config/station_dual_o6_pico.json
+exclude config/station_dual_o6_pico_nocam.json
+exclude config/station_dual_o6_pico_nocam_servo.json
+exclude config/station_dual_o6_pico_servo.json
+exclude config/station_right_o6.json
+exclude config/station_right_o6_pico.json
+exclude config/station_right_o6_pico_nocam.json
+exclude config/station_right_o6_pico_nocam_servo.json
+exclude config/station_right_o6_pico_servo.json
+exclude configs/pi05_box_rtc.json
+exclude configs/pi05_deploy_box_rtc.json
+exclude configs/pi05_deploy_durian.json
+exclude configs/pi05_durian.json
+exclude configs/pi05_inference.json
+exclude configs/pi05_rtc_training.json
+exclude configs/policy_box_rtc.json
+exclude configs/policy_durian.json
+exclude configs/policy_session.json
+
+include src/linker_lerobot/pico/pico_teleop_pkg/PROTOCOL_NOTICE.md
+recursive-include src/linker_lerobot/pico/pico_teleop_pkg/proto *.proto
+
+# Source distribution completeness: documentation links to these trees.
+recursive-include tests *.py *.json
+recursive-include examples/training *.py *.sh *.md
+recursive-include web/src *.ts *.vue *.js *.json *.css *.md *.d.ts
+recursive-include web/public *
+recursive-include web/e2e *.ts
+include web/package.json web/package-lock.json web/index.html web/vite.config.ts
+include web/playwright.config.ts web/playwright.core.config.ts web/playwright.review.config.ts
+include web/tsconfig.json web/tsconfig.app.json web/tsconfig.node.json web/review-test-files.ts
+prune web/node_modules
+prune web/test-results
+prune web/dist

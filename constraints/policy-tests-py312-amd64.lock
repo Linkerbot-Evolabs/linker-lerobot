@@ -1,0 +1,9 @@
+# Optional CPU policy dependencies for the LeRobot 0.6.1 capture profile.
+# Resolved against ros2-jazzy-py312-amd64.lock without changing its pins.
+markdown-it-py==4.2.0
+mdurl==0.1.2
+rich==15.0.0
+shellingham==1.5.4
+tokenizers==0.22.2
+transformers==5.5.4
+typer==0.27.3

@@ -1,0 +1,21 @@
+{
+  "urdf_path": "models/dual-driver.urdf",
+  "update_rate": 100,
+  "interpolate_from_desired_state": true,
+  "arms": {
+    "left": {
+      "remote_ip": "",
+      "local_ip": "",
+      "enforce_joint_safety": true,
+      "power_off_on_deactivate": true,
+      "auto_reconnect_rt": true
+    },
+    "right": {
+      "remote_ip": "",
+      "local_ip": "",
+      "enforce_joint_safety": true,
+      "power_off_on_deactivate": true,
+      "auto_reconnect_rt": true
+    }
+  }
+}

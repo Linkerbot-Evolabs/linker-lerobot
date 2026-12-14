@@ -1,0 +1,7 @@
+# uv `--override` file for ROS 2 Jazzy hosts: the ROS python bindings (rclpy msgs, pinocchio, cv_bridge)
+# are built against NumPy 1.x, while lerobot's rerun-sdk pin declares numpy>=2 (it only warns at runtime).
+# Overrides *replace* those declared constraints during resolution instead of intersecting with them.
+#   uv pip install --override constraints/ros2-jazzy-overrides.txt -e ".[linker,test]"
+numpy<2
+scipy<1.16
+opencv-python-headless<4.12

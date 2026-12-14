@@ -1,0 +1,16 @@
+uint32 protocol_version 1
+string driver_id
+uint64 generation
+string owner_id
+string operation_id
+# begin | retry | clear | drag | stop | reconnect | finish | detach
+string operation
+string recovery_action "clear_alarm"
+float64 timeout_sec 30.0
+---
+uint8 code
+string message
+bool stop_confirmed
+ArmRecoveryState state
+---
+ArmRecoveryState state
