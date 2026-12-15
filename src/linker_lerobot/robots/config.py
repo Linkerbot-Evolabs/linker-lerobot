@@ -17,6 +17,7 @@ import abc
 import contextlib
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Literal
 
 import draccus
@@ -129,6 +130,12 @@ class ArmConfig(draccus.ChoiceRegistry, abc.ABC):
     @property
     def type(self) -> str:
         return str(self.get_choice_name(self.__class__))
+
+
+@ArmConfig.register_subclass("mujoco")
+@dataclass(kw_only=True)
+class MujocoArmConfig(ArmConfig):
+    """seven-axis arm attached to the composite robot's shared MuJoCo scene."""
 
 
 @ArmConfig.register_subclass("mock")
@@ -273,6 +280,15 @@ class NoneHandConfig(HandConfig):
     """No hand attached (arm-only robot)."""
 
 
+@HandConfig.register_subclass("mujoco")
+@dataclass(kw_only=True)
+class MujocoHandConfig(HandConfig):
+    def __post_init__(self):
+        super().__post_init__()
+        if self.model != "o6":
+            raise ValueError("MuJoCo requires an O6 hand")
+
+
 @HandConfig.register_subclass("mock")
 @dataclass(kw_only=True)
 class MockHandConfig(HandConfig):
@@ -310,6 +326,42 @@ class Ros2ControlForwardHandConfig(HandConfig):
 
 
 # ------------------------------------------------------------------------------------- robot
+@CameraConfig.register_subclass("mujoco")
+@dataclass(kw_only=True)
+class MujocoCameraConfig(CameraConfig):
+    source: str
+
+    def __post_init__(self):
+        from .dual_o6_scene import CAMERA_NAMES
+
+        if self.source not in CAMERA_NAMES:
+            raise ValueError(f"Unknown MuJoCo camera {self.source!r}")
+        if not (self.width and 1 <= self.width <= 1920 and self.height and 1 <= self.height <= 1080):
+            raise ValueError("MuJoCo camera dimensions must be within 1920 × 1080")
+
+
+@dataclass(kw_only=True)
+class WorkcellConfig:
+    urdf_path: str
+    workcell: str | None = None
+    scene: str = "durian_in_box"
+    object_positions: dict[str, list[float]] = field(default_factory=dict)
+
+    def __post_init__(self):
+        from linker_lerobot.sim_workbench.object_layout import normalize_object_positions
+
+        from .dual_o6_scene import SCENES
+
+        self.object_positions = normalize_object_positions(self.object_positions)
+        if self.workcell is not None:
+            self.workcell = self.workcell.strip() or None
+        if self.urdf_path.strip():
+            self.urdf_path = str(Path(self.urdf_path).expanduser())
+
+        if not self.urdf_path.strip() or self.scene not in SCENES:
+            raise ValueError("Select a MuJoCo workcell URDF and a supported simulation scene")
+
+
 @RobotConfig.register_subclass("linker_arm_hand")
 @dataclass
 class LinkerArmHandRobotConfig(RobotConfig):
@@ -329,6 +381,8 @@ class LinkerArmHandRobotConfig(RobotConfig):
     cameras: dict[str, CameraConfig] = field(default_factory=dict)
     calibration_files: dict[str, str] = field(default_factory=dict)
 
+    simulation: WorkcellConfig | None = None
+
     # ROS 2 integration
     publish_descriptor: bool = True
     publish_unified_joint_topics: bool = True
@@ -345,6 +399,20 @@ class LinkerArmHandRobotConfig(RobotConfig):
         else:
             if self.arm is None and getattr(self, f"{self.side}_arm") is None:
                 raise ValueError(f"side={self.side!r} requires arm (or {self.side}_arm)")
+
+        for side in self.sides:
+            arm, hand = self.arm_for(side), self.hand_for(side)
+            if self.simulation is not None:
+                if arm.type != "mujoco" or hand.type not in {"mujoco", "none"}:
+                    raise ValueError("MuJoCo stations require simulated arms and O6 hands")
+                names = [f"{side[0]}_joint_{i}" for i in range(1, 8)]
+                if arm.joint_names and arm.joint_names != names:
+                    raise ValueError(f"{side} seven-axis arm requires joint order {names}")
+                arm.joint_names = names
+            elif "mujoco" in (arm.type, hand.type):
+                raise ValueError("MuJoCo devices require a simulation workcell")
+        if any((cam.type == "mujoco") != (self.simulation is not None) for cam in self.cameras.values()):
+            raise ValueError("All cameras must use the selected workcell backend")
 
     # helpers ----------------------------------------------------------------------------
     @property

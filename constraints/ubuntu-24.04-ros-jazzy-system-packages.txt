@@ -27,6 +27,8 @@ iproute2
 usbutils
 v4l-utils
 libopencv-dev
+libegl1
+libgl1
 libusb-1.0-0-dev
 libjpeg-dev
 libavcodec-dev
@@ -38,6 +40,7 @@ psmisc
 ros-jazzy-realtime-tools
 ros-jazzy-urdf
 ros-jazzy-ros-base
+ros-jazzy-rosbag2-py
 ros-jazzy-pinocchio
 ros-jazzy-cv-bridge
 ros-jazzy-camera-info-manager

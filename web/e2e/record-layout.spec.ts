@@ -205,3 +205,109 @@ for (const width of [1440, 1024, 390]) {
     }
   })
 }
+
+async function cameraAndRecordingLayout(page: Page) {
+  return page.evaluate(() => {
+    const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+    const camera = rect('.camera-panel'), button = rect('.record-actions button')
+    const controls = rect('.controls-column'), monitor = rect('.arm-joint-panel')
+    const round = Math.round
+    return {
+      monitorAboveCameras: monitor.bottom <= camera.top,
+      columns: getComputedStyle(document.querySelector('.cams')!).gridTemplateColumns.split(' ').length,
+      tiles: Array.from(document.querySelectorAll('.cams > .cam'), node => {
+        const tile = node.getBoundingClientRect()
+        return [round(tile.left - camera.left), round(tile.top - camera.top), round(tile.width), round(tile.height)]
+      }),
+      button: [round(button.left - controls.left), round(button.top - controls.top), round(button.width)],
+    }
+  })
+}
+
+test('simulation adds controls inside the native recording layout', async ({ page }) => {
+  const native = { ...snapshot(100), teleop_type: 'linker_keyboard' }
+  const sim = {
+    ...native,
+    simulation: { scene: 'durian_in_box', object_positions: {}, demo: { state: 'idle' } },
+    teleop: { browser_input: true, require_clutch: true },
+  }
+  let current: typeof native | typeof sim = native
+  await page.route('**/api/status', route => route.fulfill({ json: { mock: true, data_root: '/layout', session: current } }))
+  await page.route('**/api/tasks', route => route.fulfill({ json: [] }))
+  await page.route('**/camera/**', route => route.fulfill({
+    body: pixel, contentType: 'image/png', headers: { 'X-Frame-Id': 'layout-frame' },
+  }))
+  await page.routeWebSocket('**/api/session/ws', socket => socket.send(JSON.stringify(current)))
+
+  const widths = [1440, 1024, 390]
+  const layouts = new Map<number, Awaited<ReturnType<typeof cameraAndRecordingLayout>>>()
+  for (const session of [native, sim]) {
+    current = session
+    await page.goto('/record')
+    const panel = page.locator('.camera-panel')
+    await expect(panel.getByRole('heading', { name: /相机.*3 路/ })).toBeVisible()
+    await expect(panel.locator('.camera-telemetry')).toContainText('tick 100')
+    await expect(panel.locator('.cam')).toHaveCount(3)
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 })
+      const layout = await cameraAndRecordingLayout(page)
+      expect(layout.monitorAboveCameras).toBe(true)
+      expect(layout.columns).toBe(width > 960 ? 2 : 1)
+      if (session === native) layouts.set(width, layout)
+      else expect(layout, 'same panel and control geometry at ' + width).toEqual(layouts.get(width))
+    }
+  }
+
+  const panel = page.locator('.camera-panel')
+  await expect(panel.getByRole('link', { name: 'Pico 头显视图' })).toHaveAttribute('href', `/pico-vr.html?session=${encodeURIComponent(sim.session_id)}`)
+  const resolution = panel.getByRole('combobox', { name: '三视图预览分辨率' })
+  await resolution.selectOption('1920x1080')
+  await expect(panel.locator('.cam canvas')).toHaveCount(3)
+  await panel.getByLabel('预览全部相机').uncheck()
+  await expect(panel.locator('.cam')).toHaveCount(0)
+  await expect(panel.getByText('预览已关闭')).toBeVisible()
+  await panel.getByLabel('预览全部相机').check()
+  await expect(panel.locator('.cam canvas')).toHaveCount(3)
+
+  const record = page.locator('.controls-column > .panel').filter({ has: page.locator('.record-actions') })
+  await expect(record.getByRole('button', { name: '运行示范', exact: true })).toBeVisible()
+  const teleop = page.locator('.controls-column > .panel').filter({ has: page.getByRole('heading', { name: '遥操作', exact: true }) })
+  await expect(teleop.getByRole('button', { name: '启用键盘操控' })).toBeVisible()
+})
+
+test('simulation restores saved poses immediately by default and retains low-speed replay', async ({ page }) => {
+  const saved = { available: true, saved: true, exists: true }
+  const data = snapshot(100)
+  const session = {
+    ...data, robot: { ...data.robot, sides: ['right', 'left'], cameras: [] },
+    initial_pose: { side: 'right', sides: { right: saved, left: saved } },
+    simulation: { scene: 'durian_in_box', object_positions: {}, demo: { state: 'idle' } },
+  }
+  await page.route('**/api/status', route => route.fulfill({ json: { mock: true, data_root: '/layout', session } }))
+  await page.route('**/api/tasks', route => route.fulfill({ json: [] }))
+  await page.routeWebSocket('**/api/session/ws', socket => socket.send(JSON.stringify(session)))
+  const requests: Record<string, unknown>[] = []
+  await page.route('**/api/session/initial-pose', route => {
+    requests.push(route.request().postDataJSON())
+    return route.fulfill({ json: session.initial_pose })
+  })
+  await page.goto('/record')
+  const panel = page.locator('.initial-pose-panel')
+  const instant = panel.getByRole('checkbox', { name: '立即复位' })
+  await expect(instant).toBeChecked()
+  await panel.getByRole('button', { name: '右侧回初始位姿' }).click()
+  await expect.poll(() => requests.length).toBe(1)
+  expect(requests[0]).toMatchObject({ operation: 'restore', side: 'right', instant: true })
+  const both = panel.getByRole('button', { name: '双臂一起回初始位姿' })
+  await both.click()
+  await expect.poll(() => requests.length).toBe(2)
+  expect(requests[1]).toMatchObject({ operation: 'restore_both', instant: true })
+  await instant.uncheck()
+  await both.click()
+  const dialog = page.locator('dialog[open]')
+  await expect(dialog).toContainText('左右臂将依次低速回到')
+  expect(requests).toHaveLength(2)
+  await dialog.getByRole('button', { name: '确认', exact: true }).click()
+  await expect.poll(() => requests.length).toBe(3)
+  expect(requests[2]).not.toHaveProperty('instant')
+})

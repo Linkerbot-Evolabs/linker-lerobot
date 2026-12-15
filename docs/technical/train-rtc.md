@@ -65,7 +65,7 @@ return torch.arange(horizon, device=device)[None, :] < prefix_lengths[:, None]
 
 ### 3.1 配置字段
 
-RTC 训练只增加一个策略字段 `rtc_training_max_delay`。仓库模板 [`rtc_training.json`](../../configs/policies/pi05/rtc_training.json)：
+在训练配置的 `policy` 中设置 RTC 开关和前缀长度上限。仓库的 [RTC 训练模板](../../configs/policies/pi05/rtc_training.json) 默认开启，最大延迟为 20 步。
 
 ```json
 {
@@ -78,6 +78,7 @@ RTC 训练只增加一个策略字段 `rtc_training_max_delay`。仓库模板 [`
     "gradient_checkpointing": true,
     "chunk_size": 50,
     "n_action_steps": 50,
+    "rtc_training_enabled": true,
     "rtc_training_max_delay": 20,
     "push_to_hub": false
   }
@@ -86,11 +87,12 @@ RTC 训练只增加一个策略字段 `rtc_training_max_delay`。仓库模板 [`
 
 | 字段                     | 默认值 | 说明                                                                                                       |
 | ------------------------ | ------ | ---------------------------------------------------------------------------------------------------------- |
+| `rtc_training_enabled`   | `null` | `true` 启用干净前缀训练并要求延迟上限为正。`false` 启用普通 π0.5 训练。省略时沿用旧配置，按上限是否大于 0 选择 |
 | `rtc_training_max_delay` | 0      | 训练前缀长度上限。必须是 `int`，且 `0 <= delay < chunk_size`，否则 `PI05Config` 构造时报错。0 表示普通训练 |
 | `chunk_size`             | 50     | 动作块步数                                                                                                 |
 | `n_action_steps`         | 50     | 每次执行的步数，不能超过 `chunk_size`                                                                      |
 
-`rtc_training_max_delay` 保存在 checkpoint 的 `config.json` 中，部署时用它判断能否使用 trained 模式。
+新开一轮普通 π0.5 训练时，只需将训练配置中的 `rtc_training_enabled` 改为 `false`，也可以在训练命令上加 `--policy.rtc_training_enabled=false`。配方可以保留 20 步上限；关闭开关后，导出的 `config.json` 和续训用的 `train_config.json` 都记录实际生效的上限 0。工作台据此判断该模型是否支持训练式 RTC。
 
 RTC 训练与[原生精度对齐](pi05-alignment.md)同时使用：模板开启 `native_alignment`，前缀掩码和 loss 约简在对齐路径上执行，trained 采样使用对齐实现自己的 Euler 积分。
 
@@ -101,7 +103,8 @@ RTC 训练与[原生精度对齐](pi05-alignment.md)同时使用：模板开启 
 ```python
 recipe = json.loads(Path("configs/policies/pi05/rtc_training.json").read_text())
 policy.update(recipe["policy"])
-policy.update(rtc_training_max_delay=int(os.environ["RTC_DELAY"]), ...)
+delay = int(os.environ["RTC_DELAY"])
+policy.update(rtc_training_enabled=delay > 0, rtc_training_max_delay=delay)
 ```
 
 - `RTC_DELAY=20` 训练 RTC 干净前缀，设为 `0` 训练普通 π0.5。两种方案使用不同的输出目录。
@@ -243,7 +246,7 @@ Shadow 通过后再执行初始位姿检查和 `--mode run --allow-motion` 真�
 
 ## 5. 与 RECAP 的关系
 
-RTC 不是 RECAP 的一部分。`recap_enabled=true` 不会打开 RTC 训练，RTC 由 `rtc_training_max_delay` 单独控制。RECAP 的价值网络、优势标签和 actor 训练见 [RECAP 教程](../tutorials/04-recap-dagger.md)。
+RECAP 和 RTC 各自配置，将 `rtc_training_enabled` 设为 `true` 并填写正数延迟即可同时启用 RTC 训练。RECAP 的价值网络、优势标签和 actor 训练见 [RECAP 教程](../tutorials/04-recap-dagger.md)。
 
 本项目中有三种“前缀”，含义不同：
 

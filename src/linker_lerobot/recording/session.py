@@ -75,6 +75,7 @@ class SessionConfig:
     observe_only: bool = False
     policy: dict[str, Any] | None = None
     policy_observe: bool = False
+    browser_keyboard: bool = False
 
 
 @dataclass
@@ -217,7 +218,10 @@ class Session:
             # own lease even after this observer disconnects or fails.
             from linker_lerobot.runtime_resources import resources
 
-            real_arm = any(self.config.robot.arm_for(side).type != "mock" for side in self.config.robot.sides)
+            real_arm = any(
+                self.config.robot.arm_for(side).type not in {"mock", "mujoco"}
+                for side in self.config.robot.sides
+            )
             if real_arm:
                 self._runtime_lease = resources().acquire("control", "recording session")
             self.status = SessionStatus(state="connecting")
@@ -332,7 +336,7 @@ class Session:
         if (
             self._policy_config is not None
             and self._policy_config.execution.mode == "timed_cubic"
-            and any(self.config.robot.arm_for(s).type != "mock" for s in self.robot.sides)
+            and any(self.config.robot.arm_for(s).type not in {"mock", "mujoco"} for s in self.robot.sides)
         ):
             from linker_lerobot.policy_preflight import controller_preflight
 
@@ -371,6 +375,13 @@ class Session:
         self.teleop = (
             make_teleoperator_from_config(self.config.teleop) if self.config.teleop is not None else None
         )
+        if self.config.robot.simulation is not None and getattr(self.config.teleop, "type", "") in {
+            "linker_keyboard",
+            "linker_gamepad",
+        }:
+            self.teleop.simulation_hand = True
+            if self.config.teleop.type == "linker_keyboard":
+                self.teleop.browser_input = self.config.browser_keyboard
         if self.teleop is not None:
             teleop_sides = tuple(getattr(self.teleop, "sides", ()))
             robot_sides = tuple(self.robot.sides)
@@ -525,6 +536,11 @@ class Session:
             from linker_lerobot.data.schema import validate_schema
 
             info = json.loads((root / "meta" / "info.json").read_text())
+            if (
+                "dual_o6_mujoco" in (info.get("robot_type"), self.robot.name)
+                and info.get("robot_type") != self.robot.name
+            ):
+                raise ValueError("真机和仿真采集请使用各自的数据集目录")
             validate_schema(info["features"], info["fps"], features, self.config.fps)
             for ep in self.data.episodes.iter():
                 if (
@@ -741,6 +757,8 @@ class Session:
                 ):
                     self.arm_recovery.poll()
                 if self.initial_pose and self.initial_pose.paused:
+                    if getattr(self.robot, "simulation", None) is not None:
+                        self.robot.simulation.step()
                     self._native_heartbeat(enabled=False)
                     self.arm_recovery.observe()
                 elif self.arm_recovery and self.arm_recovery.paused:
@@ -786,6 +804,15 @@ class Session:
                     if not future.done():
                         future.set_exception(SessionConflict("session stopped before handling request"))
 
+    def _release_demo_input(self):
+        from linker_lerobot.recording.input_pause import set_input_pause
+
+        # Re-anchor the gesture runner before handing the fingers back to teleop.
+        hand_step = find_step(self.teleop_proc, HandCommandStep)
+        if hand_step:
+            hand_step.stop_hand("right", self.robot.simulation.targets)
+        set_input_pause(self, "simulation_demo", False)
+
     def _handle_requests(self) -> None:
         if self.gestures and not (self.initial_pose and self.initial_pose.paused):
             self.gestures.poll()
@@ -827,8 +854,43 @@ class Session:
                     "gesture_live",
                 }:
                     raise SessionConflict("Pico 输入暂停，请恢复连接并回中后再发送动作")
-                if kind == "initial_pose":
+                world = getattr(self.robot, "simulation", None)
+                if world is not None and world.demo_active and (
+                    kind in {"home", "primitive", "initial_pose"}
+                    or (kind.startswith("gesture_") and kind not in {"gesture_catalog", "gesture_library"})
+                ):
+                    raise SessionConflict("请先停止仿真示范，再调整手势或位姿")
+                if kind == "simulation_demo":
+                    from linker_lerobot.recording.input_pause import set_input_pause
+
+                    if world is None or self.config.observe_only:
+                        raise SessionConflict("请连接可控制的 MuJoCo 仿真会话")
+                    if kw["operation"] == "start":
+                        if self.config.policy_id or self._home_hold or self.gestures.edit_pause.paused:
+                            raise SessionConflict("运行示范需要手动遥操会话，请先退出策略、回 Home 或手势编辑")
+                        world.start_demo()
+                        set_input_pause(self, "simulation_demo", True)
+                    elif world.demo_active:
+                        world.finish_demo("stopped")
+                        self._release_demo_input()
+                    result = world.demo_status
+                elif kind == "initial_pose":
                     result = self.initial_pose.handle(**kw)
+                elif kind == "simulation_drag":
+                    world = self.robot.simulation
+                    if not world or self.config.observe_only:
+                        raise SessionConflict("需要可操作的仿真会话")
+                    result = world.scene_view.edit(world.robot, **kw)
+                    if kw["operation"] == "move":
+                        # Picking alone does not interrupt the motion. The same selection
+                        # stays valid across subsequent moves until pointer release.
+                        if world.demo_active:
+                            world.finish_demo("stopped")
+                            self._release_demo_input()
+                        if self._episode is not None:
+                            # The observed position change was not caused by the preceding action.
+                            self.episode_recorder.state.capture_gap = True
+                        world._snapshot()
                 elif kind == "arm_recovery":
                     result = self.arm_recovery.handle(**kw)
                 elif kind.startswith("gesture_"):
@@ -896,7 +958,15 @@ class Session:
                         raise SessionConflict("编辑暂停期间不能回 Home，请关闭编辑器并恢复遥操作")
                     if self.config.observe_only:
                         raise SessionConflict("observe-only session does not accept control commands")
-                    self._home_hold = self.robot.home_targets()
+                    home = self.robot.home_targets()
+                    side = kw.get("side")
+                    if side is not None:
+                        # One keyboard or pad owns only the active side. Keep the
+                        # other arm and hand at their previously dispatched targets.
+                        for key in home:
+                            if not key.startswith(f"{side}_"):
+                                home[key] = self.status.last_action[key]
+                    self._home_hold = home
                     self._home_until = time.monotonic() + float(kw.get("duration_s", 3.0))
                 elif kind == "primitive":
                     self.gestures.select(kw["side"], kw["name"])
@@ -1328,7 +1398,10 @@ class Session:
         if not events:
             return
         if events.get("home"):
-            self.request("home")
+            if getattr(self.config.teleop, "switchable_sides", False):
+                self.request("home", side=self.teleop.status["active_side"])
+            else:
+                self.request("home")
         if events.get("next_subtask"):
             self.request("next_subtask")
         if events.get("mark_invalid"):
@@ -1454,6 +1527,7 @@ class Session:
         s = self.status
         now_ns = time.monotonic_ns()
         samples = self._health_samples
+        world = getattr(self.robot, "simulation", None)
         cameras = {}
         camera_names = list(self.robot.cameras) if self.robot else []
         for key in camera_names:
@@ -1516,6 +1590,11 @@ class Session:
             "hand": s.hand,
             "teleop": s.teleop,
             "teleop_type": getattr(self.config.teleop, "type", None),
+            "simulation": {
+                "scene": world.config.scene,
+                "object_positions": world.object_positions,
+                "demo": world.demo_status,
+            } if world is not None else None,
             "selected_task_id": self.selected_task.id if self.selected_task else None,
             "input_notice": self.input_notice,
             "last_stopped_episode_id": self.last_stopped_episode_id,

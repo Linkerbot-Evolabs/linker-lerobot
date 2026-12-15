@@ -115,7 +115,15 @@ class McapRecorder:
 
     # ------------------------------------------------------------------ lifecycle
     def start(self) -> None:
-        from linker_lerobot.recording import _mcap_backend as lm
+        try:
+            from linker_lerobot.recording import _mcap_backend as lm
+        except ModuleNotFoundError as exc:
+            if exc.name != "rclpy":
+                raise
+            raise RuntimeError(
+                "MCAP 录制需要 ROS 2 Jazzy 的 rclpy。请在启动工作台的终端执行 "
+                "source /opt/ros/jazzy/setup.bash 后重新启动服务。"
+            ) from exc
 
         with patch.object(sys, "argv", self._argv):
             args = lm.parse_args()

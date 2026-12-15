@@ -4,6 +4,9 @@ export const picoSides = ['left', 'right'] as const
 export type PicoSide = typeof picoSides[number]
 export const sideLabel = (side: string) => side === 'left' ? '左侧' : '右侧'
 export const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value))
+export function picoSpeedDefaults(simulation: boolean) {
+  return { linear_speed_m_s: .1, angular_speed_rad_s: simulation ? 1.5 : .09 }
+}
 export const motionDefaults = {
   position_scale: 1, rotation_scale: 1, rotation_kp: 6, linear_speed_m_s: null as number | null,
   angular_speed_rad_s: null as number | null, max_step_m: .02, max_step_rad: .1,
@@ -35,9 +38,9 @@ export function validCatalog(value: PicoMapping) {
 export function defaultBindings(catalog: { profiles?: Record<string, Record<string, Record<string, string>>>; defaults: Record<string, Record<string, string>> }, profile?: string) {
   return clone((profile && catalog.profiles?.[profile]) || catalog.defaults)
 }
-export function normalizeConfig(old: Record<string, any>, sides: string[]) {
+export function normalizeConfig(old: Record<string, any>, sides: string[], simulation: boolean) {
   const legacy = old.type === 'linker_pico' && (old.mapping_profile ?? 'legacy') === 'legacy'
-  const defaults: Record<string, any> = { ...clone(motionDefaults), ...(!legacy ? { linear_speed_m_s: .1, angular_speed_rad_s: .09 } : {}) }
+  const defaults: Record<string, any> = { ...clone(motionDefaults), ...(!legacy ? picoSpeedDefaults(simulation) : {}) }
   if (old.arm_control_backend !== 'pico_servo' && old.rotation_kp == null) delete defaults.rotation_kp
   const config = { ...defaults, type: 'linker_pico', hand_model: null, sides, state_topic: '/pico/state',
     diagnostics_topic: '/pico/input_status', fine_scale: .3, stale_timeout_s: .5, grip_threshold: .5,

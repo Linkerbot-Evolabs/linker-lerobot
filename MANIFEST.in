@@ -25,6 +25,13 @@ recursive-include docs/images/recap *.svg
 recursive-include media/showcase *.md *.html *.svg *.webp *.png *.gif *.mp4
 include examples/README.md
 recursive-include examples/linker *.py
+recursive-include examples/dual_o6_mujoco *.py *.md *.cells
+include configs/simulation/dual_o6.toml
+include configs/simulation/pillar180_o6.toml
+include configs/simulation/dual_o6_ball_in_box.toml
+include configs/simulation/dual_o6_durian_in_box.toml
+include configs/simulation/station.example.toml
+include configs/simulation/workcell.example.toml
 recursive-include src/linker_lerobot/pico/roboteleop_msgs *
 recursive-include src/linker_lerobot/ros2/rokae_control_msgs *
 recursive-include src/linker_lerobot/cameras/native_jpeg *
@@ -72,6 +79,7 @@ exclude configs/policy_session.json
 
 include src/linker_lerobot/pico/pico_teleop_pkg/PROTOCOL_NOTICE.md
 recursive-include src/linker_lerobot/pico/pico_teleop_pkg/proto *.proto
+include src/linker_lerobot/pico/teleop_remote/teleop_remote.proto
 
 # Source distribution completeness: documentation links to these trees.
 recursive-include tests *.py *.json
@@ -79,7 +87,7 @@ recursive-include examples/training *.py *.sh *.md
 recursive-include web/src *.ts *.vue *.js *.json *.css *.md *.d.ts
 recursive-include web/public *
 recursive-include web/e2e *.ts
-include web/package.json web/package-lock.json web/index.html web/vite.config.ts
+include web/package.json web/package-lock.json web/index.html web/pico-vr.html web/vite.config.ts
 include web/playwright.config.ts web/playwright.core.config.ts web/playwright.review.config.ts
 include web/tsconfig.json web/tsconfig.app.json web/tsconfig.node.json web/review-test-files.ts
 prune web/node_modules

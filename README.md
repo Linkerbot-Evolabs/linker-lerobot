@@ -14,6 +14,8 @@ The framework is based on **LeRobot 0.6.1**, with Linker extensions for collecti
 
 The diagram runs from the hardware layer and device drivers through the ROS 2 access boundary, the collection workbench, model training and inference deployment. Green blocks show Linker integrations; blue blocks show the LeRobot foundation; the hardware layer includes the Linker ETG high-precision electromagnetic tracking glove. Datasets carry images, state/action, statistics and the hardware contract. DAgger collection also records task outcomes and takeover frames for π0.5 RECAP training. Exported task models retain preprocessing configuration, statistics and that contract for validation and execution on the same station. Policy rollouts with human takeover feed back into DAgger collection. See the [developer guide](docs/development/README.md) for module boundaries and extension points.
 
+Run the dual-arm / O6 MuJoCo workbench to collect demonstrations in a browser, review episodes and deploy a local π0.5 checkpoint. [Setup and controls](examples/dual_o6_mujoco/README.md)
+
 ## What's NEW!
 
 - [2026/12] 🎉 Coming soon: the **simulation platform**. It will bring the real-robot workflow to simulation, supporting Pico, gamepad and keyboard data collection, data processing, and model deployment. The code will be released separately.

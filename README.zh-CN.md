@@ -135,6 +135,8 @@ RECAP 用完整任务的成败结果训练价值网络，按每一步动作的�
 
 可以先[使用模拟设备体验](#体验工作台)，完整操作见[数采指南](docs/tutorials/02-web-data-collection.md)。
 
+使用 双臂和 O6 双手进行物理仿真、示教采集与 π0.5 部署，见 [MuJoCo 工作台示例](examples/dual_o6_mujoco/README.md)。
+
 ### 匹配硬件的训练与部署
 
 数据集把关节定义、手型配置和状态/动作维度记录为硬件契约。训练时校验契约与数据、checkpoint 一致，部署前再按目标站点重新校验；RTC 执行与本地 / RPC 推理沿用同一契约，mock 预设可在无设备时走通流程。[模型训练 →](docs/tutorials/01-setup-and-deploy.md#9-模型训练) · [部署 →](docs/tutorials/01-setup-and-deploy.md#11-部署推理)

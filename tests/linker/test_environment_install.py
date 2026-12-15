@@ -15,6 +15,21 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_sim_station_loads_ros_in_clean_shell(tmp_path):
+    setup = tmp_path / "setup.bash"
+    # Jazzy setup hooks read optional variables under the caller's shell options.
+    setup.write_text('echo "loaded station ROS$AMENT_TRACE_SETUP_FILES"\n')
+    result = subprocess.run(
+        [str(ROOT / "scripts/sim_workbench.sh"), "station", "--help"],
+        env={"HOME": str(tmp_path), "PATH": os.defpath, "ROS_SETUP": str(setup), "LINKER_SIM_VENV": sys.prefix},
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "loaded station ROS" in result.stdout
+    assert "--data-root" in result.stdout
+
+
 def load_helper(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)

@@ -1,0 +1,12 @@
+#policy-ball-camera {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  background: #10241e;
+  cursor: grab;
+  touch-action: none;
+}
+#policy-ball-camera:active { cursor: grabbing; }
+#policy-ball-detail { margin-top: 0.65rem; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; }

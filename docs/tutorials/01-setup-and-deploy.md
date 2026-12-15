@@ -62,6 +62,8 @@ source "$HOME/miniforge3/etc/profile.d/conda.sh"
 
 ### 2.2 安装采集环境
 
+无真机用户可直接走 [MuJoCo 仿真教程](05-mujoco.md)，使用 `bash scripts/install.sh --profile sim`。真机与仿真共用一个环境时，新装使用 `--profile full --with-sim`，已有 full 环境使用 `--with-sim`。以上仿真模式都需要 ROS 2 Jazzy。
+
 | profile | 用途                                 | 内容                                                      |
 | ------- | ------------------------------------ | --------------------------------------------------------- |
 | `full`  | 带机械手和手势原语的采集（常规选择） | 公开原语库、全部消息包、网页和数据工具、原生相机组件      |
@@ -460,6 +462,7 @@ policy.update(
     training_initialization_seed=1000,
     tokenizer_name=str(tokenizer),
     device="cuda",
+    rtc_training_enabled=int(os.environ["RTC_DELAY"]) > 0,
     rtc_training_max_delay=int(os.environ["RTC_DELAY"]),
     scheduler_warmup_steps=1,
     scheduler_decay_steps=20,
@@ -554,6 +557,7 @@ python -m lerobot.scripts.lerobot_train \
 
 - `eval_freq=0` 表示训练机上不创建机器人或仿真评测环境。
 - `best` 按保存窗口内的平均**训练 loss** 选出，不代表真实任务成功率最高。
+- 本地磁盘空间有限时，可在新训练配置的顶层设置 `"keep_only_best_and_last": true`。保留 `save_checkpoint` 和 `save_best_checkpoint` 后，每次保存都会更新可续训的 `checkpoints/last`，当窗口 loss 改善时更新用于部署的 `checkpoints/best/pretrained_model`。复制可续训的 `last` 时需要解引用符号链接或连同隐藏目录 `.rolling` 一起复制。
 - 中断后用 `full/checkpoints/last/pretrained_model/train_config.json` 加 `--resume=true` 恢复。模型、统计量或特征不匹配时先查原因，不要用忽略形状错误的方式继续加载。
 
 ## 10. 导出模型

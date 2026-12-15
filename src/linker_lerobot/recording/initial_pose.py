@@ -20,6 +20,7 @@ from linker_lerobot.scripts.right_initial_pose import (
     capture_pose,
     check_targets,
     measured,
+    pose_targets,
     restore_pose,
     save_pose,
     validate_pose,
@@ -39,8 +40,8 @@ class SessionPoseDevice(RightDevice):
         self.arm = session.robot.arms[self.side]
         self.hand = session.robot.hands[self.side]
         self.ctx = session.robot._ctx
-        self.mock = self.arm.config.type == "mock"
-        self.robot_id = "mock" if self.mock else ""
+        self.mock = self.arm.config.type in {"mock", "mujoco"}
+        self.robot_id = self.arm.config.type if self.mock else ""
         self.safety = None
         self._cleanup = ExitStack()
 
@@ -93,7 +94,8 @@ class SessionPoseDevice(RightDevice):
         self._check_cancelled()
         # Own publishers are safe only because Session dispatch is paused. All
         # publishers from other nodes remain conflicts, including gesture nodes.
-        super().ensure_exclusive()
+        if self.arm.config.type != "mujoco":
+            super().ensure_exclusive()
 
 
 class InitialPose:
@@ -102,6 +104,8 @@ class InitialPose:
         station = os.environ.get("LINKER_STATION_DIR") or os.environ.get("STATION_DIR")
         self.station = str(Path(station).resolve()) if station else None
         self.root = Path(self.station) if self.station else session.data.root
+        if getattr(session.config.robot, "simulation", None) is not None:
+            self.root = self.root / "mujoco"
         self.side = "right" if "right" in session.robot.arms else "left"
         self.operation_sides = []
         self.files = {}
@@ -152,9 +156,9 @@ class InitialPose:
         if side not in s.robot.arms or side not in s.robot.hands:
             return f"需要配置{label}臂和{label}手"
         arm, hand = s.robot.arms[side], s.robot.hands[side]
-        if arm.config.type not in {"mock", "ros2_joint_trajectory", "ros2_pico_servo"}:
+        if arm.config.type not in {"mujoco", "mock", "ros2_joint_trajectory", "ros2_pico_servo"}:
             return f"当前{label}臂后端不支持初始位姿"
-        if hand.config.type not in {"mock", "ros2_control_forward", "linkerhand_cb"}:
+        if hand.config.type not in {"mujoco", "mock", "ros2_control_forward", "linkerhand_cb"}:
             return f"当前{label}手后端不支持初始位姿"
         if (arm.config.type == "mock") != (hand.config.type == "mock"):
             return "需要臂手均为真机或均为 mock"
@@ -240,7 +244,7 @@ class InitialPose:
         s.status.engaged = False
 
     def handle(
-        self, operation, *, side=None, expected_session_id=None, expected_operation_id=None, **options
+        self, operation, *, side=None, expected_session_id=None, expected_operation_id=None, instant=False, **options
     ):
         s = self.session
         if expected_session_id and expected_session_id != s._session_id:
@@ -251,6 +255,10 @@ class InitialPose:
             raise ValueError("未知初始位姿侧别")
         if operation not in {"save", "restore", "restore_both", "cancel", "resume"}:
             raise ValueError("未知初始位姿操作")
+        if instant and (
+            operation not in {"restore", "restore_both"} or getattr(s.robot, "simulation", None) is None
+        ):
+            raise SessionConflict("仅 MuJoCo 仿真支持立即回到初始位姿")
         if operation in {"cancel", "resume"} and side is not None:
             allowed = set(self.operation_sides or [self.side])
             if side not in allowed:
@@ -324,6 +332,11 @@ class InitialPose:
         self.operation_id = uuid.uuid4().hex
         self.stage = operation
         self.error = ""
+        if instant:
+            # Only the collection thread may mutate the active MuJoCo state.
+            self._work(operation, options, instant=True)
+            self._finish()
+            return self.snapshot()
         if operation == "restore_both":
             self.message = "正在回放双臂初始位姿：依次低速回放左右臂，随后恢复双手手型"
         else:
@@ -339,7 +352,7 @@ class InitialPose:
         self.worker.start()
         return self.snapshot()
 
-    def _work(self, operation, options):
+    def _work(self, operation, options, *, instant=False):
         operation_id = self.operation_id
         LOG.info(
             "Initial pose started: operation=%s operation_id=%s side=%s sides=%s",
@@ -349,7 +362,17 @@ class InitialPose:
             self.operation_sides,
         )
         try:
-            if operation == "restore_both":
+            if instant:
+                targets = {}
+                for side in self.operation_sides:
+                    with SessionPoseDevice(self, side=side) as device:
+                        pose = json.loads(self._path(side).read_text(encoding="utf-8"))
+                        targets[side] = pose_targets(device, pose)
+                dry_run = options.get("dry_run", False)
+                self.session.robot.simulation.restore_pose(targets, dry_run=dry_run)
+                label = "双臂与双手" if len(targets) == 2 else ("左臂与左手" if self.side == "left" else "右臂与右手")
+                message = "检查通过，未修改仿真位姿" if dry_run else f"{label}已立即回到初始位姿"
+            elif operation == "restore_both":
                 message = self._restore_both(options)
             else:
                 with SessionPoseDevice(self) as device:
@@ -448,6 +471,14 @@ class InitialPose:
         except (ValueError, RuntimeError) as exc:
             raise SessionConflict(str(exc)) from exc
         self._reset_targets()
+        world = getattr(s.robot, "simulation", None)
+        if world is not None:
+            # Replay operates below the normal dispatch pipeline. Rebase its rate
+            # history and policy references before handing control to that pipeline.
+            for side in self.operation_sides:
+                s.robot.arms[side].reset_rate_target()
+            s.robot._last_action = {k: world.targets[k] for k in s.robot.action_features}
+            s.status.last_action = s.robot._last_action.copy()
         set_input_pause(s, "initial_pose", False)
         self.paused = False
         # Prediction after the robot moved must start from a fresh observation.
@@ -460,18 +491,21 @@ class InitialPose:
         self.error = ""
         self.stage = "idle"
 
+    def _finish(self):
+        ok, detail = self.result
+        if self.cancelled.is_set():
+            ok, detail = False, "初始位姿操作已取消；请确认设备状态后恢复遥操作"
+            self.result = (ok, detail)
+        self._read_file_status()
+        self.stage = "awaiting_input" if ok else "failed"
+        self.message = detail if ok else "操作未完成，遥操作保持暂停"
+        self.error = "" if ok else detail
+
     def poll(self):
         completed = self.worker is not None and not self.worker.is_alive()
         if completed:
             self.worker.join()
-            ok, detail = self.result
-            if self.cancelled.is_set():
-                ok, detail = False, "初始位姿操作已取消；请确认设备状态后恢复遥操作"
-                self.result = (ok, detail)
-            self._read_file_status()
-            self.stage = "awaiting_input" if ok else "failed"
-            self.message = detail if ok else "操作未完成，遥操作保持暂停"
-            self.error = "" if ok else detail
+            self._finish()
         if self.paused:
             if (not self.busy or completed) and self.session.arm_recovery:
                 # Refresh safety queries without interpreting SDK handover as a fault.

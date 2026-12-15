@@ -52,9 +52,12 @@ def make_linker_processors(
     steps: list[Any] = []
     if not teleop_is_joint_space:
         arm_specs = []
+        sim_models = robot._fk if getattr(robot, "simulation", None) is not None else {}
         for side in robot.sides:
             acfg = cfg.arm_for(side)
-            if acfg.urdf_path and acfg.ee_frame and robot.arms[side].native_control is None:
+            if (side in sim_models or (acfg.urdf_path and acfg.ee_frame)) and robot.arms[
+                side
+            ].native_control is None:
                 arm_ik = replace(ik) if ik is not None else DlsIkConfig()
                 if acfg.max_relative_target is not None:
                     # Plan inside the final per-tick envelope instead of asking
@@ -69,8 +72,8 @@ def make_linker_processors(
                     ArmIkSpec(
                         side=side,
                         joint_names=[j for j in robot.arms[side].joint_names if j != "gripper"],
-                        urdf_path=acfg.urdf_path,
-                        ee_frame=acfg.ee_frame,
+                        urdf_path=cfg.simulation.urdf_path if side in sim_models else acfg.urdf_path,
+                        ee_frame=robot.arms[side].tcp_name if side in sim_models else acfg.ee_frame,
                         base_frame=acfg.base_frame,
                         tcp_translation=acfg.tcp_translation,
                         tcp_quaternion_xyzw=acfg.tcp_quaternion_xyzw,
@@ -83,7 +86,7 @@ def make_linker_processors(
                     )
                 )
         if arm_specs or any(arm.native_control is not None for arm in robot.arms.values()):
-            ik_step = EEDeltaToJointsStep(arms=arm_specs)
+            ik_step = EEDeltaToJointsStep(arms=arm_specs, models=sim_models)
             robot.set_dispatch_feedback(ik_step.reconcile_dispatch)
             steps.append(ik_step)
         from linker_lerobot.hands.capabilities import feedback_capabilities

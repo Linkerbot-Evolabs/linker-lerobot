@@ -18,6 +18,7 @@
 | 2    | [数据采集网页使用教程](tutorials/02-web-data-collection.md) | 站点文件与预设、Pico 控制模式、工作台各页面、手势原语、审查、处理与导出 |
 | 3    | [数据采集手套使用教程](tutorials/03-data-glove.md)          | 手套 SDK 安装、手型标定、手势编辑器中的手套入口                         |
 | 4    | [RECAP 教程](tutorials/04-recap-dagger.md)                  | DAgger 采集、RECAP 数据导出、价值网络、标签推理、actor 训练与部署       |
+| 5    | [MuJoCo 仿真平台搭建与采集](tutorials/05-mujoco.md) | 无真机部署、资产配置、示范录制与训练数据对齐 |
 
 ## 技术文档
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import VideoEncoderPicker from '@/components/VideoEncoderPicker.vue'
+import SimulationDatasetReview from '@/components/SimulationDatasetReview.vue'
 import type { VideoEncoder } from '@/api'
 import { onBeforeUnmount, onMounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -17,6 +18,7 @@ const videoEncoder = ref<VideoEncoder>('auto')
 const episodes = ref<Episode[]>([])
 const tasks = ref<Task[]>([])
 const route = useRoute(), router = useRouter()
+const reviewingArchive = computed(() => route.hash === '#simulation-datasets')
 const queryValue = (name: string) => typeof route.query[name] === 'string' ? route.query[name] as string : ''
 const filterValid = ref(queryValue('valid'))
 const filterTask = ref(queryValue('task_id'))
@@ -55,7 +57,7 @@ async function load() {
     if (!rows.length && offset.value > 0 && result.total <= offset.value) { offset.value = Math.max(0, Math.ceil(result.total / pageSize) - 1) * pageSize; return load() }
     episodes.value = rows
     counts.value = result.counts
-    await router.replace({ path: '/episodes', query: Object.fromEntries(q) })
+    await router.replace({ path: '/episodes', query: Object.fromEntries(q), hash: route.hash })
     if (!active || generation !== loadGeneration) return
     error.value = ''
     selected.value = new Set([...selected.value].filter(id => rows.some(e => e.id === id && eligible(e))))
@@ -93,6 +95,12 @@ onMounted(async () => { await load(); try { tasks.value = await tasksApi.list() 
 <template>
   <section class="episodes-page">
     <div class="episode-heading"><h1>采集记录</h1><span class="muted mono">EPISODES</span></div>
+    <div class="row review-sources" aria-label="采集记录来源">
+      <RouterLink class="btn" :class="{ primary: !reviewingArchive }" :to="{ path: '/episodes', query: route.query }">工作台记录</RouterLink>
+      <RouterLink class="btn" :class="{ primary: reviewingArchive }" :to="{ path: '/episodes', query: route.query, hash: '#simulation-datasets' }">历史仿真数据集</RouterLink>
+    </div>
+    <SimulationDatasetReview v-if="reviewingArchive" />
+    <template v-else>
     <div class="episode-summary"><div><span>当前记录</span><strong>{{ counts.total }}<small>条</small></strong></div><div><span>审核有效</span><strong class="valid-count">{{ counts.valid }}<small>条</small></strong></div><div><span>等待审核</span><strong>{{ counts.pending }}<small>条</small></strong></div></div>
     <div class="row episode-toolbar">
       <div class="row filters">
@@ -130,11 +138,13 @@ onMounted(async () => { await load(); try { tasks.value = await tasksApi.list() 
     </div>
     <nav class="row" aria-label="记录分页" style="justify-content:space-between;margin-top:16px"><span class="muted">共 {{ counts.total }} 条 · 第 {{ Math.floor(offset / pageSize) + 1 }} / {{ Math.max(1, Math.ceil(counts.total / pageSize)) }} 页</span><div class="row"><button :disabled="offset === 0" @click="pageBy(-1)">上一页</button><button :disabled="offset + pageSize >= counts.total" @click="pageBy(1)">下一页</button></div></nav>
     <div v-if="!episodes.length" class="empty-state"><Clapperboard aria-hidden="true" /><p>没有符合条件的记录</p><RouterLink to="/record" class="btn">前往录制</RouterLink></div>
+    </template>
   </section>
   <ConfirmDialog :open="confirming" title="批量生成训练数据" :busy="busy" @cancel="confirming = false" @confirm="convertSelected"><p>{{ selected.size }} 条记录将分别生成独立 LeRobot 数据集。要将整个任务统一生成一个训练集，请选择任务后使用“统一生成训练集”。已有输出按当前转换设置处理，原始录制保留。</p><VideoEncoderPicker v-model="videoEncoder" :disabled="busy" /></ConfirmDialog>
   <ConfirmDialog :open="!!deleting" title="删除 Episode" :busy="busy" danger @cancel="deleting = null" @confirm="remove"><p class="notice err">{{ deleting?.id }} 及其 MCAP 原始文件将被删除。</p><p v-if="error" role="alert">{{ error }}</p></ConfirmDialog>
 </template>
 <style scoped>
+.review-sources { margin: 16px 0; }
 .episode-heading { display:flex; justify-content:space-between; align-items:center; } .episode-heading h1 { margin:0; } .episode-heading > span { font-size:10px; }
 .episode-summary { display:flex; gap:48px; padding:28px 0; margin-bottom:20px; border-bottom:1px solid var(--border); }
 .episode-summary > div { min-width:100px; display:flex; flex-direction:column; gap:6px; } .episode-summary span { font-size:11px; color:var(--muted); } .episode-summary strong { font-size:26px; font-weight:550; font-variant-numeric:tabular-nums; line-height:1.3; } .episode-summary small { font-size:11px; font-weight:400; color:var(--muted); margin-left:8px; } .valid-count { color:var(--ok); }

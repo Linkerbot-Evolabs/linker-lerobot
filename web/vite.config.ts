@@ -6,11 +6,15 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig({
   plugins: [vue()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  build: { outDir: '../src/linker_lerobot/web/static', emptyOutDir: true },
+  build: {
+    outDir: '../src/linker_lerobot/web/static', emptyOutDir: true,
+    rollupOptions: { input: { workbench: 'index.html', picoVr: 'pico-vr.html' } },
+  },
   server: {
     port: 5173,
     proxy: {
-      '/api': { target: 'http://127.0.0.1:8899', changeOrigin: true, ws: true },
+      '/simulation-tools': { target: 'http://127.0.0.1:8899' },
+      '/api': { target: 'http://127.0.0.1:8899', changeOrigin: false, ws: true },
     },
   },
 })

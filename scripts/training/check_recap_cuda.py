@@ -55,7 +55,7 @@ def run(args):
     cfg.tokenizer_name = str(args.tokenizer.resolve())
     cfg.push_to_hub = False
     cfg.rtc_config = None
-    cfg.rtc_training_max_delay = 0
+    cfg.rtc_training_enabled = False
     # This is deliberately a synthetic normalized-input smoke, not task training.
     cfg.normalization_mapping = dict.fromkeys(("VISUAL", "STATE", "ACTION"), NormalizationMode.IDENTITY)
     print(f"Loading local full PI05 on CUDA ({args.dtype})", flush=True)

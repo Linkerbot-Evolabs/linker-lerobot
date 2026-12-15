@@ -122,6 +122,8 @@ class TrainPipelineConfig(HubMixin):
     tolerance_s: float = 1e-4
     save_checkpoint: bool = True
     save_best_checkpoint: bool = True
+    # Keep a resumable last checkpoint and a deployment-only export of the best window.
+    keep_only_best_and_last: bool = False
     metrics_jsonl: Path | None = None
     # Checkpoint is saved every `save_freq` training iterations and after the last training step.
     # A non-positive value disables periodic saving, keeping only the final checkpoint.

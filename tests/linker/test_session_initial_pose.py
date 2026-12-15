@@ -51,6 +51,13 @@ def operate(session, operation, **options):
     return state
 
 
+def test_instant_restore_rejected_outside_simulation(session):
+    with pytest.raises(SessionConflict, match="MuJoCo"):
+        operate(session, "restore_both", instant=True)
+    assert not session.initial_pose.paused
+    assert not session.initial_pose.busy
+
+
 def test_connected_save_restore_and_two_episodes(session, monkeypatch):
     session_id = session._session_id
     robot, teleop = session.robot, session.teleop

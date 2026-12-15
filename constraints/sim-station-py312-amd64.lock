@@ -1,0 +1,7 @@
+# Extra wheels for the ROS 2 Jazzy capture lock, CPython 3.12 / Ubuntu 24.04 amd64.
+# The base lock already supplies numpy, fsspec, typing-extensions, zipp and the web stack.
+absl-py==2.5.0
+etils[epath]==1.14.0
+glfw==2.10.2
+mujoco==3.11.0
+PyOpenGL==3.1.10

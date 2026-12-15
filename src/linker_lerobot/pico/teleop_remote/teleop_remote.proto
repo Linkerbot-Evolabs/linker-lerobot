@@ -1,0 +1,138 @@
+// 仿真工作台与 Pico 操作端共用的 teleop_remote.v1 协议。
+// WebXR 客户端直接读取此文件。变更消息定义后需同步生成 teleop_remote_pb2.py。
+syntax = "proto3";
+
+package teleop_remote;
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROBOT = 1;
+  OPERATOR = 2;
+  VIDEO = 3;
+}
+
+enum PingTarget {
+  PING_TARGET_UNSPECIFIED = 0;
+  SERVER = 1;
+  PEER = 2;
+}
+
+message Vec3 {
+  double x = 1;
+  double y = 2;
+  double z = 3;
+}
+
+message Quat {
+  double x = 1;
+  double y = 2;
+  double z = 3;
+  double w = 4;
+}
+
+message Pose {
+  Vec3 pos = 1;
+  Quat quat = 2;
+}
+
+message ControllerState {
+  double axis_x = 1;
+  double axis_y = 2;
+  bool axis_click = 3;
+  double trigger = 4;
+  double grip = 5;
+  bool primary_button = 6;
+  bool secondary_button = 7;
+  bool menu_button = 8;
+}
+
+// 与 pico_input.cpp 读取字段一一对应（含 head_pose：VrClutchEngine 用其 yaw
+// 做离合参考系校正，见 vr_clutch_engine.cpp clutch_head_yaw_）。
+message PicoPayload {
+  Pose left_pose = 1;
+  Pose right_pose = 2;
+  ControllerState left = 3;
+  ControllerState right = 4;
+  Pose head_pose = 5;
+  int64 client_send_time_ms = 6;
+}
+
+// 与 spacemouse_topic_input.cpp 读取字段一一对应。
+message SpaceMousePayload {
+  repeated double axes = 1;   // 6: x, y, z, rx, ry, rz
+  repeated bool buttons = 2;  // 2: button_1, button_2
+}
+
+message TelemetryPayload {
+  bool connected = 1;
+  double bridge_uptime_s = 2;
+}
+
+message ControlStatus {
+  int64 client_send_time_ms = 1;
+  int64 robot_time_ms = 2;
+}
+
+message DataFrame {
+  // 操作端发送控制帧时的 unix epoch 毫秒，用于与 ControlStatus 关联 RTT。
+  // 不依赖具体设备 payload；PicoPayload 的同名字段保留以兼容旧客户端。
+  int64 client_send_time_ms = 5;
+  oneof payload {
+    PicoPayload pico = 1;
+    SpaceMousePayload spacemouse = 2;
+    TelemetryPayload telemetry = 3;
+    ControlStatus control_status = 4;
+  }
+}
+
+message Hello {
+  string name = 1;
+  string version = 2;
+}
+
+message HelloAck {
+  bool paired = 1;
+}
+
+message PeerStatus {
+  bool connected = 1;
+  Role peer_role = 2;
+}
+
+message Ping {
+  PingTarget target = 1;
+  int32 ping_id = 2;
+}
+
+message Pong {
+  int32 ping_id = 1;
+  double ts = 2;
+  double echo_ts = 3;
+}
+
+message Bye {
+  string reason = 1;
+}
+
+message ErrorInfo {
+  string code = 1;
+  string message = 2;
+}
+
+message Envelope {
+  int32 v = 1;
+  string session_id = 2;
+  Role role = 3;
+  int64 seq = 4;
+  double ts = 5;
+  oneof body {
+    Hello hello = 10;
+    HelloAck hello_ack = 11;
+    PeerStatus peer_status = 12;
+    DataFrame data = 13;
+    Ping ping = 14;
+    Pong pong = 15;
+    Bye bye = 16;
+    ErrorInfo error = 17;
+  }
+}

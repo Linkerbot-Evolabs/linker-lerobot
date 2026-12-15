@@ -225,6 +225,86 @@ python3 scripts/diagnose_pico_impedance.py --analyze /absolute/path/to/diagnosti
 
 摘要中的 `rt_load_synchronization` 按机械臂显示实时负载同步结果。`rt_load_applied` 表示 SDK 接受了从当前工具读取的负载设置请求，不代表独立回读了实时控制器内部负载，也不表示已验证标定。`rt_load_error` 保留初始化失败阶段及错误，失败诊断使用 `rt_initialization` 阶段。旧报告或缺少同步事件时显示 `unknown`；普通 `toolset` 回读不能证明实时负载已同步。
 
+### 在同一采集台使用双臂 O6 仿真或真机
+
+首次安装、配置 URDF 或更换相机与关节映射时，先按 [MuJoCo 仿真平台搭建与采集](05-mujoco.md) 安装环境并设置 `LINKER_SIM_CONFIG`。
+
+在本机检出目录执行下面的命令，然后浏览器打开 [采集设备配置](http://127.0.0.1:8899/setup)。默认沿用站点数据根目录。可以在命令末尾追加 `--data-root /绝对路径` 指定位置，或先载入已有站点的环境，复用它的配置和手势库。仿真键盘从浏览器接收输入。手柄连接到运行采集服务的主机。
+
+```bash
+./scripts/sim_workbench.sh station --host 127.0.0.1 --port 8899
+```
+
+默认 MCAP 模式在连接仿真时启动 ROS 2 录制器。启动脚本会在普通终端中自动加载本机的 `/opt/ros/jazzy/setup.bash`。如果 Jazzy 安装在其他目录，可在启动命令前设置 `ROS_SETUP=/绝对路径/setup.bash`。
+
+1. 在 **设备配置 → 采集环境** 选择 **MuJoCo 仿真**。内置模板 `dual_o6_mujoco` 包含左右七轴机械臂、O6 手和头部、双腕三路相机，默认场景是 **抓模拟榴莲入盒**。设置 **机器人侧别** 为左、右或双臂，选择键盘、手柄或 Pico，填写配置名称并保存。**设备站点（真机 / Mock）** 列出原有真机和 Mock 预设。
+2. 在 **相机配置** 中设置相机尺寸，在 **录制清单** 中选择采集通道。虚拟相机支持 1920×1080。MCAP、直接写 LeRobot、任务、子任务、有效性标记、初始位姿和手势菜单均沿用原采集台流程。双臂使用键盘或普通手柄时一次操作一侧，键盘松开其他按键后按 Tab 切换，手柄松开使能键并回中后按右摇杆（R3，支持重新映射）。录制页显示当前控制侧。
+3. 在 **遥操与录制** 选择任务，点击 **开始录制**。仿真键盘在本页的 **遥操作** 区点击 **启用键盘操控**。默认按住空格，用 W/S、A/D、F/V 移动，G 握拳，H 张手。默认手柄按住 RB 配合摇杆移动，RT 握拳，LT 张手。自定义手柄配置的实际绑定显示在录制页。
+4. 在头部或腕部画面中按住可移动物体，沿桌面拖到目标位置。可以在开始录制前摆放，也可以在录制中拖动。示范运行期间拖动物体会中止该次示范，当前回合继续录制。在 **相机** 面板中勾选预览视角，画面下方的 **三视图预览分辨率** 可随时从 224×224 切换至 1920×1080。保存的视频使用设备配置中的相机尺寸。断开后，设备页的 **采用上次采集布局** 可以将本次摆位写入预设。
+5. 在右臂或双臂 O6 会话中，点击录制按钮下方的 **运行示范**，脚本按照当前榴莲与盒子的位置执行抓放。先开始录制再运行示范即可保存动作，结束后按实际结果保存回合，在 **审查与标注** 回看。只运行示范可直接预演。此前独立仿真工具采集的 LeRobot 数据集可在 **审查与标注 → 历史仿真数据集** 选择原目录回放。
+6. 在 **仿真模型评测** 选择权重、RTC、评测时长和录像目录。**沿用实时场景** 可使用采集会话的当前布局。默认配置为 `configs/simulation/dual_o6_durian_in_box.toml`，可用 `LINKER_SIM_CONFIG=/绝对路径/配置.toml` 切换。历史列表还读取 `history_roots` 中其他工作台配置的评测目录及其外部保存位置，已有报告的入盒结果会显示在列表中。
+7. 仿真 O6 使用关节位置手势。需要真实触觉或力控反馈的原语待开发。
+
+仿真采集与真机一样需要 ROS 2 Jazzy。统一安装器负责手势、仿真依赖和网页构建。需要显式指定已有 Python 环境时可设置 `LINKER_SIM_VENV`。
+
+#### 用 Pico 手柄采集 MuJoCo 数据
+
+在 **设备配置 → MuJoCo 仿真** 载入 `dual_o6_mujoco`，选择 **遥操设备 → Pico**，勾选要控制的侧别。选择双侧时，两只手柄可同时控制两条机械臂。保存配置并连接，进入 **遥操与录制** 后，在工作站仓库根目录的第二个终端启动 Pico 接收端。
+
+```bash
+node scripts/pico_sim_operator.cjs http://127.0.0.1:8899
+```
+
+接收端自动读取当前会话，使用 SimService 原操作端的 Pico 设备发现、TCP 接收和 `teleop_remote.v1` 编码。本机默认通过 UDP 29888 广播发现，TCP 63901 接收设备追踪帧。将头显与工作站接入同一局域网，在已有 Pico 遥操应用中开启 **Controller / Send**。若应用要求填写地址，填工作站在头显网络上的 IPv4。工作台录制页显示的 WebSocket 地址和会话 ID 供兼容的 operator 客户端使用。
+
+1. 松开 Grip、Trigger、摇杆和按键，等录制页显示 **已收到 Pico 输入**。握住一侧 Grip 后移动或转动手柄，对应机械臂跟随。松开 Grip 可以调整自己的站位，再次握住时从当时的位置继续。
+2. 默认采集映射下，横拨摇杆选手势，短按 B / Y 确认，用同侧 Trigger 控制 O6 手势进度。要控制手指，先选择可在仿真中执行的手势，例如握拳。可在设备页的 Pico 映射中自定义按键。
+3. 在录制页选择任务，点击 **开始录制**，结束后选择本次结果并保存。启用右手时也可以按右摇杆启停。可在 **审查与标注** 回看。图像和动作依照当前采集配置保存。
+4. 头显停止发帧后工作台暂停跟随。恢复连接时先松开手柄。结束工作台会话后，原会话地址失效。新会话连接后再运行接收端命令。可用 Ctrl+C 退出接收端和工作台。
+
+**新机器首次安装 Pico 操作端**需要 Node.js 18.19 或更新版本，以及上游 `evolabs/teleopclient` 仓库的读取权限。在运行接收端的电脑执行一次以下命令。本机已安装。
+
+```bash
+pico_dir="${XDG_DATA_HOME:-$HOME/.local/share}/linker-lerobot/pico-operator"
+mkdir -p "$pico_dir"
+git clone --filter=blob:none --sparse git@gitlab.linkerbot-evo.work:evolabs/teleopclient.git "$pico_dir/teleopclient"
+git -C "$pico_dir/teleopclient" sparse-checkout set bridge main/devices shared/proto
+git -C "$pico_dir/teleopclient" checkout --detach 2a23ae4fa9e15b2f5e06261c40634ee2d29c4613
+npm install --prefix "$pico_dir" --ignore-scripts --no-audit --no-fund protobufjs@7.5.4 ws@8.19.0
+```
+
+已有上游客户端源码和依赖时，可用 `LINKER_PICO_CLIENT` 指定其根目录。接收端与真机 Pico Bridge 使用相同的头显端口，切换工作台时先退出占用端口的接收端。
+
+#### 在 Pico 头显中观看采集场景
+
+使用 USB 数据线时，按[仿真平台教程第 6 节](05-mujoco.md#6-操作机器人)操作。通过 ADB 将头显的本地端口转发到工作台，无需另启 HTTPS 服务。以下为无线局域网的连接方法。
+
+头显浏览器从当前 MuJoCo 会话获取左右眼画面。首次进入时面向正前方，观察位置设在机器人头部。转头和移动会更新视角，低头可观察桌面的榴莲与盒子。退出 VR 后重新进入可重设观察位置。左右眼共享同一次仿真状态快照。
+
+进入 VR 前，在头显页面选择 **每眼分辨率**。默认 1280×1280，可选 640×640、1024×1024、1280×1280、1536×1536 或 2048×2048。浏览器会记住选择。退出 VR 后可重新选择，若转头时画面更新较慢，可降低一档。采集数据使用设备配置中的相机和分辨率。
+
+**工作台终端**。启动后，在电脑访问 `http://127.0.0.1:8900`，选择 **MuJoCo 仿真 → dual_o6_mujoco** 并连接。需要在头显中操控时，选择遥操设备 **Pico** 并勾选侧别。
+
+```bash
+./scripts/sim_workbench.sh station --host 127.0.0.1 --port 8900
+```
+
+在另一个终端激活同一环境，设置工作站的局域网地址，准备与访问地址匹配且头显浏览器信任的证书。服务器私钥留在工作站。
+
+```bash
+read -rp '工作站局域网 IP: ' station_ip
+pico_tls="$HOME/.local/share/linker-lerobot/pico-xr/tls"
+./scripts/sim_workbench.sh headset --host "$station_ip" --port 8443 \
+  --station-port 8900 --certfile "$pico_tls/server.crt" --keyfile "$pico_tls/server.key"
+```
+
+1. 将头显连接到工作站所在的无线网络，用支持 WebXR 的 Pico 浏览器打开 `https://<工作站局域网 IP>:8443/pico-vr.html`。头显需要接受该地址的证书，浏览器才能启动沉浸模式。
+2. 点击 **进入 VR** 开始观看。想在同一页面采集，先勾选 **同时使用手柄遥操**，松开握把、摇杆和扳机，再进入 VR。此模式由浏览器直接读取手柄。先退出已占用同一 Pico 输入会话的 `pico_sim_operator.cjs`，再刷新头显页面。已有键盘、手柄或其他操作员控制仿真时，可使用默认的只观看模式。
+3. 双手的 Grip 离合、Trigger 手势进度以及已配置的采集按键沿用工作台 Pico 映射。可以在电脑选择任务，在头显内用右摇杆启停录制。若控制器没有向 WebXR 暴露系统 Menu 键，可在电脑操作相应的录制按钮。
+4. 换仿真会话后刷新头显页面。完成后退出 VR，在工作台断开会话，然后在两个终端分别按 Ctrl+C。
+
+实现参考 `luban_framework` 的 `linkerbot-isaaclab-evo` 头显模式，以及 `feat/sim-vr-teleop` 的 WebXR 会话和追踪输入。MuJoCo 按浏览器提供的逐眼位姿及投影矩阵渲染，通过 WSS 发送双眼并排 JPEG，由 WebXR 合成显示。上游 Isaac Lab 使用的 CloudXR 服务依赖于 Isaac 运行时。WebXR 对安全上下文的要求见 [WebXR Device API](https://www.w3.org/TR/webxr/)。
+
 ## 3. 工作台导航
 
 左侧导航分两组：

@@ -43,6 +43,7 @@ from lerobot.common.train_utils import (
     gather_fsdp_state_dicts,
     get_step_checkpoint_dir,
     get_step_identifier,
+    link_or_copy_checkpoint_file,
     load_fsdp_optimizer_state,
     load_training_batch_size,
     load_training_num_processes,
@@ -50,6 +51,7 @@ from lerobot.common.train_utils import (
     push_checkpoint_to_hub,
     recover_best_checkpoint,
     replace_best_checkpoint,
+    rolling_checkpoint,
     save_checkpoint,
     should_save_checkpoint,
     update_last_checkpoint,
@@ -65,7 +67,7 @@ from lerobot.optim.factory import make_optimizer_and_scheduler
 from lerobot.policies import PreTrainedPolicy, make_policy, make_pre_post_processors
 from lerobot.rewards import make_reward_pre_post_processors
 from lerobot.utils.collate import lerobot_collate_fn
-from lerobot.utils.constants import CHECKPOINTS_DIR
+from lerobot.utils.constants import CHECKPOINTS_DIR, PRETRAINED_MODEL_DIR
 from lerobot.utils.import_utils import _peft_available, register_third_party_plugins, require_package
 from lerobot.utils.logging_utils import AverageMeter, MetricsTracker
 from lerobot.utils.random_utils import set_seed
@@ -801,41 +803,52 @@ def train(cfg: TrainPipelineConfig, accelerator: "Accelerator | None" = None):
                 if is_main_process:
                     logging.info(f"Checkpoint policy after step {step}")
                     checkpoint_dir = get_step_checkpoint_dir(cfg.output_dir, cfg.steps, step)
-                    save_checkpoint(
-                        checkpoint_dir=checkpoint_dir,
-                        step=step,
-                        cfg=cfg,
-                        policy=accelerator.unwrap_model(policy),
-                        optimizer=optimizer,
-                        scheduler=lr_scheduler,
-                        preprocessor=preprocessor,
-                        postprocessor=postprocessor,
-                        num_processes=accelerator.num_processes,
-                        batch_size=cfg.batch_size,
-                        model_state_dict=model_state_dict,
-                        optim_state_dict=optim_state_dict,
-                    )
-                    update_last_checkpoint(checkpoint_dir)
-                    if window_loss is not None and math.isfinite(window_loss) and window_loss < best_loss:
-                        best_dir = cfg.output_dir / CHECKPOINTS_DIR / "best"
-                        temp_dir = best_dir.with_name("best.tmp")
-                        if temp_dir.exists():
-                            shutil.rmtree(temp_dir)
-                        shutil.copytree(checkpoint_dir, temp_dir)
-                        (temp_dir / "loss.json").write_text(
-                            json.dumps(
-                                {
-                                    "step": step,
-                                    "loss": window_loss,
-                                    "window_steps": loss_window_count,
-                                    "updated_at": time.time(),
-                                },
-                                indent=2,
-                            )
-                            + "\n"
+                    compact = getattr(cfg, "keep_only_best_and_last", False)
+                    writer = rolling_checkpoint(checkpoint_dir) if compact else nullcontext(checkpoint_dir)
+                    with writer as checkpoint_dir:
+                        save_checkpoint(
+                            checkpoint_dir=checkpoint_dir,
+                            step=step,
+                            cfg=cfg,
+                            policy=accelerator.unwrap_model(policy),
+                            optimizer=optimizer,
+                            scheduler=lr_scheduler,
+                            preprocessor=preprocessor,
+                            postprocessor=postprocessor,
+                            num_processes=accelerator.num_processes,
+                            batch_size=cfg.batch_size,
+                            model_state_dict=model_state_dict,
+                            optim_state_dict=optim_state_dict,
                         )
-                        replace_best_checkpoint(temp_dir, best_dir)
-                        best_loss, best_step = window_loss, step
+                        if not compact:
+                            update_last_checkpoint(checkpoint_dir)
+                        if window_loss is not None and math.isfinite(window_loss) and window_loss < best_loss:
+                            best_dir = cfg.output_dir / CHECKPOINTS_DIR / "best"
+                            temp_dir = checkpoint_dir.parent / "best.tmp"
+                            if temp_dir.exists():
+                                shutil.rmtree(temp_dir)
+                            if compact:
+                                shutil.copytree(
+                                    checkpoint_dir / PRETRAINED_MODEL_DIR,
+                                    temp_dir / PRETRAINED_MODEL_DIR,
+                                    copy_function=link_or_copy_checkpoint_file,
+                                )
+                            else:
+                                shutil.copytree(checkpoint_dir, temp_dir)
+                            (temp_dir / "loss.json").write_text(
+                                json.dumps(
+                                    {
+                                        "step": step,
+                                        "loss": window_loss,
+                                        "window_steps": loss_window_count,
+                                        "updated_at": time.time(),
+                                    },
+                                    indent=2,
+                                )
+                                + "\n"
+                            )
+                            replace_best_checkpoint(temp_dir, best_dir)
+                            best_loss, best_step = window_loss, step
                     if cfg.save_checkpoint_to_hub:
                         push_checkpoint_to_hub(
                             checkpoint_dir,

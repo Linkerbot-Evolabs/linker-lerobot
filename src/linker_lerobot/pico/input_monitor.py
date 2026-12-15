@@ -45,53 +45,17 @@ def decode_diagnostics(message):
         return {}
 
 
-class PicoInputMonitor:
-    _instances = {}
-    _instances_lock = threading.RLock()
+class PicoSampleMonitor:
+    """Validate controller samples and measure freshness for both Pico transports."""
 
-    @classmethod
-    def acquire(cls, state_topic="/pico/state", diagnostics_topic="/pico/input_status"):
-        key = (state_topic, diagnostics_topic)
-        with cls._instances_lock:
-            if key not in cls._instances:
-                cls._instances[key] = cls(*key)
-            instance = cls._instances[key]
-            instance._users += 1
-            return instance
-
-    def __init__(self, state_topic, diagnostics_topic):
-        from roboteleop_msgs.msg import PicoState
-        from std_msgs.msg import String
-
-        self.key = (state_topic, diagnostics_topic)
-        self._users = 0
+    def _init_samples(self):
         self._lock = threading.RLock()
-        self._ctx = Ros2Context.acquire()
-        self.cache = self.diagnostics = None
-        try:
-            self.cache = self._ctx.subscribe(PicoState, state_topic, LatestCache(state_topic))
-            self.diagnostics = self._ctx.subscribe(String, diagnostics_topic, transform=decode_diagnostics)
-        except Exception:
-            if self.cache is not None:
-                self._ctx.unsubscribe(self.cache)
-            self._ctx.release()
-            raise
         self._seq = 0
         self._stamp = 0
         self._epoch = None
         self._unique_at = None
         self._times = deque(maxlen=300)
         self._fault = ""
-
-    def release(self):
-        with self._instances_lock:
-            self._users -= 1
-            if self._users > 0:
-                return
-            self._instances.pop(self.key, None)
-            self._ctx.unsubscribe(self.cache)
-            self._ctx.unsubscribe(self.diagnostics)
-            self._ctx.release()
 
     def snapshot(self, sides=SIDES, stale_timeout_s=0.5, require_diagnostics=False):
         with self._lock:
@@ -171,3 +135,46 @@ class PicoInputMonitor:
             "state_topic": self.key[0],
             "diagnostics_topic": self.key[1],
         }
+
+
+class PicoInputMonitor(PicoSampleMonitor):
+    _instances = {}
+    _instances_lock = threading.RLock()
+
+    @classmethod
+    def acquire(cls, state_topic="/pico/state", diagnostics_topic="/pico/input_status"):
+        key = (state_topic, diagnostics_topic)
+        with cls._instances_lock:
+            if key not in cls._instances:
+                cls._instances[key] = cls(*key)
+            instance = cls._instances[key]
+            instance._users += 1
+            return instance
+
+    def __init__(self, state_topic, diagnostics_topic):
+        from roboteleop_msgs.msg import PicoState
+        from std_msgs.msg import String
+
+        self.key = (state_topic, diagnostics_topic)
+        self._users = 0
+        self._ctx = Ros2Context.acquire()
+        self.cache = self.diagnostics = None
+        try:
+            self.cache = self._ctx.subscribe(PicoState, state_topic, LatestCache(state_topic))
+            self.diagnostics = self._ctx.subscribe(String, diagnostics_topic, transform=decode_diagnostics)
+        except Exception:
+            if self.cache is not None:
+                self._ctx.unsubscribe(self.cache)
+            self._ctx.release()
+            raise
+        self._init_samples()
+
+    def release(self):
+        with self._instances_lock:
+            self._users -= 1
+            if self._users > 0:
+                return
+            self._instances.pop(self.key, None)
+            self._ctx.unsubscribe(self.cache)
+            self._ctx.unsubscribe(self.diagnostics)
+            self._ctx.release()

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>双臂 / O6 · 仿真工作台</title>
+    <link rel="stylesheet" href="/static/app.css" />
+    <link rel="stylesheet" href="/static/placement.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#live" aria-label="Linker 仿真工作台"
+          ><svg class="icon" aria-hidden="true">
+            <use href="/static/icons.svg#boxes"></use>
+          </svg>
+          <div><strong>LINKER</strong><span>仿真工作台</span></div></a
+        >
+        <div class="nav-label">仿真工作流</div>
+        <nav aria-label="工作流程">
+          <a href="#live" aria-label="实时控制" title="实时控制"
+            ><svg class="icon" aria-hidden="true">
+              <use href="/static/icons.svg#circle-dot"></use></svg
+            ><span>实时控制</span></a
+          >
+          <a href="#review" aria-label="数据回放" title="数据回放"
+            ><svg class="icon" aria-hidden="true">
+              <use href="/static/icons.svg#clapperboard"></use></svg
+            ><span>数据回放</span></a
+          >
+          <a href="#policy" aria-label="模型评测" title="模型评测"
+            ><svg class="icon" aria-hidden="true">
+              <use href="/static/icons.svg#chart-no-axes-combined"></use></svg
+            ><span>模型评测</span></a
+          >
+        </nav>
+        <div class="nav-divider"></div>
+        <button
+          id="environment"
+          class="sidebar-action"
+          title="环境详情"
+          aria-label="环境详情"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="/static/icons.svg#sliders-horizontal"></use></svg
+          ><span>环境详情</span>
+        </button>
+      </aside>
+      <div class="desk">
+        <header class="top">
+          <div class="breadcrumb">
+            <span>工作空间</span
+            ><svg class="icon" aria-hidden="true">
+              <use href="/static/icons.svg#chevron-right"></use></svg
+            ><strong id="current-page">实时控制</strong>
+          </div>
+          <div class="state">
+            <svg class="icon" aria-hidden="true">
+              <use href="/static/icons.svg#activity"></use></svg
+            ><span id="online-state" class="session-state">正在读取环境</span>
+            <button
+              class="icon-button ghost"
+              id="theme-toggle"
+              aria-label="切换深色主题"
+              title="切换深色主题"
+            >
+              <svg class="icon moon" aria-hidden="true">
+                <use href="/static/icons.svg#moon"></use></svg
+              ><svg class="icon sun" aria-hidden="true">
+                <use href="/static/icons.svg#sun"></use>
+              </svg>
+            </button>
+          </div>
+        </header>
+        <main id="main-content">
+          <div class="heading">
+            <h1 id="page-title">实时控制</h1>
+            <span id="device" class="mono"></span>
+          </div>
+          <p id="notice" role="status" aria-live="polite" hidden></p>
+          <section id="live" class="page">
+            <div class="workspace">
+              <div class="left-col">
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/static/icons.svg#camera"></use></svg
+                      >工作站视图
+                    </h2>
+                    <label class="preview-size"
+                      >预览分辨率
+                      <select id="preview-size">
+                        <option value="224x224">224 × 224</option>
+                        <option value="640x480" selected>640 × 480</option>
+                        <option value="960x600">960 × 600</option>
+                        <option value="1280x720">1280 × 720 HD</option>
+                        <option value="1920x1080">1920 × 1080 Full HD</option>
+                      </select>
+                    </label>
+                  </header>
+                  <div class="viewport" id="camera-viewport" aria-describedby="object-drag-status">
+                    <canvas id="live-image" role="img" aria-label="实时相机画面" hidden></canvas>
+                    <span id="camera-state" role="status">连接仿真后显示实时相机画面</span>
+                    <span id="cam-tag" class="view-label">未连接</span>
+                    <span id="object-grip" aria-hidden="true" hidden></span>
+                  </div>
+                  <div class="cam-toolbar">
+                    <div
+                      id="cam-choices"
+                      class="seg"
+                      aria-label="实时相机"
+                    ></div>
+                    <span class="mono" id="sim-clock">0.00 s</span>
+                  </div>
+                  <p class="subtle" id="object-drag-status" role="status">连接仿真后可拖动桌面物体。</p>
+                </article>
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/static/icons.svg#video"></use></svg
+                      >示范采集
+                    </h2>
+                    <span id="cam-format" class="subtle mono"></span>
+                    <span id="record-state" class="subtle">待机</span>
+                  </header>
+                  <div class="pad">
+                    <div class="formpair">
+                      <label
+                        >数据集名称<input
+                          id="dataset-name"
+                          value="o6_demos"
+                          required /></label
+                      ><label
+                        >任务指令<input
+                          id="record-task"
+                          required
+                      /></label>
+                    </div>
+                    <label>采集视频分辨率
+                      <select id="capture-size">
+                        <option value="" selected>使用工作站配置</option>
+                        <option value="224x224">224 × 224</option>
+                        <option value="640x480">640 × 480</option>
+                        <option value="960x600">960 × 600</option>
+                        <option value="1280x720">1280 × 720 HD</option>
+                        <option value="1920x1080">1920 × 1080 Full HD</option>
+                      </select>
+                    </label>
+                    <div class="location-picker">
+                      <label for="record-location">采集保存根目录</label>
+                      <div class="location-toolbar">
+                        <select id="record-location" disabled></select>
+                        <button id="browse-record-location" type="button">选择目录…</button>
+                      </div>
+                      <p class="location-output">数据集路径 <span id="record-dataset-path"></span></p>
+                    </div>
+                    <div class="pose-picker">
+                      <label for="record-pose">采集初始姿态</label>
+                      <div class="pose-toolbar">
+                        <select id="record-pose">
+                          <option value="current">当前姿态</option>
+                        </select>
+                        <button type="button" id="apply-pose" disabled>
+                          应用到仿真
+                        </button>
+                        <button id="record-manage-poses" type="button">
+                          保存 / 导入
+                        </button>
+                      </div>
+                      <p id="record-pose-hint" class="hint" hidden></p>
+                      <details id="record-pose-preview">
+                        <summary>查看关节姿态</summary>
+                        <div class="pose-values"></div>
+                      </details>
+                    </div>
+                    <div class="buttons">
+                      <button id="record" class="primary">开始录制</button
+                      ><button id="save">保存回合</button
+                      ><button id="discard" class="plain">丢弃回合</button>
+                    </div>
+                    <div class="inline-rule">
+                      <div>
+                        <strong id="demo-title">右手示范</strong>
+                        <p id="push-note"></p>
+                      </div>
+                      <button id="push">运行示范</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <aside class="right-col">
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/static/icons.svg#cable"></use></svg
+                      >仿真会话
+                    </h2>
+                    <span class="subtle mono">MuJoCo</span>
+                  </header>
+                  <div class="session-actions">
+                    <label>场景
+                      <select id="scene-choice" aria-label="仿真场景" disabled>
+                        <option value="" selected hidden>正在读取场景…</option>
+                        <option value="push_ball">右手推球</option>
+                        <option value="ball_in_box">抓球入盒</option>
+                        <option value="durian_in_box">抓模拟榴莲入盒</option>
+                      </select>
+                    </label>
+                    <button id="connect" class="primary">连接仿真</button
+                    ><button id="reset">复位</button
+                    ><button id="disconnect">断开</button>
+                  </div>
+                </article>
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use
+                          href="/static/icons.svg#sliders-horizontal"
+                        ></use></svg
+                      >关节控制
+                    </h2>
+                    <span class="subtle mono">rad</span>
+                  </header>
+                  <div class="pad joint-body">
+                    <div class="seg full" id="side">
+                      <button data-value="left">左侧</button
+                      ><button data-value="right" aria-pressed="true">
+                        右侧
+                      </button>
+                    </div>
+                    <fieldset id="cartesian">
+                      <legend>末端移动 · 世界坐标</legend>
+                      <div id="nudge-buttons"></div>
+                      <p id="tcp" class="subtle mono"></p>
+                      <label
+                        >步长<select id="nudge-step">
+                          <option value="0.005">5 mm</option>
+                          <option value="0.01" selected>10 mm</option>
+                          <option value="0.02">20 mm</option>
+                        </select></label
+                      >
+                    </fieldset>
+                    <div class="hand-cmd">
+                      <span>整手控制</span><button data-closure="0">张开</button
+                      ><button data-closure="1">握合</button>
+                    </div>
+                    <div class="joint-tabs" id="part">
+                      <button data-value="arm" aria-pressed="true">
+                        机械臂 · 7</button
+                      ><button data-value="hand">灵巧手 · 6</button>
+                    </div>
+                    <label for="jog-speed">关节滑杆速度（°/s）
+                      <input id="jog-speed" type="number" min="1" max="120" step="any" value="15" required>
+                    </label>
+                    <div id="joints"></div>
+                  </div>
+                </article>
+              </aside>
+            </div>
+          </section>
+          <section id="review" class="page" hidden>
+            <div class="review-grid">
+              <aside class="panel">
+                <header class="panel-head">
+                  <h2>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/static/icons.svg#folder-open"></use></svg
+                    >本地数据集
+                  </h2>
+                  <button id="reload-data" class="plain">刷新</button>
+                </header>
+                <div class="location-picker">
+                  <label for="review-location">回放根目录</label>
+                  <div class="location-toolbar">
+                    <select id="review-location" disabled><option value="">跟随采集目录</option></select>
+                    <button id="browse-review-location" type="button">选择目录…</button>
+                  </div>
+                  <p id="review-root-path" class="location-output"></p>
+                </div>
+                <div id="datasets" class="rows"></div>
+              </aside>
+              <article class="panel">
+                <header class="panel-head">
+                  <h2 id="dataset-title">回合回放</h2>
+                  <select id="episode" aria-label="选择回合"></select>
+                </header>
+                <div class="pad">
+                  <p id="episode-task"></p>
+                  <div id="episode-videos" class="video-grid"></div>
+                  <div id="play-controls" hidden>
+                    <div class="timeline">
+                      <button id="play">播放</button
+                      ><input
+                        type="range"
+                        id="seek"
+                        aria-label="回放时间"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0"
+                      /><output id="play-time" class="mono"></output>
+                    </div>
+                  </div>
+                  <p id="episode-info" class="subtle mono"></p>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section id="policy" class="page" hidden>
+            <div class="policy-grid">
+              <div class="left-col">
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/static/icons.svg#settings-2"></use></svg
+                      >推理配置
+                    </h2>
+                    <button type="button" id="add-model">添加模型</button>
+                  </header>
+                  <form id="launch" class="pad">
+                    <label>模型权重<select id="model" required></select></label>
+                    <p id="model-detail" class="hint"></p>
+                    <label
+                      >任务指令<textarea
+                        id="policy-task"
+                        required
+                        rows="2"
+                      ></textarea>
+                    </label>
+                    <div class="pose-picker">
+                      <label for="policy-pose">评测初始姿态</label>
+                      <div class="pose-toolbar">
+                        <select id="policy-pose">
+                          <option value="home">仿真默认姿态</option>
+                        </select>
+
+                        <button id="policy-manage-poses" type="button">
+                          保存 / 导入
+                        </button>
+                      </div>
+                      <p id="policy-pose-hint" class="hint" hidden></p>
+                      <details id="policy-pose-preview">
+                        <summary>查看关节姿态</summary>
+                        <div class="pose-values"></div>
+                      </details>
+                    </div>
+                    <label
+                      >推理长度单位
+                      <select id="length-mode">
+                        <option value="steps">控制步数</option>
+                        <option value="seconds" selected>仿真秒数</option>
+                      </select>
+                    </label>
+                    <div class="formpair">
+                      <label id="steps-field" hidden
+                        >仿真步数
+                        <input
+                          id="steps"
+                          type="number"
+                          value="600"
+                          disabled
+                          min="1"
+                          step="1"
+                          required
+                        />
+                      </label>
+                      <label id="seconds-field"
+                        >仿真时长（秒）
+                        <input
+                          id="duration-s"
+                          type="number"
+                          value="20"
+                          min="0"
+                          step="any"
+                          required
+                        />
+                      </label>
+                      <label
+                        >每次推理后推进的步数
+                        <input
+                          id="chunk"
+                          type="number"
+                          value="5"
+                          min="1"
+                          max="50"
+                          required
+                        />
+                      </label>
+                    </div>
+                    <p id="length-hint" class="hint"></p>
+                    <div class="formpair rtc-controls">
+                      <label class="rtc-switch">
+                        <input id="rtc-enabled" type="checkbox" role="switch" aria-describedby="rtc-hint" disabled />
+                        启用训练式 RTC
+                      </label>
+                      <label id="rtc-prefix-field" hidden>接续步数
+                        <input id="rtc-prefix-steps" type="number" min="1" step="1" value="2" aria-describedby="rtc-hint" required disabled />
+                      </label>
+                    </div>
+                    <p id="rtc-hint" class="hint"></p>
+                    <div class="location-picker">
+                      <label for="job-location">推理结果保存根目录</label>
+                      <div class="location-toolbar">
+                        <select id="job-location" required disabled></select>
+                        <button id="browse-job-location" type="button" disabled>选择目录…</button>
+                      </div>
+                    </div>
+                    <label for="job-video-size">评测录像分辨率（三路合成）</label>
+                    <select id="job-video-size">
+                      <option value="640x360">640 × 360</option>
+                      <option value="1280x720" selected>1280 × 720</option>
+                      <option value="1920x1080">1920 × 1080</option>
+                    </select>
+                    <button id="run" class="primary">开始评测</button>
+                  </form>
+                </article>
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/static/icons.svg#list-checks"></use></svg
+                      >评测记录
+                    </h2>
+                  </header>
+                  <div class="rows" id="job-list"></div>
+                </article>
+              </div>
+              <div class="right-col">
+                <article class="panel">
+                  <header class="panel-head">
+                    <h2>评测初始布局</h2>
+                    <button id="policy-reload-layout" type="button">还原位置</button>
+                  </header>
+                  <div class="pad">
+                    <label for="policy-scene">评测场景</label>
+                    <select id="policy-scene">
+                      <option value="">沿用实时场景</option>
+                      <option value="ball_in_box">抓球入盒</option>
+                      <option value="durian_in_box">抓模拟榴莲入盒</option>
+                      <option value="push_ball">推球</option>
+                    </select>
+                    <p class="hint">在头部相机画面中拖动物体，设置下一次评测的起点。</p>
+                    <canvas id="policy-ball-camera" width="640" height="480" aria-label="拖动物体设置评测起点"></canvas>
+                    <div class="spread" id="policy-ball-detail">
+                      <span id="policy-ball-status" role="status"></span>
+                      <output id="policy-ball-xy" class="mono"></output>
+                    </div>
+                  </div>
+                </article>
+                <article class="panel progress-panel">
+                  <header class="panel-head">
+                    <h2>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/static/icons.svg#terminal"></use></svg
+                      >运行监视
+                    </h2>
+                    <span class="status" id="job-state">等待任务</span>
+                  </header>
+                  <div class="pad" id="job-empty">
+                    选择一条评测记录或启动新任务。
+                  </div>
+                  <div class="pad" id="job-details" hidden>
+                    <p id="job-task"></p>
+                    <p><a id="job-id" class="subtle mono" title="此条评测的固定链接"></a></p>
+                    <p id="job-pose" class="subtle" hidden></p>
+                    <p id="job-ball" class="subtle" hidden></p>
+                    <p id="job-rtc" class="subtle"></p>
+                    <p class="location-output">本次结果目录 <span id="job-output-path"></span></p>
+                    <progress id="progress" value="0" max="1"></progress>
+                    <div class="spread">
+                      <span id="job-steps"></span
+                      ><span id="job-latency" class="subtle mono"></span>
+                    </div>
+                    <div id="job-media"></div>
+                    <p id="job-video-info" class="subtle" hidden></p>
+                    <details id="finger-motion" class="pose-picker" hidden>
+                      <summary>O6 手指运动</summary>
+                      <div id="finger-motion-stats"></div>
+                    </details>
+                    <p id="job-error" class="error" hidden></p>
+                    <div class="buttons">
+                      <a id="job-download" class="button" download hidden>下载录像</a>
+                      <button id="delete-job" class="danger">删除记录</button>
+                      <button id="stop">停止评测</button
+                      ><a
+                        id="report"
+                        class="button"
+                        target="_blank"
+                        rel="noopener"
+                        hidden
+                        >查看 JSON 报告 ↗</a
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog id="location-dialog" aria-labelledby="location-dialog-title">
+      <header class="panel-head">
+        <h2 id="location-dialog-title">选择数据根目录</h2>
+        <button type="button" id="close-location-dialog">关闭</button>
+      </header>
+      <form id="location-form" class="pad">
+        <label for="location-path">服务器绝对路径</label>
+        <div class="location-toolbar">
+          <input id="location-path" type="text" required autofocus spellcheck="false" autocomplete="off" />
+          <button id="browse-location-path" type="button">浏览</button>
+        </div>
+        <p class="hint">可直接输入新目录的完整路径，选择后将创建目录。</p>
+        <div class="location-directory-heading">
+          <span id="location-current-dir" class="mono"></span>
+          <button id="location-parent" type="button" disabled>上一级</button>
+        </div>
+        <div id="location-directories" aria-label="服务器子目录"></div>
+        <p id="location-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="use-location" class="primary" type="submit">使用此目录</button></div>
+      </form>
+    </dialog>
+    <dialog id="pose-dialog" aria-labelledby="pose-dialog-title">
+      <header class="panel-head">
+        <h2 id="pose-dialog-title">保存或导入初始姿态</h2>
+        <button type="button" id="close-pose-dialog">关闭</button>
+      </header>
+      <form id="pose-form">
+        <label
+          >姿态名称<input type="text" id="pose-name" required autofocus
+        /></label>
+        <button id="save-current-pose" type="submit" value="current">
+          保存当前实测姿态
+        </button>
+        <label
+          >实机初始姿态文件（JSON）<input
+            id="pose-file"
+            type="file"
+            accept=".json,application/json"
+        /></label>
+        <button id="import-pose" type="submit" value="file">导入文件</button>
+        <p id="pose-error" class="error" role="alert" hidden></p>
+      </form>
+    </dialog>
+    <dialog id="model-dialog" aria-labelledby="register-model-title">
+      <header class="panel-head">
+        <h2 id="register-model-title">添加本地 π0.5 模型</h2>
+        <button type="button" id="close-model-dialog">关闭</button>
+      </header>
+      <form id="model-registration" class="pad">
+        <label>模型名称<input name="label" required autofocus /></label>
+        <label
+          >服务器上的权重路径
+          <input
+            name="checkpoint"
+            required
+            placeholder="/path/to/checkpoints/030000/pretrained_model"
+          />
+        </label>
+        <label
+          >训练数据目录或 meta/info.json
+          <input
+            name="dataset_info"
+            required
+            placeholder="/path/to/dataset/meta/info.json"
+          />
+        </label>
+        <label
+          >默认任务指令（选填）<textarea
+            name="default_task"
+            rows="2"
+          ></textarea>
+        </label>
+        <p id="registration-error" role="alert" class="error" hidden></p>
+        <button id="register-model" class="primary" type="submit">
+          添加并选择
+        </button>
+      </form>
+    </dialog>
+    <dialog id="env-dialog">
+      <header class="panel-head">
+        <h2>运行环境</h2>
+        <button id="close-env">关闭</button>
+      </header>
+      <dl id="env-info" class="pad"></dl>
+    </dialog>
+  </body>
+</html>

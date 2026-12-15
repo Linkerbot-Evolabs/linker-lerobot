@@ -314,6 +314,16 @@ def restore_pose(
     )
     if dry_run:
         return current
+    if hasattr(device.arm, "pose_replay"):
+        from linker_lerobot.sim_workbench.pose_replay import replay_group
+
+        replay_group(
+            device, device.arm, targets["arm"], velocity_scale, acceleration_scale, timeout_s, arm_tolerance
+        )
+        replay_group(
+            device, device.hand, targets["hand"], hand_speed, acceleration_scale, timeout_s, arrival_tolerance
+        )
+        return wait_until_arrived(device, targets, min(timeout_s, 10.0), arm_tolerance, arrival_tolerance)
     # Keep the current hand shape while the arm moves. No gesture runner is started.
     if np.max(np.abs(current["arm"] - targets["arm"])) > arm_tolerance:
         device.move_arm(targets["arm"], velocity_scale, acceleration_scale, timeout_s)

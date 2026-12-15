@@ -1,0 +1,22 @@
+# Relative paths use workspace. A relative workspace starts at this file.
+# Copy this file and pillar180_o6.toml to the same station directory.
+workspace = "."
+urdf = "assets/ar507_pillar180_o6_workcell_urdf/ar507_pillar180_o6_workcell.urdf"
+workcell = "pillar180_o6.toml"
+scene = "durian_in_box"
+fps = 30
+width = 224
+height = 224
+
+# Standalone capture and evaluation history. Unified collection uses LINKER_DATA_ROOT.
+data_root = "datasets"
+output_root = "runs"
+
+# Optional model evaluation. Collection works without model files.
+# tokenizer = "models/paligemma-tokenizer"
+# [[models]]
+# id = "my-pi05"
+# label = "My PI05"
+# checkpoint = "models/best/pretrained_model"
+# dataset_info = "datasets/my_task/meta/info.json"
+# default_task = "Pick up the durian with the right hand and place it in the silver box."

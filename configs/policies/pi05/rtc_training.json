@@ -8,6 +8,7 @@
     "gradient_checkpointing": true,
     "chunk_size": 50,
     "n_action_steps": 50,
+    "rtc_training_enabled": true,
     "rtc_training_max_delay": 20,
     "push_to_hub": false
   }

@@ -1,4 +1,4 @@
-"""Pico VR controller teleoperator (subscribes ``/pico/state``)."""
+"""Pico VR controller teleoperator for the ROS station and SimService operator input."""
 
 from __future__ import annotations
 
@@ -134,11 +134,19 @@ class LinkerPicoTeleop(Teleoperator):
         if self.is_connected:
             raise DeviceAlreadyConnectedError("LinkerPicoTeleop already connected")
         try:
-            self._monitor = PicoInputMonitor.acquire(self.config.state_topic, self.config.diagnostics_topic)
+            if self.config.transport == "simservice_ws":
+                from linker_lerobot.pico.sim_remote import SimPicoMonitor
+
+                self._monitor = SimPicoMonitor(self.sides, self.config.stale_timeout_s)
+            else:
+                self._monitor = PicoInputMonitor.acquire(
+                    self.config.state_topic, self.config.diagnostics_topic
+                )
             self._cache = self._monitor.cache
             if self.config.autostart_bridge:
                 self._bridge.start(self._monitor)
-            self._cache.wait(5.0)
+            if self.config.transport == "ros2":
+                self._cache.wait(5.0)
         except Exception:
             self._bridge.stop()
             if self._monitor is not None:
@@ -397,6 +405,7 @@ class LinkerPicoTeleop(Teleoperator):
         state = self._snapshot() if self._cache else {}
         return {
             **state,
+            "transport": self.config.transport,
             "input_fault": self._input_fault or state.get("fault", ""),
             "waiting_for_reengage": self._waiting_for_reengage,
             "engaged": dict(self._engaged),

@@ -82,11 +82,29 @@ def create_app(data_root: Path | None = None, mock: bool | None = None, cors_dev
         process,
         review,
         session,
+        sim_pico,
         tasks,
     )
 
-    for r in (devices, episodes, gamepad_input, gestures, glove, jobs, process, pico, review, session, tasks):
+    for r in (
+        devices,
+        episodes,
+        gamepad_input,
+        gestures,
+        glove,
+        jobs,
+        process,
+        pico,
+        review,
+        session,
+        sim_pico,
+        tasks,
+    ):
         app.include_router(r.router)
+
+    from linker_lerobot.web.simulation import add_simulation_tools
+
+    add_simulation_tools(app)
 
     @app.exception_handler(ResourceBusy)
     async def resource_busy(request, exc):

@@ -1,0 +1,11 @@
+# Built-in example. For a custom station, copy station.example.toml and set LINKER_SIM_CONFIG.
+workspace = "."
+urdf = "~/linker-lerobot/stations/sim-dual-o6/assets/ar507_pillar180_o6_workcell_urdf/ar507_pillar180_o6_workcell.urdf"
+workcell = "pillar180_o6.toml"
+data_root = "~/linker-lerobot/stations/sim-dual-o6/outputs/sim_durian_in_box/datasets"
+output_root = "~/linker-lerobot/stations/sim-dual-o6/outputs/sim_durian_in_box/runs"
+history_roots = ["~/linker-lerobot/stations/sim-dual-o6/outputs/sim_ball_in_box/runs", "~/linker-lerobot/stations/sim-dual-o6/outputs/sim_workbench/runs"]
+scene = "durian_in_box"
+fps = 30
+width = 224
+height = 224

@@ -204,6 +204,33 @@ def test_keyboard_and_gamepad_are_single_side_devices():
             config(sides=["middle"])
 
 
+def test_keyboard_tab_routes_arm_hand_and_shortcuts_to_selected_side():
+    tele = LinkerKeyboardTeleop(
+        LinkerKeyboardTeleopConfig(sides=["right", "left"], switchable_sides=True, mock_events=True)
+    )
+    tele.connect()
+    try:
+        tele.press("w")
+        tele.press("tab")
+        action = tele.get_action()
+        assert tele.status["active_side"] == "right"
+        assert action["right_ee.delta.x"] > 0 and action["left_ee.engaged"] == 0
+        tele.release("w")
+        tele.release("tab")
+        tele.press("tab")
+        assert tele.get_action()["engaged"] == 0
+        tele.release("tab")
+        for key in ("w", "enter", "n"):
+            tele.press(key)
+        action = tele.get_action()
+        assert action["left_ee.delta.x"] > 0 and action["left_hand.primitive_id"] >= 0
+        assert action["right_ee.engaged"] == action["right_ee.delta.x"] == 0
+        assert action["right_hand.primitive_id"] == -1
+        assert tele.get_teleop_events()["next_subtask"]
+    finally:
+        tele.disconnect()
+
+
 def test_pico_supports_single_or_dual_side():
     assert LinkerPicoTeleopConfig(sides=["left"]).sides == ["left"]
     assert LinkerPicoTeleopConfig(sides=["right"]).sides == ["right"]
@@ -315,3 +342,49 @@ def test_gamepad_failed_connect_releases_sdl_and_can_retry_after_hotplug(monkeyp
     assert tele.is_connected
     tele.disconnect()
     assert not tele.is_connected
+
+
+def test_web_simulator_keyboard_releases_stale_motion_and_pulses_o6(monkeypatch):
+    from linker_lerobot.teleoperators import keyboard_arm_hand
+
+    tele = LinkerKeyboardTeleop(LinkerKeyboardTeleopConfig(hand_model="o6"))
+    tele.browser_input = tele.simulation_hand = True
+    clock = [4.0]
+    monkeypatch.setattr(keyboard_arm_hand.time, "monotonic", lambda: clock[0])
+    tele.connect()
+    try:
+        assert not tele.get_action()["engaged"]
+        tele.browser_keys(["w", "g"])
+        action = tele.get_action()
+        assert action["engaged"] and action["right_ee.delta.x"] > 0
+        assert tele.menu.name_of(int(action["right_hand.primitive_id"])) == "fist"
+        tele.browser_keys(["w", "g"])
+        assert tele.get_action()["right_hand.primitive_id"] == -1
+        clock[0] += tele.browser_timeout + 1
+        stale = tele.get_action()
+        assert not stale["engaged"] and stale["right_ee.delta.x"] == 0
+        tele.browser_keys(["h"])
+        tele.browser_keys([])
+        assert tele.menu.name_of(int(tele.get_action()["right_hand.primitive_id"])) == "open"
+        tele.release_browser()
+        assert not tele.get_action()["engaged"]
+    finally:
+        tele.disconnect()
+
+
+def test_simulator_o6_hand_triggers_with_no_selected_gesture(gamepad_input):
+    make, _ = gamepad_input
+    tele = make(hand_model="o6")
+    tele.simulation_hand = True
+    axes = [0.0, 0.0, -1.0, 0.0, 0.0, -1.0]
+    tele._joy.get_axis = axes.__getitem__
+    tele._joy.get_button = lambda _: False
+    tele._joy.get_hat = lambda _: (0, 0)
+    for axis, pose in [(5, "fist"), (2, "open")]:
+        axes[axis] = 1.0
+        action = tele.get_action()
+        assert tele.menu.name_of(int(action["right_hand.primitive_id"])) == pose
+        assert action["right_hand.progress"] == -1
+        assert tele.get_action()["right_hand.primitive_id"] == -1
+        axes[axis] = -1.0
+        tele.get_action()

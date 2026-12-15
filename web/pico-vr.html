@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pico 仿真视图 · Linker LeRobot</title>
+  <style>
+    main { max-width: 38rem; margin: 10vh auto; padding: 0 1.5rem; }
+    main label { display: flex; align-items: center; gap: .6rem; margin: 1rem 0; }
+    #eye-size { width: auto; flex: 1; min-width: 0; }
+    #status { min-height: 3rem; }
+    #screen { position: fixed; width: 1px; height: 1px; pointer-events: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pico 仿真视图</h1>
+  <p>面向正前方进入 VR。初始头部位置对应仿真工作台的观察位置。</p>
+  <label for="eye-size">每眼分辨率
+    <select id="eye-size">
+      <option value="640">640 × 640</option>
+      <option value="1024">1024 × 1024</option>
+      <option value="1280" selected>1280 × 1280</option>
+      <option value="1536">1536 × 1536</option>
+      <option value="2048">2048 × 2048</option>
+    </select>
+  </label>
+  <label><input id="control" type="checkbox" disabled>同时使用手柄遥操</label>
+  <p id="status" role="status">正在检查工作台会话和 WebXR 支持…</p>
+  <button class="primary" id="start" disabled>进入 VR</button>
+  <button id="stop" disabled>退出 VR</button>
+  <button id="reload">刷新连接</button>
+</main>
+<canvas id="screen"></canvas>
+<script type="module" src="/src/xr/headset.js"></script>
+</body></html>

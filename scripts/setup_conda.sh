@@ -17,6 +17,7 @@ if [[ -v _LINKER_GENERATED_ROS_WORKSPACE && "$WORKSPACE" == "$_LINKER_GENERATED_
   WORKSPACE="${_LINKER_OVERRIDE_ROS_WORKSPACE:-}"
 fi
 BUILD_MSGS=true
+BUILD_CAMERAS=true
 HAND_ARGS=()
 usage() {
   cat <<'USAGE'
@@ -25,6 +26,7 @@ Usage: scripts/setup_conda.sh [options]
                         core: no hand dependency, base/Pico/arm messages
                         default: saved environment profile, otherwise core
   --no-msgs             Skip ROS message and native camera builds only
+  --no-hardware-cameras Skip the native hardware camera build
   --workspace PATH      Select an independent ROS build/install workspace
   --hand-archive PATH   Restore checksummed offline hand source (full only)
   --hand-url URL        Override public primitive Git URL (mirror) (full only)
@@ -46,6 +48,7 @@ while (($#)); do
       esac
       shift 2 ;;
     --no-msgs) BUILD_MSGS=false; shift ;;
+    --no-hardware-cameras) BUILD_CAMERAS=false; shift ;;
     --no-lock) USE_LOCK=0; shift ;;
     -h|--help) usage; exit 0 ;;
     *) die "unknown option: $1 (use --help)" ;;
@@ -145,7 +148,7 @@ mkdir -p "$CONDA_PREFIX/etc/conda/deactivate.d"
 cp "$ROOT/scripts/conda_deactivate_linker.sh" "$CONDA_PREFIX/etc/conda/deactivate.d/linker-paths.sh"
 if [[ "$BUILD_MSGS" == true ]]; then
   bash "$ROOT/scripts/setup_ros2_msgs.sh" --profile "$PROFILE" --workspace "$WORKSPACE"
-  if [[ "$PROFILE" == full ]]; then
+  if [[ "$PROFILE" == full && "$BUILD_CAMERAS" == true ]]; then
     bash "$ROOT/scripts/setup_decxin_cameras.sh" --workspace "$WORKSPACE"
   fi
 fi

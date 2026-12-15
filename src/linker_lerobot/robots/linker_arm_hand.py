@@ -46,9 +46,23 @@ class LinkerArmHandRobot(Robot):
         super().__init__(config)
         self.config = config
         self.sides = list(config.sides)
-        self.arms: dict[str, ArmBackend] = {s: make_arm_backend(config.arm_for(s), s) for s in self.sides}
-        self.hands: dict[str, HandBackend] = {s: make_hand_backend(config.hand_for(s), s) for s in self.sides}
-        self.cameras = make_cameras_from_configs(config.cameras)
+        self.simulation = None
+        if config.simulation is not None:
+            from linker_lerobot.robots.mujoco_station import StationWorld
+
+            self.name = "dual_o6_mujoco"
+            self.simulation = StationWorld(config)
+            self.arms, self.hands, self.cameras = (
+                self.simulation.arms,
+                self.simulation.hands,
+                self.simulation.cameras,
+            )
+        else:
+            self.arms: dict[str, ArmBackend] = {s: make_arm_backend(config.arm_for(s), s) for s in self.sides}
+            self.hands: dict[str, HandBackend] = {
+                s: make_hand_backend(config.hand_for(s), s) for s in self.sides
+            }
+            self.cameras = make_cameras_from_configs(config.cameras)
         self._calibration_pending: set[str] = set()
         self._freeze_schema()
         self._ctx = None
@@ -133,7 +147,7 @@ class LinkerArmHandRobot(Robot):
 
     def _has_fk(self, side: str) -> bool:
         cfg = self.config.arm_for(side)
-        return bool(cfg.urdf_path and cfg.ee_frame)
+        return self.simulation is not None or bool(cfg.urdf_path and cfg.ee_frame)
 
     @cached_property
     def ee_sides(self) -> list[str]:
@@ -177,6 +191,8 @@ class LinkerArmHandRobot(Robot):
         self.recovery_clients = {}
         self.recovery_only = False
         self._calibration_pending.clear()
+        if self.simulation is not None:
+            self.simulation.connect()
         if self.needs_ros2:
             from linker_lerobot.ros2.context import Ros2Context, ros2_available
 
@@ -195,7 +211,10 @@ class LinkerArmHandRobot(Robot):
                     self._calibration_pending.add(f"{s}_{kind}")
             if calibrate:
                 self._require_calibration()
-            if self._has_fk(s):
+            if self.simulation is not None:
+                self._fk[s] = self.arms[s].kinematics
+                self._base_frames[s] = "world"
+            elif self._has_fk(s):
                 from linker_lerobot.kinematics.robot_model import RobotModel
 
                 cfg = self.config.arm_for(s)
@@ -365,7 +384,9 @@ class LinkerArmHandRobot(Robot):
                 "ee_frames": {
                     s: {
                         "reference_frame": self._base_frames.get(s),
-                        "tcp_frame": self.config.arm_for(s).ee_frame,
+                        "tcp_frame": self.arms[s].tcp_name
+                        if self.simulation is not None
+                        else self.config.arm_for(s).ee_frame,
                         "source": "fk",
                         "quaternion_order": "xyzw",
                     }
@@ -407,7 +428,14 @@ class LinkerArmHandRobot(Robot):
             }
             for key, cam in self.cameras.items()
         }
-        return {"arms": arms, "cameras": cameras, "schema": "v3"}
+        result = {"arms": arms, "cameras": cameras, "schema": "v3"}
+        if self.simulation is not None:
+            from dataclasses import asdict
+
+            result["simulation"] = asdict(self.config.simulation)
+            for key, cam in self.config.cameras.items():
+                cameras[key]["source"] = cam.source
+        return result
 
     @property
     def is_calibrated(self) -> bool:
@@ -471,6 +499,8 @@ class LinkerArmHandRobot(Robot):
         self._ee_pubs.clear()
         self._force_pubs.clear()
         self._fk.clear()
+        if self.simulation is not None:
+            self.simulation.close()
 
     # ------------------------------------------------------------------ IO
     def get_observation(self) -> dict[str, Any]:
@@ -566,6 +596,8 @@ class LinkerArmHandRobot(Robot):
                 groups=tuple(stale_groups),
             )
         self.last_encoded_images = {}
+        if self.simulation is not None:
+            self.simulation.render()
         for key, cam in self.cameras.items():
             read_start = time.perf_counter()
             try:
@@ -661,7 +693,10 @@ class LinkerArmHandRobot(Robot):
                 + self._external_motion_fault
             )
         try:
-            return self._send_action(action, policy_trace=policy_trace)
+            sent = self._send_action(action, policy_trace=policy_trace)
+            if self.simulation is not None:
+                self.simulation.step()
+            return sent
         except Exception as exc:
             from linker_lerobot.robots.arm.recovery_client import TargetValidationPending
 

@@ -38,6 +38,13 @@ class SessionValidateRequest(SessionStartRequest):
     """Configuration-only validation; never connects devices or starts a session."""
 
 
+class SimulationDragRequest(BaseModel):
+    operation: Literal["pick", "move", "release"]
+    token: str = Field(min_length=32, max_length=32)
+    x: float | None = Field(default=None, ge=0, le=1)
+    y: float | None = Field(default=None, ge=0, le=1)
+
+
 class PolicyActionRequest(BaseModel):
     session_id: str
     policy_id: str
@@ -156,6 +163,7 @@ class InitialPoseRequest(BaseModel):
     expected_session_id: str | None = None
     expected_operation_id: str | None = None
     overwrite: bool = False
+    instant: bool = False
     dry_run: bool = False
     velocity_scale: float = Field(default=0.2, gt=0, le=0.2, allow_inf_nan=False)
     acceleration_scale: float = Field(default=0.5, ge=0.2, le=1.5, allow_inf_nan=False)

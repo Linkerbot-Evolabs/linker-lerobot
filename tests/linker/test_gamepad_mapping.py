@@ -43,6 +43,29 @@ def pad(monkeypatch):
     return make, state, press
 
 
+def test_switch_arm_only_after_releasing_clutch_and_stick(pad):
+    make, state, press = pad
+    tele = make(sides=["right", "left"], switchable_sides=True, input_bindings={"rs": "switch_side"})
+    state.buttons = {BUTTONS["rb"]}
+    state.axes[1] = -1
+    press("rs")
+    action = tele.get_action()
+    assert tele.status["active_side"] == "right"
+    assert action["right_ee.delta.x"] > 0 and action["left_ee.engaged"] == 0
+    state.buttons.clear()
+    state.axes[1] = 0
+    press("rs")
+    assert tele.get_action()["engaged"] == 0
+    assert tele.status["active_side"] == "left"
+    state.buttons = {BUTTONS["rb"]}
+    state.axes[1] = -1
+    press("a")
+    action = tele.get_action()
+    assert action["left_ee.delta.x"] > 0 and action["left_hand.primitive_id"] >= 0
+    assert action["right_ee.delta.x"] == action["right_ee.engaged"] == 0
+    assert action["right_hand.primitive_id"] == -1
+
+
 def test_remap_stick_direction_and_clutch_disables_old_functions(pad):
     make, state, _ = pad
     tele = make(input_bindings={"left_up": "arm:z:-", "rb": "none", "lb": "clutch"})

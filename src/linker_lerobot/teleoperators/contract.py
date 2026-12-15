@@ -59,9 +59,8 @@ def validate_sides(
 ) -> None:
     """Validate the execution sides exposed by a teleoperator configuration.
 
-    Keyboard and gamepad devices have one physical input stream, so their configs use
-    ``exactly=1``.  Pico carries independent left/right controller state and may use one
-    or both sides.
+    Keyboard and gamepad use one side at a time and can opt into side switching.
+    Pico carries independent left/right controller state.
     """
 
     values = list(sides)
