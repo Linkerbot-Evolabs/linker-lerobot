@@ -16,7 +16,7 @@ Linker LeRobot 在 [Hugging Face LeRobot](https://github.com/huggingface/lerobot
 
 ## 最新动态
 
-- [2026/12] 🎉 预告：**仿真平台**即将开放。仿真环境将支持 Pico / 手柄 / 键盘数据采集、数据处理、模型部署等真机功能，代码将另行发布。
+- [2026/12] 🎉 **数采工作台已接入 MuJoCo 仿真**。无需真机，即可在 Pico 头显中查看仿真场景，用手柄遥操单臂或双臂并录制示范。[仿真搭建指南 →](docs/tutorials/05-mujoco.md) · [通过 USB 连接 Pico →](docs/tutorials/05-mujoco.md#通过-usb-连接-pico-头显)
 - [2026/12] 🔥 新增基于 π0.5 的 **SLA（Spatial-Language-Action）策略**，支持通过冻结的三维视觉模型学习空间特征，并可同时启用 RTC 动作前缀训练和 RECAP 优势条件训练。[策略与训练指南 →](docs/technical/sla-pi05.md)
 - [2026/11] 🎉 **Linker ETG 高精度电磁追踪手套**已上线。戴上手套摆出手姿，即可录入自定义手势原语。手套 SDK 需向厂商获取。[功能介绍 →](#linker-etg-高精度电磁追踪手套) · [手套教程 →](docs/tutorials/03-data-glove.md)
 - [2026/11] 🔥 **网页端采集 DAgger 数据**：设备配置页勾选 **外部策略控制** 后，会话自动发现已就绪的模型权重和预处理配置；遥操与录制页可录制 Pico 示教，也可开启策略 rollout，rollout 中按住 Grip 即人工接管，逐帧记录接管标记供 RECAP 训练。[采集流程 →](#π05-recap-与-dagger-数采)
@@ -37,6 +37,7 @@ Linker LeRobot 保留 LeRobot 的模型、数据集与训练栈，并补齐 Link
 - **π0.5 RECAP 训练**：从任务结果学习价值函数，生成优势标签，再用标签训练动作策略；训练数据可在工作台以 DAgger 方式采集。[使用指南 →](docs/tutorials/04-recap-dagger.md)
 - **网页端 DAgger 数采**：在同一会话中切换策略 rollout 与 Pico 人工接管，记录接管帧与任务结果。[采集流程 →](#π05-recap-与-dagger-数采)
 - **无需数据手套的手势原语数采**：通过命名手势、按键及受支持的进度控制协调多个手指，采集关节级灵巧手示范。
+- **MuJoCo 仿真与 Pico 遥操作**支持用 Pico 控制器、普通手柄或键盘操控虚拟机械臂和 O6 灵巧手。加载自备的工作站 URDF 和网格后，可拖动物体、录制和审查示范、导出 LeRobot 数据集，并在仿真中评测本地 π0.5 模型。[工作台示例 →](examples/dual_o6_mujoco/README.md)
 - **Pico VR 与手柄遥操作**：通过控制器的空间运动完成单臂或双臂数采，也可用普通手柄控制单侧机械臂与灵巧手；录制、结果判定、恢复初始位姿和策略 rollout 都可绑定到 Pico 按键。
 - **Linker ETG 高精度电磁追踪手套**：用手套摆出手姿，实时写入自定义手势原语的关键帧。[功能介绍 →](#linker-etg-高精度电磁追踪手套) · [使用教程 →](docs/tutorials/03-data-glove.md)
 - **Web 数采工作台**：在同一流程中完成设备配置、episode 录制、数据审查、处理与 LeRobot 数据集导出。
@@ -134,8 +135,6 @@ RECAP 用完整任务的成败结果训练价值网络，按每一步动作的�
 ![数采工作台与手势原语界面：七张截图每 6 秒自动循环](media/showcase/workbench-gallery.gif)
 
 可以先[使用模拟设备体验](#体验工作台)，完整操作见[数采指南](docs/tutorials/02-web-data-collection.md)。
-
-使用 双臂和 O6 双手进行物理仿真、示教采集与 π0.5 部署，见 [MuJoCo 工作台示例](examples/dual_o6_mujoco/README.md)。
 
 ### 匹配硬件的训练与部署
 
