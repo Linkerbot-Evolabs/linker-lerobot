@@ -40,6 +40,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class LinkerKeyboardTeleopConfig(TeleoperatorConfig):
     sides: list[str] = field(default_factory=lambda: ["right"])
+    switchable_sides: bool = False  # One input device drives the selected side.
     hand_model: str | None = None  # filters the primitive menu; None = all
     hand_models: dict[str, str | None] = field(default_factory=dict)
     primitive_menu: list[str] | None = None
@@ -50,7 +51,7 @@ class LinkerKeyboardTeleopConfig(TeleoperatorConfig):
     mock_events: bool = False  # tests: no pynput listener, feed keys via .press()/.release()
 
     def __post_init__(self) -> None:
-        validate_sides(self.sides, device="linker_keyboard", exactly=1)
+        validate_sides(self.sides, device="linker_keyboard", exactly=None if self.switchable_sides else 1)
         validate_hand_models(self)
 
 
@@ -73,6 +74,11 @@ class LinkerKeyboardTeleop(Teleoperator):
         self._taps: list[str] = []  # keys pressed since last poll (edge events)
         self._lock = threading.Lock()
         self._listener = None
+        self.browser_claimed = False
+        self.browser_input = False
+        self.simulation_hand = False
+        self.browser_timeout = 0.75
+        self._browser_last_input = 0.0
         self._connected = False
         self._fine = False
         self._progress: dict[str, float] = dict.fromkeys(self.sides, -1.0)
@@ -113,7 +119,7 @@ class LinkerKeyboardTeleop(Teleoperator):
     def connect(self, calibrate: bool = True) -> None:
         if self._connected:
             raise DeviceAlreadyConnectedError("LinkerKeyboardTeleop already connected")
-        if not self.config.mock_events:
+        if not (self.config.mock_events or self.browser_input):
             try:
                 from pynput import keyboard
             except Exception as exc:  # headless / no X
@@ -160,7 +166,20 @@ class LinkerKeyboardTeleop(Teleoperator):
         with self._lock:
             self._pressed[name] = False
 
-    # test / web hooks
+    def browser_keys(self, keys: list[str]) -> None:
+        """Replace held keys atomically while keeping short taps between control ticks."""
+        with self._lock:
+            self._browser_last_input = time.monotonic()
+            self._taps.extend(key for key in keys if not self._pressed.get(key))
+            self._pressed = dict.fromkeys(keys, True)
+
+    def release_browser(self) -> None:
+        with self._lock:
+            self._browser_last_input = 0.0
+            self._pressed.clear()
+            self._taps.clear()
+
+    # Test hooks
     def press(self, name: str) -> None:
         self._on_press(
             type("K", (), {"char": None, "name": name})()
@@ -194,11 +213,21 @@ class LinkerKeyboardTeleop(Teleoperator):
             raise DeviceNotConnectedError("LinkerKeyboardTeleop is not connected")
         t0 = time.perf_counter()
         with self._lock:
+            input_live = (
+                not self.browser_input or time.monotonic() - self._browser_last_input <= self.browser_timeout
+            )
+            if not input_live:
+                self._pressed.clear()
+                self._taps.clear()
             pressed = {k for k, v in self._pressed.items() if v}
             taps, self._taps = self._taps, []
         if getattr(self, "_input_suspended", False):
             return TeleopAction(sides=tuple(self.sides), engaged=False).to_dict()
         side = self._active_side
+        if len(self.sides) == 2 and "tab" in taps and not (pressed - {"tab"}):
+            self._active_side = next(s for s in self.sides if s != side)
+            self._gripper[side] = self._progress[side] = -1.0
+            return TeleopAction(sides=tuple(self.sides)).to_dict()
         scale = self.config.fine_scale if self._fine else 1.0
         delta = np.zeros(6)
         for k, (axis, sign) in self._LIN.items():
@@ -207,7 +236,7 @@ class LinkerKeyboardTeleop(Teleoperator):
         for k, (axis, sign) in self._ANG.items():
             if k in pressed:
                 delta[axis] += sign * self.config.angular_step * scale
-        engaged = ("space" in pressed) if self.config.require_clutch else True
+        engaged = input_live and (not self.config.require_clutch or "space" in pressed)
 
         for k in taps:
             if k.isdigit() and k != "0":
@@ -225,12 +254,12 @@ class LinkerKeyboardTeleop(Teleoperator):
                 self._progress[side] = min(
                     1.0, (self._progress[side] if self._progress[side] >= 0 else 0.0) + 0.05
                 )
+            elif self.simulation_hand and k in ("g", "h") and hand_model_for(self.config, side) == "o6":
+                self._pending_primitive[side] = self.menu.id_of("fist" if k == "g" else "open")
             elif k == "g":
                 self._gripper[side] = 1.0
             elif k == "h":
                 self._gripper[side] = 0.0
-            elif k == "tab" and len(self.sides) > 1:
-                self._active_side = self.sides[(self.sides.index(side) + 1) % len(self.sides)]
             elif k == "z":
                 self._events["home"] = True
             elif k == "x":
@@ -247,12 +276,16 @@ class LinkerKeyboardTeleop(Teleoperator):
             elif k == "esc":
                 self._events["exit_early"] = True
 
-        ta = TeleopAction(sides=tuple(self.sides), engaged=engaged)
+        ta = TeleopAction(
+            sides=tuple(self.sides),
+            engaged=engaged,
+            engaged_sides={s: s == side and engaged for s in self.sides},
+        )
         ta.ee_delta[side] = delta
         for s in self.sides:
             ta.primitive_id[s] = self._pending_primitive[s]
-            ta.progress[s] = self._progress[s]
-            ta.gripper[s] = self._gripper[s]
+            ta.progress[s] = self._progress[s] if s == side else -1.0
+            ta.gripper[s] = self._gripper[s] if s == side else -1.0
         # primitive confirmations are one-tick pulses: emitted once, then reset to -1
         for s_ in self.sides:
             self._pending_primitive[s_] = -1
@@ -267,6 +300,9 @@ class LinkerKeyboardTeleop(Teleoperator):
     def status(self) -> dict[str, Any]:
         return {
             "active_side": self._active_side,
+            "browser_input": self.browser_input,
+            "require_clutch": self.config.require_clutch,
+            "switchable_sides": len(self.sides) == 2,
             "fine": self._fine,
             "menu": self.menu.menu,
             "selected": self.menu.current,

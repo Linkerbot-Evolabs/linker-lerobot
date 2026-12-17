@@ -1,0 +1,96 @@
+# Optional overrides for a dual 7-axis arm + O6 workcell. Omit any section to
+# inherit the sample robot defaults. Values use SI units and radians.
+# Names in this file refer to the source URDF. Mappings only affect the in-memory
+# model, so recordings keep their original left_arm/right_arm/hand field names.
+
+[joints]
+# Enter the source joint names in control order, excluding passive mimic joints.
+left_arm = [
+  "arm_left_AR5_5_08L_W4C4A6_joint_1", "arm_left_AR5_5_08L_W4C4A6_joint_2",
+  "arm_left_AR5_5_08L_W4C4A6_joint_3", "arm_left_AR5_5_08L_W4C4A6_joint_4",
+  "arm_left_AR5_5_08L_W4C4A6_joint_5", "arm_left_AR5_5_08L_W4C4A6_joint_6",
+  "arm_left_AR5_5_08L_W4C4A6_joint_7",
+]
+right_arm = [
+  "arm_right_AR5_5_08R_W4C4A6_joint_1", "arm_right_AR5_5_08R_W4C4A6_joint_2",
+  "arm_right_AR5_5_08R_W4C4A6_joint_3", "arm_right_AR5_5_08R_W4C4A6_joint_4",
+  "arm_right_AR5_5_08R_W4C4A6_joint_5", "arm_right_AR5_5_08R_W4C4A6_joint_6",
+  "arm_right_AR5_5_08R_W4C4A6_joint_7",
+]
+left_hand = [
+  "hand_left_lh_thumb_cmc_pitch", "hand_left_lh_thumb_cmc_yaw",
+  "hand_left_lh_index_mcp_pitch", "hand_left_lh_middle_mcp_pitch",
+  "hand_left_lh_ring_mcp_pitch", "hand_left_lh_pinky_mcp_pitch",
+]
+right_hand = [
+  "hand_right_rh_thumb_cmc_pitch", "hand_right_rh_thumb_cmc_yaw",
+  "hand_right_rh_index_mcp_pitch", "hand_right_rh_middle_mcp_pitch",
+  "hand_right_rh_ring_mcp_pitch", "hand_right_rh_pinky_mcp_pitch",
+]
+
+[links]
+workstation = "workstation"
+work_base = "work_base"
+left_base = "arm_left_AR5_5_08L_W4C4A6_base"
+left_link1 = "arm_left_AR5_5_08L_W4C4A6_link1"
+left_link5 = "arm_left_AR5_5_08L_W4C4A6_link5"
+left_link7 = "arm_left_AR5_5_08L_W4C4A6_link7"
+left_tcp = "arm_left_AR5_5_08L_W4C4A6_tcp"
+right_base = "arm_right_AR5_5_08R_W4C4A6_base"
+right_link1 = "arm_right_AR5_5_08R_W4C4A6_link1"
+right_link5 = "arm_right_AR5_5_08R_W4C4A6_link5"
+right_link7 = "arm_right_AR5_5_08R_W4C4A6_link7"
+right_tcp = "arm_right_AR5_5_08R_W4C4A6_tcp"
+
+[home]
+left_arm = [-0.012950343, 0.742218718, 0.146764737, 1.383731938, -1.491889991, 0.206053571, -0.130899694]
+right_arm = [0.012950343, 0.742218718, -0.146764737, 1.383731938, 1.491889991, 0.206053571, 0.130899694]
+left_hand = [0, 0, 0, 0, 0, 0]
+right_hand = [0, 0, 0, 0, 0, 0]
+
+# Per group, set a scalar for all joints or a vector in the [joints] order.
+# Unset effort uses the URDF limit except for the right hand in box scenes.
+[actuators.right_arm]
+kp = 1000
+kv = 4
+damping = [14.22378, 13.710972, 3.791042, 0.333154, 4.136716, 4.748679, 3.667978]
+armature = 0.01
+# effort = [50, 50, 50, 30, 15, 15, 15]
+
+# Camera position and axes are relative to "parent". MuJoCo uses right (+X),
+# up (+Y) and forward (-Z). Focal lengths and principal points are in pixels
+# at the given calibration resolution, independent of recording resolution.
+[cameras.base_0_rgb]
+parent = "work_base"
+pos = [0.088332843, -0.010459033, 0.237876961]
+xyaxes = [-0.005388727, -0.999819186, 0.018236137, 0.782181496, 0.007147619, 0.623009646]
+resolution = [2592, 1600]
+focal = [1777.817011, 1777.817011]
+principal = [1296.586441, 785.179482]
+
+[cameras.left_wrist_0_rgb]
+parent = "arm_left_AR5_5_08L_W4C4A6_link7"
+pos = [0.111597048, -0.028125030, 0.112320149]
+xyaxes = [0.041508320, 0.857917142, -0.512108618, 0.969939189, 0.088406130, 0.226720809]
+resolution = [1920, 1200]
+focal = [593.984004, 593.984004]
+principal = [1012.970490, 599.111420]
+
+[cameras.right_wrist_0_rgb]
+parent = "arm_right_AR5_5_08R_W4C4A6_link7"
+pos = [0.101196682, -0.021423101, 0.079296527]
+xyaxes = [0.048806751, 0.855699636, 0.515166025, 0.899297402, -0.262076548, 0.350114360]
+resolution = [1920, 1200]
+focal = [601.539302, 601.539302]
+principal = [995.733490, 631.368286]
+
+[scene]
+# The workstation link is fixed at the world origin. Use a horizontal box
+# collision as tabletop. The optional values below illustrate durian_in_box.
+table_collision = "StaticCollision/TabletopAuthority"
+# table_height = 0.970192177763
+# ball_xy = [0.57, 0.49]
+# box_xy = [0.64722808789, 0.63750375365]
+# ball_radius = 0.041
+# ball_mass = 0.200
+# ball_friction = [1.3, 0.005, 0.002]

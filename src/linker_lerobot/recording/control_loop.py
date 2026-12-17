@@ -395,6 +395,36 @@ class ControlLoop:
         if session._pico_paused:
             act_processed = {key: float(obs_processed[key]) for key in robot.action_features}
             source = "hold"
+        world = getattr(robot, "simulation", None)
+        if world is not None and source != "home":
+            # Pose replay also writes the simulated servos. Hold their applied setpoints
+            # across handoff: feeding load-deflected measurements back would cause drift.
+            for side in robot.sides:
+                owner = session._tick_groups.get(f"{side}_arm", {}).get("action_source")
+                # Pico keeps specifying the clutch-relative TCP pose after the controller
+                # stops moving. Allow the rate-limited IK to finish following that pose.
+                moving = raw_action.get(f"{side}_ee.engaged") and (
+                    raw_action.get(f"{side}_ee.target.active")
+                    or any(value for key, value in raw_action.items() if key.startswith(f"{side}_ee.delta."))
+                )
+                if owner == "hold" or (
+                    owner in {"demo", "human"} and not session.config.teleop_is_joint_space and not moving
+                ):
+                    for key in world.arms[side].keys:
+                        act_processed[key] = world.targets[key]
+                hand_owner = session._tick_groups.get(f"{side}_hand", {}).get("action_source")
+                if session._pico_paused or hand_owner == "hold":
+                    for name in robot.hands[side].joint_names:
+                        key = f"{side}_hand.{name}.pos"
+                        act_processed[key] = world.targets[key]
+        demo_tick = world is not None and world.demo_active
+        if demo_tick:
+            act_processed.update(world.demo_targets())
+            for group in ("right_arm", "right_hand"):
+                session._tick_groups[group].update(
+                    action_source="demo", controller="simulation_script", engaged=True
+                )
+            source = "demo"
         to_send = session.robot_proc((act_processed, obs_processed))
         external = {}
         external_samples = {}
@@ -432,7 +462,7 @@ class ControlLoop:
             # No executable policy slot means a fresh measured hold. Omitting
             # targets lets Robot use its own current feedback for that hold,
             # rather than validating a noisy earlier observation as motion.
-            dispatch_action = {} if session._policy_runtime and source == "hold" else to_send
+            dispatch_action = {} if world is None and session._policy_runtime and source == "hold" else to_send
             if source in {"demo", "human", "mixed", "hold"}:
                 from linker_lerobot.processor import EEDeltaToJointsStep
 
@@ -445,12 +475,16 @@ class ControlLoop:
                         or session._tick_groups.get(f"{side}_arm", {}).get("action_source")
                         in {"demo", "human", "hold"}
                     }
+                    if demo_tick:
+                        active_sides.discard("right")
                     dispatch_action = ik_step.prepare_dispatch(dispatch_action, active_sides=active_sides)
             sent = (
                 robot.send_action(dispatch_action, policy_trace=rtc_trace)
                 if rtc_trace
                 else robot.send_action(dispatch_action)
             )
+            if demo_tick and not world.demo_active:
+                session._release_demo_input()
             session._control_timing["dispatch_ms"] = (clock.monotonic_ns() - dispatch_ns) / 1e6
             for side, arm in robot.arms.items():
                 if getattr(arm, "external_control", False):

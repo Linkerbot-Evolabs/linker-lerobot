@@ -4,8 +4,12 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { sessionApi, tasksApi, picoApi, type PicoMapping, type Task, type Episode, type RecordingSelection } from '@/api'
 import { useSessionStore } from '@/stores/session'
+import { wsUrl } from '@/api/client'
 import { controlModeLabel, executionMatches, externalWrenchStopLabel, sdkPositionSafetyLabel, type ExecutionActual } from '@/utils/armExecution'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import StationSimulationPreview from '@/components/StationSimulationPreview.vue'
+import SimulationDemoPanel from '@/components/SimulationDemoPanel.vue'
+import SimulationInputPanel from '@/components/SimulationInputPanel.vue'
 import LiveCameraPreview from '@/components/LiveCameraPreview.vue'
 import RecordingDataPicker from '@/components/RecordingDataPicker.vue'
 import { effectiveRecordingTopics, recordingImageSummary } from '@/recordingSelection'
@@ -37,6 +41,13 @@ onBeforeUnmount(() => clearInterval(clock))
 const telemetryFresh = computed(() => session.connected && now.value - session.receivedAt < 2000)
 
 const snap = computed(() => session.snapshot)
+const stationOrigin = window.location.origin
+const simPico = computed(() => snap.value.teleop?.transport === 'simservice_ws')
+const picoOperatorUrl = computed(() => {
+  const path = snap.value.teleop?.operator_path
+  return typeof path === 'string' && path.startsWith('/') ? wsUrl(path) : ''
+})
+function selectAddress(event: FocusEvent) { (event.target as HTMLInputElement).select() }
 const picoTracking = computed(() => (snap.value.teleop?.motion_tracking ?? {}) as Record<string, {
   position_error_m: number; rotation_error_rad: number; slew_limited: boolean; joint_limited: boolean; joint_step_limited?: boolean
 }>)
@@ -74,21 +85,37 @@ async function applyRecordingSelection() {
   })
 }
 function resetRecordingSelection() { recordingSelection.value = JSON.parse(JSON.stringify(appliedSelection.value)) }
-const cameras = computed(() => snap.value.robot?.cameras ?? [])
+const simulationCameras: Record<string, string> = {
+  base_0_rgb: '头部', left_wrist_0_rgb: '左腕', right_wrist_0_rgb: '右腕',
+}
+const cameras = computed(() => snap.value.simulation ? Object.keys(simulationCameras) : snap.value.robot?.cameras ?? [])
+const previewSizes = ['224x224', '640x480', '960x600', '1280x720', '1920x1080']
+const previewSize = ref('640x480')
+const dragNotice = ref('')
+try {
+  const saved = localStorage.getItem('linker-station-sim-preview')
+  if (saved && previewSizes.includes(saved)) previewSize.value = saved
+} catch { /* Browser storage is optional. */ }
+watch(previewSize, size => {
+  try { localStorage.setItem('linker-station-sim-preview', size) } catch { /* Keep this session's selection. */ }
+})
+watch(() => snap.value.session_id, () => { dragNotice.value = '' })
+const cameraPreference = computed(() => snap.value.simulation ? 'linker-hidden-sim-preview-cameras' : 'linker-hidden-preview-cameras')
 function loadHiddenCameras(): Set<string> {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem('linker-hidden-preview-cameras') ?? '[]')
+    const saved: unknown = JSON.parse(localStorage.getItem(cameraPreference.value) ?? '[]')
     if (Array.isArray(saved)) return new Set(saved.filter((key): key is string => typeof key === 'string'))
   } catch { /* Preview selection still works without browser storage. */ }
   return new Set()
 }
 const hiddenCameras = ref(loadHiddenCameras())
+watch(cameraPreference, () => { hiddenCameras.value = loadHiddenCameras() })
 const previewCameras = computed(() => cameras.value.filter(key => !hiddenCameras.value.has(key)))
 function setCameraPreviews(keys: string[], visible: boolean) {
   const hidden = new Set(hiddenCameras.value)
   for (const key of keys) visible ? hidden.delete(key) : hidden.add(key)
   hiddenCameras.value = hidden
-  try { localStorage.setItem('linker-hidden-preview-cameras', JSON.stringify([...hidden])) } catch { /* Keep the in-memory selection. */ }
+  try { localStorage.setItem(cameraPreference.value, JSON.stringify([...hidden])) } catch { /* Keep the in-memory selection. */ }
 }
 const task = computed(() => tasks.value.find((t) => t.id === taskId.value) ?? null)
 const recordStartHint = computed(() => {
@@ -196,6 +223,7 @@ onMounted(() => {
     <PlugZap aria-hidden="true" />
     <h1>没有活动会话</h1>
     <RuntimeResourcesPanel />
+    <p v-if="snap.error && snap.preset_name" class="muted">连接的预设为 {{ snap.preset_name }}。使用 MuJoCo 时请在设备页选择「仿真」及对应预设。</p>
     <p v-if="snap.error" role="alert" class="badge err">{{ snap.error }}</p>
     <p v-if="snap.error?.includes('no fresh frame')" class="notice warn">相机图像超时，会话已停止，网页和手柄手势均暂停。请恢复图像接收后重新连接；取消只读模式不能解除此错误。</p>
     <p class="muted">请先在「设备」页连接机器人。</p>
@@ -203,7 +231,7 @@ onMounted(() => {
     <button v-if="['error', 'stopping', 'connecting'].includes(snap.state)" :disabled="busy" @click="requestAction('disconnect')">停止并清理会话</button>
   </div>
   <template v-else>
-  <div class="record-heading"><h1>遥操与录制</h1><span class="muted mono">{{ snap.robot?.sides.join(' + ') }} / {{ snap.mode?.toUpperCase() }}</span></div>
+  <div class="record-heading"><h1>遥操与录制</h1><span class="muted mono">{{ snap.preset_name }} · {{ snap.robot?.sides.join(' + ') }} / {{ snap.mode?.toUpperCase() }}</span></div>
   <div class="grid record-layout">
     <div class="health-strip" :class="{ degraded: healthProblem }">
       <span class="health-label"><Activity aria-hidden="true" />{{ !telemetryFresh ? '状态连接中断' : healthProblem ? '数据质量需注意' : '采集链路正常' }}</span>
@@ -217,6 +245,19 @@ onMounted(() => {
       <RouterLink to="/health">打开硬件健康检查 →</RouterLink>
       <div class="row"><span class="badge" :class="snap.mode === 'direct' ? 'warn' : ''">{{ snap.mode?.toUpperCase() }}</span><span>{{ snap.robot?.sides.join(' + ') }}</span></div>
       <p class="muted">{{ snap.teleop_type ?? '无遥操' }}</p>
+      <p v-if="snap.teleop?.switchable_sides">
+        正在控制{{ snap.teleop.active_side === 'left' ? '左臂' : '右臂' }}及同侧手。
+        {{ snap.teleop_type === 'linker_keyboard' ? '松开其他按键后，按 Tab 切换。' : '松开使能键、让摇杆和扳机回中，再按映射中的「切换当前控制侧」。' }}
+      </p>
+      <div v-if="simPico">
+        <p><span class="badge" :class="snap.teleop?.fresh && telemetryFresh ? 'ok' : 'warn'">{{ snap.teleop?.fresh && telemetryFresh ? '已收到 Pico 输入' : '等待有效 Pico 输入' }}</span></p>
+        <template v-if="picoOperatorUrl">
+          <p v-if="!snap.teleop?.operator_connected" class="muted">在工作站项目目录启动头显接收端：<code>node scripts/pico_sim_operator.cjs {{ stationOrigin }}</code></p>
+          <label for="pico-operator-address">Pico 客户端地址 · teleop_remote.v1</label>
+          <input id="pico-operator-address" class="mono" readonly :value="picoOperatorUrl" @focus="selectAddress" />
+          <p class="muted mono">会话 ID · {{ snap.teleop?.session_id }}</p>
+        </template>
+      </div>
       <div v-if="snap.teleop_type === 'linker_pico'" class="row"><span v-for="(engaged, side) in (snap.teleop?.engaged as Record<string, boolean> ?? {})" :key="side" class="badge" :class="engaged ? 'ok' : ''">{{ side === 'left' ? '左臂' : '右臂' }} · {{ engaged ? 'Grip 使能' : '保持' }}</span></div>
       <template v-if="snap.teleop_type === 'linker_pico'"><p v-for="(hand, side) in snap.hand" :key="side" class="muted"><template v-if="hand.active && hand.supports_progress === false">{{ side === 'left' ? '左手' : '右手' }}当前手势不支持 Trigger 进度；请选用支持进度的姿态或手势。</template></p></template>
       <div v-if="snap.teleop_type === 'linker_pico'" class="pico-tracking">
@@ -244,7 +285,7 @@ onMounted(() => {
         <div v-for="(tracking, side) in picoTracking" :key="side" class="row"><b>{{ side === 'left' ? '左臂' : '右臂' }}目标误差</b><span class="mono">{{ (tracking.position_error_m * 1000).toFixed(2) }} mm</span><span v-if="tracking.joint_limited" class="badge warn">关节保护限制，已重新锚定</span><span v-else-if="tracking.joint_step_limited" class="badge warn">关节步长限速，继续跟随目标</span><span v-else-if="tracking.slew_limited" class="badge warn">限速 / 目标范围约束中</span></div>
       </div>
       <p v-if="snap.input_notice" role="status" class="notice warn">{{ snap.input_notice }}</p>
-      <p v-if="snap.teleop_type === 'linker_pico' && snap.teleop?.waiting_for_reengage" class="notice warn" role="alert">Pico 已暂停。恢复有效输入后松开双侧 Grip、Trigger 和按钮，再重新握持控制器。<RouterLink to="/pico">检查 Pico 输入 →</RouterLink></p>
+      <p v-if="snap.teleop_type === 'linker_pico' && snap.teleop?.waiting_for_reengage" class="notice warn" role="alert">Pico 已暂停。恢复有效输入后松开双侧 Grip、Trigger 和按钮，再重新握持控制器。<RouterLink v-if="!simPico" to="/pico">检查 Pico 输入 →</RouterLink></p>
       <p v-if="snap.teleop_type !== 'linker_pico' && snap.teleop?.waiting_for_reengage" role="alert" class="notice warn">手柄控制因卡顿暂停，请松开再按使能键（{{ (snap.teleop?.clutch_inputs as string[] | undefined)?.join(' / ') || 'RB' }}）恢复。</p>
       <p v-if="snap.mode === 'direct'" class="notice warn">direct · 会话断开后完成数据集封存</p>
       <div v-for="(c, key) in cameraHealth" :key="key" class="camera-status"><b>{{ key }}</b><span class="badge" :class="c.valid ? 'ok' : 'warn'">{{ c.valid ? '正常' : '过期 / 无样本' }}</span><span class="mono">{{ c.age_ms ?? '-' }} ms</span><span v-if="c.timestamp_regressed" class="badge err">时间戳回退</span></div>
@@ -262,7 +303,7 @@ onMounted(() => {
       <ArmRecoveryPanel :snapshot="snap" :fresh="telemetryFresh" />
       <div class="panel camera-panel">
         <div class="camera-heading">
-          <h2 class="section-heading" style="margin:0"><Camera aria-hidden="true" />相机<span class="camera-count">已配置 {{ cameras.length }} 路</span></h2>
+          <h2 class="section-heading" style="margin:0"><Camera aria-hidden="true" />相机<span class="camera-count">{{ snap.simulation ? '可预览' : '已配置' }} {{ cameras.length }} 路</span></h2>
           <div class="camera-telemetry">
             <span class="badge" :class="snap.engaged ? 'ok' : ''">{{ snap.engaged ? 'ENGAGED' : 'idle' }}</span>
             <span class="badge" :class="snap.clamped?.length ? 'warn' : 'muted'">clamped: {{ snap.clamped?.length ?? 0 }}</span>
@@ -272,13 +313,26 @@ onMounted(() => {
         <fieldset v-if="cameras.length" class="camera-picker">
           <legend>预览视角 <span class="mono">{{ previewCameras.length }} / {{ cameras.length }}</span></legend>
           <label class="select-all"><input type="checkbox" aria-label="预览全部相机" :checked="previewCameras.length === cameras.length" :indeterminate="previewCameras.length > 0 && previewCameras.length < cameras.length" @change="setCameraPreviews(cameras, ($event.target as HTMLInputElement).checked)" />全部</label>
-          <label v-for="c in cameras" :key="c" :class="{ selected: !hiddenCameras.has(c) }"><input type="checkbox" :aria-label="`预览 ${c}`" :checked="!hiddenCameras.has(c)" @change="setCameraPreviews([c], ($event.target as HTMLInputElement).checked)" /><span>{{ c }}</span></label>
+          <label v-for="c in cameras" :key="c" :class="{ selected: !hiddenCameras.has(c) }"><input type="checkbox" :aria-label="`预览 ${c}`" :checked="!hiddenCameras.has(c)" @change="setCameraPreviews([c], ($event.target as HTMLInputElement).checked)" /><span>{{ snap.simulation ? simulationCameras[c] : c }}</span></label>
         </fieldset>
         <div v-if="previewCameras.length" class="cams" :class="{ single: previewCameras.length === 1 }">
-          <LiveCameraPreview v-for="c in previewCameras" :key="c" :camera="c" :snapshot="previewCameras.length > 4" />
+          <template v-for="c in previewCameras" :key="c">
+            <StationSimulationPreview v-if="snap.simulation && snap.session_id" :session-id="snap.session_id" :camera="c" :label="simulationCameras[c]" :size="previewSize" :read-only="!!snap.observe_only" @notice="dragNotice = $event" />
+            <LiveCameraPreview v-else :camera="c" :snapshot="previewCameras.length > 4" />
+          </template>
         </div>
         <div v-if="!cameras.length" class="empty-state"><CameraOff aria-hidden="true" /><p>无相机</p></div>
         <div v-else-if="!previewCameras.length" class="empty-state"><CameraOff aria-hidden="true" /><p>预览已关闭</p></div>
+        <template v-if="snap.simulation">
+          <div class="sim-preview-size">
+            <label for="simulation-preview-size">三视图预览分辨率</label>
+            <select id="simulation-preview-size" v-model="previewSize">
+              <option v-for="size in previewSizes" :key="size" :value="size">{{ size.replace('x', ' × ') }}</option>
+            </select>
+            <a v-if="snap.session_id" :href="'/pico-vr.html?session=' + encodeURIComponent(snap.session_id)" target="_blank" rel="noopener">Pico 头显视图</a>
+          </div>
+          <p class="muted" role="status">{{ dragNotice || (snap.observe_only ? '只读预览。' : snap.simulation.demo.state === 'running' ? '拖动物体会停止当前示范。' : '在画面中按住物体，沿桌面拖动。') }} 保存尺寸由设备配置中的相机决定。</p>
+        </template>
       </div>
       <details class="panel recording-selection-panel">
         <summary>录制清单 / ROS 2 话题 <span v-if="duplicateRecordingCameras.length" class="badge warn">{{ duplicateRecordingCameras.length }} 路图像重复保存</span> <span v-if="recordingSelectionDirty" class="badge warn">待应用</span></summary>
@@ -357,6 +411,7 @@ onMounted(() => {
         <div v-if="snap.encoding" class="badge warn" style="margin-top:8px">上一条正在编码视频…</div>
         <div v-if="session.recording" class="rec mono">REC {{ snap.episode?.id }} · {{ snap.episode?.frames }} 帧 · {{ snap.episode?.elapsed_s }}s · 子任务 {{ (snap.episode?.subtask_index ?? 0) + 1 }} {{ snap.episode?.subtask_name ?? '' }}</div>
         <div v-if="lastEpisode" class="muted last-episode" style="margin-top:8px">上一条: <RouterLink :to="`/episodes/${lastEpisode}`">{{ lastEpisode }}</RouterLink></div>
+        <SimulationDemoPanel v-if="snap.simulation" />
       </div>
 
       <InitialPosePanel :snapshot="snap" :fresh="telemetryFresh" :busy="busy" />
@@ -365,6 +420,7 @@ onMounted(() => {
 
       <div class="panel">
         <h2>遥操作</h2>
+        <SimulationInputPanel v-if="snap.simulation" />
         <details><summary class="muted">输入状态</summary><pre class="mono" style="max-height:140px">{{ JSON.stringify(snap.teleop ?? {}, null, 1) }}</pre></details>
         <details v-if="snap.teleop_type === 'linker_keyboard'"><summary class="muted">键盘映射</summary>
           <pre class="mono">w/s ±x  a/d ±y  f/v ±z   i/k pitch  j/l yaw  u/o roll
@@ -391,6 +447,8 @@ z home  x 精调  n 下一子任务  c 作废  r 重录  q 停止</pre></details
 
 <style scoped>
 .record-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; } .record-heading h1 { margin:0; } .record-heading > span { text-align:right; }
+.sim-preview-size { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.sim-preview-size select { width:auto; }
 .cams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
 .cams.single { grid-template-columns:minmax(0,1fr); }
 .camera-picker { display:flex; flex-wrap:wrap; gap:8px 16px; min-width:0; margin:16px 0 0; padding:10px 0 0; border:0; }

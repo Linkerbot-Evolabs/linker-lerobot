@@ -6,7 +6,8 @@ import { frameAtTime } from '@/composables/reviewTimeline'
 import ReviewFrame from '@/components/ReviewFrame.vue'
 import type { Job } from '@/api'
 
-const props = defineProps<{ root?: string; rawEpisode?: string; frameTimes?: number[]; cameraValidity?: Record<string, (boolean | null)[]>; episode: number; cameras: string[]; fps: number; frames: number; from: number; time: number }>()
+type VideoClip = { url: string; start: number; end: number }
+const props = defineProps<{ clips?: Record<string, VideoClip>; root?: string; rawEpisode?: string; frameTimes?: number[]; cameraValidity?: Record<string, (boolean | null)[]>; episode: number; cameras: string[]; fps: number; frames: number; from: number; time: number }>()
 const emit = defineEmits<{ 'update:time': [number] }>()
 type Media = { url?: string; from_timestamp: number; fallback: boolean; message: string; failed: boolean; videoReady?: boolean }
 type Preview = { status: 'ready' | 'preparing' | 'failed'; videos?: Record<string, { url: string; from_timestamp: number }>; job_id?: string; progress?: number; error?: string }
@@ -29,7 +30,10 @@ const message = ref('')
 const previewPending = ref(false), previewError = ref(''), previewProgress = ref(0)
 let previewTimer: ReturnType<typeof setTimeout> | undefined
 const rate = ref(1)
-const duration = computed(() => props.frameTimes?.at(-1) ?? Math.max(0, props.frames - 1) / props.fps)
+const duration = computed(() => {
+  const frameEnd = props.frameTimes?.at(-1) ?? Math.max(0, props.frames - 1) / props.fps
+  return props.clips ? Math.min(frameEnd, ...Object.values(props.clips).map(clip => Math.max(0, clip.end - clip.start))) : frameEnd
+})
 const sourceKey = computed(() => props.rawEpisode ? `raw:${props.rawEpisode}` : props.root ?? '')
 const frame = computed(() => frameAtTime(props.time, props.fps, props.frames, props.frameTimes))
 let generation = 0, playGeneration = 0, raf = 0, previous = 0, lastImageTick = 0
@@ -191,6 +195,12 @@ async function load() {
     void preparePreview(token)
     return
   }
+  if (props.clips) {
+    for (const [key, clip] of Object.entries(props.clips)) {
+      media.value[key] = { url: clip.url, from_timestamp: clip.start, fallback: false, message: '', failed: false }
+    }
+    return
+  }
   await Promise.allSettled(props.cameras.map(async name => {
     const key = name.replace('observation.images.', '')
     try {
@@ -201,7 +211,7 @@ async function load() {
     }
   }))
 }
-watch(() => [props.root, props.rawEpisode, props.episode, props.cameras] as const, load, { immediate: true })
+watch(() => [props.root, props.rawEpisode, props.episode, props.cameras, props.clips] as const, load, { immediate: true })
 watch(() => props.time, () => { if (!playing.value || stepped.value) void nextTick(() => { if (active) align(props.time, true) }) })
 watch(frame, () => { for (const [key, m] of Object.entries(media.value)) if (m.fallback) { if (props.rawEpisode) m.failed = false; if (!m.failed) imageBusy.value[key] = true } })
 watch(selected, () => { pause(); focus.value = null; try { sessionStorage.setItem(`review-cameras:${sourceKey.value}`, JSON.stringify(selected.value)) } catch { /* optional preference */ } })

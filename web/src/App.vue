@@ -14,7 +14,7 @@ const steps = [
   { to: '/process', label: '数据预处理', icon: SlidersHorizontal, number: '04' },
   { to: '/export', label: '转换与导出', icon: Download, number: '05' },
 ]
-const currentPage = computed(() => route.path === '/pico' ? 'Pico 映射' : route.path === '/gamepad' ? '手柄映射' : route.path === '/health' ? '硬件健康' : steps.find(s => route.path.startsWith(s.to))?.label ?? '后台任务')
+const currentPage = computed(() => route.path === '/simulation' ? '仿真模型评测' : route.path === '/pico' ? 'Pico 映射' : route.path === '/gamepad' ? '手柄映射' : route.path === '/health' ? '硬件健康' : steps.find(s => route.path.startsWith(s.to))?.label ?? '后台任务')
 const stateLabels: Record<string, string> = { idle: '待连接', connecting: '连接中', ready: '已连接', teleop: '遥操就绪', recording: '录制中', stopping: '停止中', error: '会话异常' }
 const stateLabel = computed(() => session.snapshot.arm_recovery?.paused ? '机械臂恢复中' : stateLabels[session.snapshot.state] ?? session.snapshot.state)
 function initialTheme(): 'light' | 'dark' {
@@ -41,6 +41,7 @@ watch(theme, value => {
       <div class="nav-divider"></div>
       <RouterLink to="/gamepad" class="jobs-link" title="手柄映射" aria-label="手柄映射" :class="{ active: route.path === '/gamepad' }"><Gamepad2 aria-hidden="true" /><span>手柄映射</span></RouterLink>
       <RouterLink to="/pico" class="jobs-link" title="Pico 映射" aria-label="Pico 映射" :class="{ active: route.path === '/pico' }"><Gamepad2 aria-hidden="true" /><span>Pico 映射</span></RouterLink>
+      <RouterLink to="/simulation" class="jobs-link" title="仿真模型评测" aria-label="仿真模型评测" :class="{ active: route.path === '/simulation' }"><Boxes aria-hidden="true" /><span>仿真模型评测</span></RouterLink>
       <RouterLink to="/health" class="jobs-link health-link" title="硬件健康" aria-label="硬件健康" :class="{ active: route.path === '/health' }" :aria-current="route.path === '/health' ? 'page' : undefined"><HeartPulse aria-hidden="true" /><span>硬件健康</span></RouterLink>
       <RouterLink to="/jobs" class="jobs-link" title="后台任务" aria-label="后台任务" :class="{ active: route.path === '/jobs' }"><ListChecks aria-hidden="true" /><span>后台任务</span><ArrowUpRight class="nav-arrow" aria-hidden="true" /></RouterLink>
       <div class="sidebar-footer"><span class="connection-dot" :class="{ online: session.connected }"></span><span>{{ session.connected ? '工作台已连接' : '工作台连接中' }}</span></div>

@@ -122,6 +122,13 @@ def main(argv: list[str] | None = None) -> int:
         os.environ["LINKER_MOCK"] = "1"
     if args.data_root:
         os.environ["LINKER_DATA_ROOT"] = str(Path(args.data_root).expanduser())
+    if os.environ.get("LINKER_SIM_STATION") == "1":
+        pose_root = (
+            os.environ.get("LINKER_STATION_DIR")
+            or os.environ.get("STATION_DIR")
+            or os.environ["LINKER_DATA_ROOT"]
+        )
+        os.environ.setdefault("HAND_GESTURE_POSE_DIR", str(Path(pose_root).expanduser() / "poses"))
     from linker_lerobot.ros2.transport import configure_ros_transport
 
     try:

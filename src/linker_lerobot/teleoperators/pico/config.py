@@ -65,6 +65,7 @@ class LinkerPicoTeleopConfig(TeleoperatorConfig):
     input_bindings: dict[str, dict[str, str]] = field(default_factory=dict)
     side_overrides: dict[str, PicoSideConfig] = field(default_factory=dict)
     enable_home: bool = True  # new collection presets explicitly disable Home
+    transport: str = "ros2"
 
     def side_config(self, side):
         values = {key: getattr(self, key) for key in PicoSideConfig.__dataclass_fields__}
@@ -74,6 +75,12 @@ class LinkerPicoTeleopConfig(TeleoperatorConfig):
         return PicoSideConfig(**values)
 
     def __post_init__(self):
+        if self.transport not in {"ros2", "simservice_ws"}:
+            raise ValueError("Pico transport must be ros2 or simservice_ws")
+        if self.transport == "simservice_ws" and (
+            self.autostart_bridge or self.arm_control_backend != "python_ik"
+        ):
+            raise ValueError("MuJoCo Pico uses the SimService operator connection and Python IK")
         if self.arm_control_backend not in {"python_ik", "pico_servo"}:
             raise ValueError("arm_control_backend must be python_ik or pico_servo")
         if type(self.control_hz) is not int or self.control_hz != 100:

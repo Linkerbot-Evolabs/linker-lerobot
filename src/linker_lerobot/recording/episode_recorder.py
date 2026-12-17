@@ -231,6 +231,18 @@ class EpisodeRecorder:
             "subtask_index": session.status.subtask_index,
             **copy.deepcopy(session.robot.last_capture),
         }
+        # Scripted simulation groups supply joint targets after the teleop pipeline.
+        # Attribute their pre-clamp targets to the script; dispatch still records device limits.
+        scripted = {
+            group for group, info in record["groups"].items() if info.get("controller") == "simulation_script"
+        }
+        if scripted:
+            record["pre_clamp_action"].update(
+                {k: v for k, v in record["requested_action"].items() if k.split(".", 1)[0] in scripted}
+            )
+            record["processor_clamps"] = [
+                k for k in record["processor_clamps"] if k.split(".", 1)[0] not in scripted
+            ]
         for side, arm in getattr(session.robot, "arms", {}).items():
             if getattr(arm, "external_control", False):
                 for name in arm.joint_names:

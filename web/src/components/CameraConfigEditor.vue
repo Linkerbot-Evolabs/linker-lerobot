@@ -7,7 +7,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: Record<string, any>]; va
 const names = ref<Record<string, string>>({})
 const configurations = computed(() => props.modelValue && typeof props.modelValue === 'object' && !Array.isArray(props.modelValue) ? props.modelValue : {})
 const entries = computed(() => Object.entries(configurations.value).filter((entry): entry is [string, Record<string, any>] => !!entry[1] && typeof entry[1] === 'object' && !Array.isArray(entry[1])))
-const typeLabels: Record<string, string> = { ros2_image: 'ROS 2 图像', opencv: 'OpenCV / USB', intelrealsense: 'RealSense' }
+const typeLabels: Record<string, string> = { ros2_image: 'ROS 2 图像', opencv: 'OpenCV / USB', intelrealsense: 'RealSense', mujoco: 'MuJoCo 场景相机' }
 function nameError(key: string) {
   const name = names.value[key] ?? key
   if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(name) || ['__proto__', 'constructor', 'prototype'].includes(name)) return '名称不能为空，且只能包含字母、数字、下划线、短横线和点'
@@ -29,6 +29,7 @@ function rename(key: string) {
   delete names.value[key]
 }
 function defaults(type: string) {
+  if (type === 'mujoco') return { source: 'base_0_rgb' }
   return type === 'ros2_image' ? { topic: '', encoding: 'auto' } : type === 'opencv' ? { index_or_path: 0 } : { serial_number_or_name: '' }
 }
 function setType(key: string, type: string) {
@@ -62,6 +63,9 @@ function setDevice(key: string, value: string) {
         <button class="icon-button danger" :aria-label="`删除相机 ${key}`" title="删除相机" @click="remove(key)"><Trash2 aria-hidden="true" /></button>
       </div>
       <p v-if="nameError(key)" class="notice err" role="alert">{{ nameError(key) }}</p>
+      <label v-if="c.type === 'mujoco'">场景视角<select :value="c.source" @change="update(key, 'source', ($event.target as HTMLSelectElement).value)">
+        <option value="base_0_rgb">头部</option><option value="left_wrist_0_rgb">左腕</option><option value="right_wrist_0_rgb">右腕</option>
+      </select></label>
       <label v-if="c.type === 'ros2_image'">驱动 ROS 包<input :value="c.driver_package || ''" placeholder="例如 usb_cam（用于健康检查）" @input="update(key, 'driver_package', ($event.target as HTMLInputElement).value || null)" /></label>
       <label v-if="c.type === 'ros2_image'">图像 topic<input :value="c.topic" placeholder="/camera/color/image_raw" @input="update(key, 'topic', ($event.target as HTMLInputElement).value)" /></label>
       <label v-if="c.type === 'opencv'">设备索引或路径<input :value="c.index_or_path" placeholder="0 / /dev/video0" @input="setDevice(key, ($event.target as HTMLInputElement).value)" /></label>

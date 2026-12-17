@@ -57,6 +57,11 @@ export interface Snapshot {
   hand?: Record<string, { active: string | null; done: boolean; feasible: boolean; hold_reason: string; progress: number; supports_progress?: boolean; playback_state?: string; overall_progress?: number; keyframe?: string; preview_active?: boolean; execution_kind?: string; command_pending?: boolean; state_confirmed?: boolean; notice?: { code: string; message: string; sequence: number } | null; settle_status?: string; primitive_speed?: number; effective_control_rate?: number }>
   teleop?: Record<string, unknown>
   teleop_type?: string | null
+  simulation?: {
+    scene: 'push_ball' | 'durian_in_box' | 'ball_in_box'
+    object_positions: Record<string, [number, number]>
+    demo: { state: 'idle' | 'running' | 'stopped' | 'completed' | 'failed'; error?: string; result?: { success: boolean } }
+  } | null
   selected_task_id?: string | null
   input_notice?: string
   last_stopped_episode_id?: string | null
@@ -80,7 +85,7 @@ export interface Snapshot {
 }
 
 export const useSessionStore = defineStore('session', {
-  state: () => ({ snapshot: { state: 'idle' } as Snapshot, mock: false, dataRoot: '', ws: null as WebSocket | null, error: '' as string, connected: false, receivedAt: 0 }),
+  state: () => ({ snapshot: { state: 'idle' } as Snapshot, mock: false, dataRoot: '', lastSimulationLayout: null as Pick<NonNullable<Snapshot['simulation']>, 'scene' | 'object_positions'> | null, ws: null as WebSocket | null, error: '' as string, connected: false, receivedAt: 0 }),
   getters: {
     active: (s) => ['teleop', 'recording'].includes(s.snapshot.state),
     recording: (s) => s.snapshot.state === 'recording',
@@ -92,11 +97,19 @@ export const useSessionStore = defineStore('session', {
       try { st = await api.get('/api/status') }
       catch (e: any) { this.error = e.message; this.connected = false; setTimeout(() => this.connect(), 2000); return }
       this.mock = st.mock
+      if (this.dataRoot !== st.data_root) this.lastSimulationLayout = null
       this.dataRoot = st.data_root
       this.snapshot = st.session
       if (this.ws) return
       const ws = new WebSocket(wsUrl('/api/session/ws'))
-      ws.onmessage = (ev) => { this.snapshot = JSON.parse(ev.data); this.connected = true; this.receivedAt = Date.now(); this.error = '' }
+      ws.onmessage = (ev) => {
+        this.snapshot = JSON.parse(ev.data)
+        const sim = this.snapshot.simulation
+        if (sim && this.active) this.lastSimulationLayout = { scene: sim.scene, object_positions: sim.object_positions }
+        this.connected = true
+        this.receivedAt = Date.now()
+        this.error = ''
+      }
       ws.onclose = () => {
         this.connected = false
         this.ws = null

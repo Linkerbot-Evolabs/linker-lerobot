@@ -146,6 +146,12 @@ def model_fingerprint(urdf_path, ee_frame, joint_names):
 def validate_servo_session(
     robot_config, teleop_config, *, policy=False, joint_space=False, observe_only=False
 ):
+    if getattr(teleop_config, "type", None) == "linker_pico":
+        simulated = getattr(robot_config, "simulation", None) is not None
+        if simulated and teleop_config.transport != "simservice_ws":
+            raise ValueError("MuJoCo Pico 输入需要 transport=simservice_ws，请在设备页重新选择 Pico")
+        if not simulated and teleop_config.transport == "simservice_ws":
+            raise ValueError("SimService WebSocket 仅支持 MuJoCo 仿真")
     if observe_only:
         return
     native = [s for s in robot_config.sides if robot_config.arm_for(s).type == "ros2_pico_servo"]

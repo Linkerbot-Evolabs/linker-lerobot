@@ -7,6 +7,7 @@ import { devicesApi, sessionApi, type Preset, type PresetPolicy, type SessionVal
 import { useSessionStore } from '@/stores/session'
 import { assertPresetContext, initialPreset, isLockedPreset, loadPresetPolicy, readSetupDraft, rememberPreset as rememberScopedPreset, samePresetConfiguration, writeSetupDraft } from '@/stores/setupDraft'
 import { gamepadMotionDefaults } from '@/utils/gamepadMotionDefaults'
+import { picoSpeedDefaults } from '@/utils/picoMapping'
 import { presetControlMode, robotControlMode, controlModeLabel, externalWrenchStopLabel, sdkPositionSafetyLabel, quoteShellArgument, type ArmControlMode, type ExecutionProbe } from '@/utils/armExecution'
 import JsonEditor from '@/components/JsonEditor.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
@@ -16,7 +17,8 @@ import RecordingDataPicker from '@/components/RecordingDataPicker.vue'
 import { ArrowRight, Check, CheckCircle2, CircleAlert, RefreshCw, Save, SlidersHorizontal } from '@lucide/vue'
 
 const { controlHint } = useRuntimeResources()
-const realArm = computed(() => robotSides.value.some(side => armFor(side)?.type && armFor(side)?.type !== "mock"))
+const simulated = computed(() => !!robot.value?.simulation)
+const realArm = computed(() => !simulated.value && robotSides.value.some(side => armFor(side)?.type && armFor(side)?.type !== "mock"))
 const router = useRouter()
 const session = useSessionStore()
 const catalog = ref<{ arms: string[]; hands: string[]; hand_models: string[]; teleops: string[]; cameras: string[] } | null>(null)
@@ -51,8 +53,12 @@ const executionPoll = setInterval(() => {
   if (nativePico.value && configReady.value && !session.active && !probingExecution.value
     && probeClock.value - executionProbeAt.value > 2000) void checkExecution()
 }, 1000)
-const visiblePresets = computed(() => presets.value.filter(p => presetControlMode(p) === controlModeFilter.value))
-const visibleBuiltin = computed(() => builtin.value.filter(p => presetControlMode(p) === controlModeFilter.value))
+const environmentFilter = ref<'station' | 'simulation'>('station')
+function matchingEnvironment(p: Preset) {
+  return !!p.robot.simulation === (environmentFilter.value === 'simulation') && presetControlMode(p) === controlModeFilter.value
+}
+const visiblePresets = computed(() => presets.value.filter(matchingEnvironment))
+const visibleBuiltin = computed(() => builtin.value.filter(matchingEnvironment))
 const nativePico = computed(() => robotSides.value.some(side => armFor(side)?.type === 'ros2_pico_servo'))
 const selectedControlMode = computed(() => robotControlMode(robot.value))
 const startupCommand = computed(() => `python scripts/deployment.py start arm --station "$LINKER_STATION" --preset ${quoteShellArgument(presetName.value)} --allow-motion`)
@@ -90,7 +96,7 @@ const validatedSignature = ref('')
 
 const draftFields = { selected, selectedSource, robot, teleop, teleopByType, fps, primitiveSpeed, handMode, mode,
   datasetRepoId, presetName, policyEnabled, policyId, policyJson, policyTimeoutMs, latencyPaths, observeOnly,
-  includeImages, recordingSelection, controlModeFilter }
+  includeImages, recordingSelection, controlModeFilter, environmentFilter }
 
 const robotSide = computed({
   get: () => String(robot.value?.side ?? 'right'),
@@ -102,6 +108,7 @@ const robotSide = computed({
       robot.value[`${previous}_hand`] ??= robot.value.hand
     }
     robot.value.side = value
+    if (simulated.value) setSimInputSides(value === 'both' ? ['right', 'left'] : [value])
   },
 })
 const teleopType = computed({
@@ -118,10 +125,11 @@ const teleopType = computed({
       sides: value === 'linker_pico' && robotSide.value === 'both' ? ['left', 'right'] : [robotSide.value === 'both' ? 'right' : robotSide.value],
       ...(['linker_keyboard', 'linker_gamepad'].includes(value) ? { require_clutch: true } : {}),
       ...(value === 'linker_gamepad' ? gamepadMotionDefaults : {}),
-      ...(value === 'linker_pico' ? { mapping_profile: 'dual_collection', enable_home: false, linear_speed_m_s: 0.1, angular_speed_rad_s: 0.09 } : {}),
+      ...(value === 'linker_pico' ? { mapping_profile: 'dual_collection', enable_home: false, ...picoSpeedDefaults(simulated.value) } : {}),
       }
       syncTeleopHands()
     }
+    if (simulated.value) setSimInputSides(robotSide.value === 'both' ? ['right', 'left'] : [robotSide.value])
   },
 })
 const teleopSides = computed(() => (Array.isArray(teleop.value?.sides) ? teleop.value.sides : []))
@@ -154,11 +162,32 @@ function syncTeleopHands() {
     handFor(side)?.type === 'none' ? null : handFor(side)?.model || null]))
 }
 
+function setSimInputSides(sides: string[]) {
+  const input = teleop.value
+  if (input?.type === 'linker_pico') {
+    input.transport = 'simservice_ws'
+    input.sides = sides
+    syncTeleopHands()
+    return
+  }
+  if (!input || !['linker_keyboard', 'linker_gamepad'].includes(input.type)) return
+  input.sides = sides
+  input.switchable_sides = sides.length === 2
+  if (input.type === 'linker_gamepad') {
+    if (input.switchable_sides && !Object.values(input.input_bindings ?? {}).includes('switch_side')) {
+      input.input_bindings = { rs: 'switch_side', ...input.input_bindings }
+    } else if (!input.switchable_sides && input.input_bindings) {
+      input.input_bindings = Object.fromEntries(Object.entries(input.input_bindings).filter(([, action]) => action !== 'switch_side'))
+    }
+  }
+  syncTeleopHands()
+}
 function toggleTeleopSide(side: string) {
   if (!teleop.value) return
   const sides = new Set(teleopSides.value)
   if (sides.has(side)) sides.delete(side)
-  else { if (teleopType.value !== 'linker_pico') sides.clear(); sides.add(side) }
+  else { if (!simulated.value && teleopType.value !== 'linker_pico') sides.clear(); sides.add(side) }
+  if (simulated.value) { setSimInputSides([...sides]); return }
   teleop.value.sides = [...sides]
   syncTeleopHands()
 }
@@ -198,6 +227,7 @@ async function reloadPresets() {
 function pick(p: Preset | undefined) {
   if (!p) return
   selected.value = p
+  environmentFilter.value = p.robot.simulation ? 'simulation' : 'station'
   controlModeFilter.value = presetControlMode(p) as ArmControlMode
   selectedSource.value = builtin.value.includes(p) ? 'builtin' : 'saved'
   rememberPreset(p, selectedSource.value)
@@ -226,6 +256,17 @@ async function runValidation(input: string, generation: number) {
   } finally {
     if (generation === validationGeneration) validating.value = false
   }
+}
+function importSceneLayout() {
+  const layout = session.lastSimulationLayout
+  if (!layout || !robot.value?.simulation || session.active) return
+  robot.value.simulation.scene = layout.scene
+  robot.value.simulation.object_positions = Object.fromEntries(Object.entries(layout.object_positions).map(([key, xy]) => [key, [...xy]]))
+  msg.value = '已采用上次采集布局，保存配置后可在下次连接时使用。'
+}
+function chooseEnvironment() {
+  controlModeFilter.value = 'position'
+  chooseControlMode()
 }
 function chooseControlMode() {
   const preset = visiblePresets.value[0] ?? visibleBuiltin.value[0]
@@ -285,6 +326,19 @@ async function savePreset() {
       : `已保存 preset ${presetName.value}`
   } catch (e: any) { msg.value = e.message } finally { busy.value = false }
 }
+async function deletePreset() {
+  const name = selected.value?.name
+  if (!name || selectedSource.value !== 'saved' || isLockedPreset(presetPolicy.value, name)) return
+  if (!window.confirm(`删除已保存的配置「${name}」？`)) return
+  busy.value = true
+  try {
+    await assertPresetContext(presetPolicy.value)
+    await devicesApi.deletePreset(name)
+    presets.value = await devicesApi.presets()
+    chooseControlMode()
+    msg.value = `已删除配置 ${name}`
+  } catch (e: any) { msg.value = e.message } finally { busy.value = false }
+}
 function connect() {
   msg.value = ''
   if (!canConnect.value) return
@@ -324,8 +378,13 @@ onBeforeUnmount(() => {
   <div class="grid setup-layout">
     <section class="panel preset-column">
       <h2 class="section-heading"><span class="step-number">01</span>选择配置</h2>
-      <label for="arm-control-mode">机械臂控制模式</label>
-      <select id="arm-control-mode" v-model="controlModeFilter" :disabled="busy || session.active" @change="chooseControlMode"><option value="position">位置控制</option><option value="joint_impedance">关节阻抗</option></select>
+      <label for="station-environment">采集环境</label>
+      <select id="station-environment" v-model="environmentFilter" :disabled="busy || session.active" @change="chooseEnvironment">
+        <option value="station">设备站点（真机 / Mock）</option>
+        <option v-if="[...builtin, ...presets].some(p => p.robot.simulation)" value="simulation">MuJoCo 仿真</option>
+      </select>
+      <label v-if="!simulated" for="arm-control-mode">机械臂控制模式</label>
+      <select v-if="!simulated" id="arm-control-mode" v-model="controlModeFilter" :disabled="busy || session.active" @change="chooseControlMode"><option value="position">位置控制</option><option value="joint_impedance">关节阻抗</option></select>
       <p v-if="session.active" class="muted">结束采集并断开会话后才能选择其他控制模式。</p>
       <h3 class="section-caption">任务档位 / 已保存 <span>{{ visiblePresets.length }}</span></h3>
       <p v-if="!visiblePresets.length" class="empty-presets muted">该模式暂无任务预设，请先导入经过调试的任务参数。</p>
@@ -346,7 +405,7 @@ onBeforeUnmount(() => {
       <div class="row">
         <div style="flex:1;min-width:120px"><label for="preset-name">配置名称</label><input id="preset-name" v-model="presetName" /></div>
         <div style="width:72px"><label for="session-fps">采集频率 / Hz</label><input id="session-fps" type="number" min="1" max="240" v-model.number="fps" /></div>
-        <div><label for="hand-mode">手势执行后端</label><select id="hand-mode" v-model="handMode"><option value="inprocess">工作台进程内</option><option value="gesture_node">外部 gesture_node（需新版速度接口）</option></select></div>
+        <div><label for="hand-mode">手势执行后端</label><select id="hand-mode" v-model="handMode"><option value="inprocess">工作台进程内</option><option v-if="!simulated" value="gesture_node">外部 gesture_node（需新版速度接口）</option></select></div>
         <div style="width:92px"><label for="primitive-speed">原语速度 / 倍率</label><input id="primitive-speed" type="number" min="0.25" max="3" step="0.25" required v-model.number="primitiveSpeed" /><small class="muted">1.0x 默认 · 不改采集</small></div>
         <div style="width:140px"><label for="session-mode">录制模式</label>
           <select id="session-mode" v-model="mode"><option value="mcap">MCAP（推荐）</option><option value="direct">direct（高级）</option></select></div>
@@ -355,11 +414,29 @@ onBeforeUnmount(() => {
       <div class="form-grid">
         <div><label for="robot-side">机器人侧别</label><select id="robot-side" v-model="robotSide"><option value="left">左</option><option value="right">右</option><option value="both">双臂</option></select></div>
         <div><label for="teleop-type">遥操设备</label><select id="teleop-type" v-model="teleopType"><option value="none">无遥操</option><option value="linker_keyboard">键盘</option><option value="linker_gamepad">手柄</option><option value="linker_pico">Pico</option><option v-if="!['none', 'linker_keyboard', 'linker_gamepad', 'linker_pico'].includes(teleopType)" :value="teleopType">{{ teleopType }}</option></select></div>
-        <div class="span-2"><label>遥操侧别</label><div class="side-picker"><label v-for="s in ['left', 'right']" :key="s"><input type="checkbox" :checked="teleopSides.includes(s)" @change="toggleTeleopSide(s)" :disabled="teleopType === 'none'" />{{ s === 'left' ? '左' : '右' }}</label></div></div>
+        <div class="span-2"><label>遥操侧别</label><div class="side-picker"><label v-for="s in ['left', 'right']" :key="s"><input type="checkbox" :checked="teleopSides.includes(s)" @change="toggleTeleopSide(s)" :disabled="teleopType === 'none' || (simulated && !robotSides.includes(s))" />{{ s === 'left' ? '左' : '右' }}</label></div></div>
       </div>
+      <template v-if="robot?.simulation">
+        <label for="simulation-scene">仿真场景</label>
+        <select id="simulation-scene" v-model="robot.simulation.scene" @change="robot.simulation.object_positions = {}">
+          <option value="durian_in_box">抓模拟榴莲入盒</option><option value="ball_in_box">抓球入盒</option><option value="push_ball">推球</option>
+        </select>
+        <div class="row">
+          <button type="button" :disabled="busy || session.active || !session.lastSimulationLayout" @click="importSceneLayout">采用上次采集布局</button>
+          <button v-if="Object.keys(robot.simulation.object_positions ?? {}).length" type="button" @click="robot.simulation.object_positions = {}">恢复默认布局</button>
+        </div>
+        <p v-for="(xy, name) in robot.simulation.object_positions" :key="name" class="muted mono">{{ name }} · X {{ Number(xy[0]).toFixed(3) }} m · Y {{ Number(xy[1]).toFixed(3) }} m</p>
+        <label for="simulation-urdf">仿真工作站 URDF</label>
+        <input id="simulation-urdf" v-model="robot.simulation.urdf_path" />
+        <label for="simulation-workcell">仿真资产配置 TOML（可选）</label>
+        <input id="simulation-workcell" v-model.trim="robot.simulation.workcell" placeholder="默认 双臂 / O6" />
+        <p class="muted">选好机械臂与输入设备后，填写配置名称并保存。</p>
+        <p v-if="teleopType === 'linker_pico'" class="muted">连接仿真后，在「遥操与录制」查看本次会话的 Pico 客户端连接地址。</p>
+        <p v-if="teleop?.switchable_sides" class="muted">{{ teleopType === 'linker_keyboard' ? '按 Tab 切换当前控制臂。' : '手柄按“切换控制臂”的映射按键换侧，默认 R3。' }}</p>
+      </template>
       <p v-if="teleopType === 'linker_gamepad'"><RouterLink to="/gamepad">自定义手柄按键、摇杆方向与速度档位 →</RouterLink></p>
-      <p v-if="teleopType === 'linker_pico'"><RouterLink to="/pico">自定义 Pico 按键、坐标方向与输入测试 →</RouterLink></p>
-      <details><summary>机器人参数</summary>
+      <p v-if="teleopType === 'linker_pico'"><RouterLink to="/pico">{{ simulated ? '自定义 Pico 按键与坐标方向 →' : '自定义 Pico 按键、坐标方向与输入测试 →' }}</RouterLink></p>
+      <details v-if="!simulated"><summary>机器人参数</summary>
         <div v-for="s in robotSides" :key="s" class="device-fields">
           <h2>{{ s }} · {{ armFor(s)?.type ?? '未配置臂' }}</h2>
           <template v-if="armFor(s)">
@@ -374,14 +451,15 @@ onBeforeUnmount(() => {
             </p>
           </template>
           <button v-else @click="addArm(s)">配置 {{ s }} 臂</button>
-          <label>手部后端<select :value="handFor(s)?.type ?? 'none'" @change="setHand(s, ($event.target as HTMLSelectElement).value)"><option v-for="h in catalog?.hands ?? []" :key="h" :value="h">{{ h }}</option></select></label>
+          <label>手部后端<select :value="handFor(s)?.type ?? 'none'" @change="setHand(s, ($event.target as HTMLSelectElement).value)"><option v-for="h in (catalog?.hands ?? []).filter(type => type !== 'mujoco')" :key="h" :value="h">{{ h }}</option></select></label>
           <label v-if="handFor(s) && handFor(s).type !== 'none'">手型<select v-model="handFor(s).model" @change="syncTeleopHands"><option disabled value="">请选择手型</option><option v-for="h in catalog?.hand_models ?? []" :key="h">{{ h }}</option></select></label>
         </div>
       </details>
       <details class="camera-settings"><summary>相机配置 <span class="muted">{{ Object.keys(asObject(robot?.cameras) ?? {}).length }} 路</span></summary>
-        <CameraConfigEditor v-if="robot" :key="cameraEditorKey" v-model="robot.cameras" :types="catalog?.cameras ?? []" :default-fps="fps" :disabled="busy" @validity="cameraNamesValid = $event" />
-        <label class="row"><input v-model="includeImages" type="checkbox" :disabled="recordingSelection.ros_topics !== null" />MCAP 订阅原始图像 topic（默认发现模式）</label>
-        <p v-if="recordingSelection.ros_topics !== null" class="muted">已使用固定录制清单，原始图像是否保存由下方「录制清单 / ROS 2 话题」的选择决定。</p>
+        <CameraConfigEditor v-if="robot" :key="cameraEditorKey" v-model="robot.cameras" :types="simulated ? ['mujoco'] : (catalog?.cameras ?? []).filter(type => type !== 'mujoco')" :default-fps="fps" :disabled="busy" @validity="cameraNamesValid = $event" />
+        <label v-if="!simulated" class="row"><input v-model="includeImages" type="checkbox" :disabled="recordingSelection.ros_topics !== null" />MCAP 订阅原始图像 topic（默认发现模式）</label>
+        <p v-if="simulated" class="muted">录制清单中选定的场景相机会写入每个回合。需要真实触觉反馈的手势仍待适配。</p>
+        <p v-if="!simulated && recordingSelection.ros_topics !== null" class="muted">已使用固定录制清单，原始图像是否保存由下方「录制清单 / ROS 2 话题」的选择决定。</p>
       </details>
       <details ref="advancedEditor" class="advanced"><summary>高级 JSON</summary>
         <label>机器人</label><JsonEditor :key="`robot-${editorKey}`" v-model="robot" :rows="12" label="机器人 JSON" @validity="jsonValid.robot = $event" @update:modelValue="cameraEditorKey++" />
@@ -420,6 +498,7 @@ onBeforeUnmount(() => {
       </section>
       <div class="row connect-actions">
         <button title="保存 preset" aria-label="保存 preset" @click="savePreset" :disabled="!saveReady || busy || !presetName.trim()"><Save aria-hidden="true" />保存配置</button>
+        <button v-if="selectedSource === 'saved' && selected && !isLockedPreset(presetPolicy, selected.name)" :disabled="busy || session.active" @click="deletePreset">删除所选配置</button>
         <p v-if="realArm && controlHint" class="notice warn">{{ controlHint }}</p>
         <button class="primary" @click="connect" :disabled="!canConnect">{{ busy ? '处理中…' : '连接并进入遥操作' }}<ArrowRight aria-hidden="true" /></button>
         <span v-if="validating" role="status" class="muted">校验中…</span>
@@ -439,6 +518,7 @@ onBeforeUnmount(() => {
       <RuntimeResourcesPanel />
       <h2 class="section-heading"><span class="step-number">03</span>环境检查<button class="icon-button ghost heading-end" :title="probeBusy ? '检测中' : '重新检测'" aria-label="重新检测" @click="probe" :disabled="probeBusy || busy"><RefreshCw :class="{ spinning: probeBusy }" aria-hidden="true" /></button></h2>
       <div class="probe-time muted">{{ probeBusy ? '检测中…' : probedAt ? `更新于 ${probedAt}` : '尚未检测' }}</div>
+      <template v-if="!simulated">
       <RouterLink :to="{ path: '/health', query: selected ? { preset: selected.name } : {} }">检查 CAN、驱动与硬件健康 →</RouterLink>
       <h2 style="margin-top:12px">ROS 2 <StatusBadge :ok="probes.rosAvailable" :label="probes.rosAvailable ? 'rclpy OK' : '不可用'" /></h2>
       <pre class="mono" style="max-height:220px">{{ rosTopicList.join('\n') || '(无 topic)' }}</pre>
@@ -446,7 +526,8 @@ onBeforeUnmount(() => {
       <h2>CAN</h2><pre class="mono">{{ probes.can.map((c) => `${c.name}  ${c.state}`).join('\n') || '(无)' }}</pre>
       <p v-if="probes.can.some(c => c.state === 'DOWN')" class="notice warn">本机有 CAN 接口未启用。若手部 SDK 使用该接口，需先恢复 CAN 通信；出现 ROS 状态话题不代表手部硬件在线。</p>
       <h2>ROS 图像 topic</h2><pre class="mono">{{ probes.cameras.map((c) => c.topic).join('\n') || '(无)' }}</pre>
-      <h2>输入设备</h2><div class="probe-list"><StatusBadge :ok="inputProbe?.keyboard" label="键盘" /><StatusBadge :ok="inputProbe?.gamepads?.length ? true : inputProbe ? false : undefined" :label="inputProbe ? `手柄 ${inputProbe.gamepads.length}` : '未检测'" /><StatusBadge :ok="inputProbe?.pico.available" label="Pico 有效输入" /><StatusBadge :ok="inputProbe?.glove ? inputProbe.glove.available : inputProbe ? false : undefined" :label="inputProbe?.glove?.available ? `数据手套 ${Object.entries(inputProbe.glove.sides).filter(([, ok]) => ok).map(([s]) => s === 'left' ? '左' : '右').join('/')}` : inputProbe?.glove?.installed === false ? '数据手套未安装' : '数据手套'" /></div>
+      </template>
+      <h2>输入设备</h2><div class="probe-list"><StatusBadge :ok="inputProbe?.keyboard" label="键盘" /><StatusBadge :ok="inputProbe?.gamepads?.length ? true : inputProbe ? false : undefined" :label="inputProbe ? `手柄 ${inputProbe.gamepads.length}` : '未检测'" /><StatusBadge v-if="!simulated" :ok="inputProbe?.pico.available" label="Pico 有效输入" /><StatusBadge :ok="inputProbe?.glove ? inputProbe.glove.available : inputProbe ? false : undefined" :label="inputProbe?.glove?.available ? `数据手套 ${Object.entries(inputProbe.glove.sides).filter(([, ok]) => ok).map(([s]) => s === 'left' ? '左' : '右').join('/')}` : inputProbe?.glove?.installed === false ? '数据手套未安装' : '数据手套'" /></div>
     </section>
   </div>
   <ConfirmDialog :open="confirmOpen" title="确认启动采集会话" confirm-label="确认连接" :busy="busy" :disabled="!canConnect || (confirmDirect && !directAcknowledged)" @cancel="confirmOpen = false" @confirm="confirmStart">

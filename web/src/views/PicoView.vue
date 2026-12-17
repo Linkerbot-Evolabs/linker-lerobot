@@ -24,6 +24,7 @@ const heldSince = ref<Record<string, number>>({}), sampleTime = ref(0)
 const primitives = ref<Record<string, { name: string; label: string }[]>>({})
 const libraryWarnings = ref<string[]>([])
 const ports = ref({ tcp_port: 63901, grpc_port: 60061, udp_port: 29888 })
+const simulation = computed(() => !!base.value?.robot.simulation)
 const sides = computed<string[]>(() => config.value.sides ?? [])
 const fingerprint = computed(() => JSON.stringify({ name: name.value, teleop: config.value, recording: base.value?.recording }))
 const dirty = computed(() => !!base.value && fingerprint.value !== baseline.value)
@@ -146,7 +147,9 @@ async function choose(id: string) {
   draftContext.value = id === 'draft' ? clone(activeDraft.value) : null
   error.value = ''; message.value = ''; baseline.value = ''; snapshot.value = null; setFresh(false)
   const old = item.preset.teleop?.type === 'linker_pico' ? item.preset.teleop : {}
-  config.value = normalizeConfig(old, old.sides ?? (item.preset.robot.side === 'both' ? ['left', 'right'] : [item.preset.robot.side ?? 'right']))
+  const activeSides = old.sides ?? (item.preset.robot.side === 'both' ? ['left', 'right'] : [item.preset.robot.side ?? 'right'])
+  config.value = normalizeConfig(old, activeSides, simulation.value)
+  if (simulation.value) config.value.transport = 'simservice_ws'
   await loadMapping()
 }
 async function initialize() {
@@ -203,7 +206,8 @@ async function save(persist: boolean) {
     if (persist) await devicesApi.savePreset(preset)
     const previous = draftContext.value
     const nextDraft = { ...(previous ?? {}), selected: clone(preset), selectedSource: persist ? 'saved' : previous?.selectedSource ?? (selected.value.startsWith('builtin:') ? 'builtin' : 'saved'),
-      presetName: preset.name, robot: clone(preset.robot), teleop: clone(preset.teleop), fps: preset.fps, primitiveSpeed: preset.primitive_speed ?? 1,
+      presetName: preset.name, environmentFilter: preset.robot.simulation ? 'simulation' : 'station',
+      robot: clone(preset.robot), teleop: clone(preset.teleop), fps: preset.fps, primitiveSpeed: preset.primitive_speed ?? 1,
       handMode: preset.hand_mode ?? 'inprocess', recordingSelection: clone(preset.recording ?? { camera_names: null, ros_topics: null }), includeImages: preset.include_images ?? true }
     writeSetupDraft(nextDraft, presetPolicy.value)
     draftContext.value = clone(nextDraft)
@@ -280,12 +284,13 @@ const bridgeValid = computed(() => topicPattern.test(config.value.state_topic) &
     <section class="panel motion-section"><h2>运动与坐标方向</h2><p class="muted">Grip 按住时跟随该侧控制器。先核对前推、右移、上抬对应的模型坐标方向，再调整位置与旋转比例。</p>
       <div class="side-grid" :class="{ single: sides.length === 1 }"><section v-for="side in sides" :key="side" class="motion-card"><h3>{{ sideLabel(side) }}运动参数</h3><div class="fields"><label v-for="[key, label, step] in visibleMotionFields" :key="key">{{ label }}<input type="number" :step="step" min="0" :max="key === 'rotation_kp' ? 60 : undefined" :value="config.side_overrides[side][key]" :aria-label="`${sideLabel(side)}${label}`" :disabled="busy" :placeholder="key.includes('speed') ? '继承全局设置' : ''" @input="setMotion(side, key, $event)" /></label></div><p class="muted small">速度上限留空时继承设备的全局值；全局也未设置时仅使用单周期上限。</p><p v-if="config.arm_control_backend === 'pico_servo'" class="muted small">姿态响应增益控制追赶速度，不改变旋转比例；仍受速度上限和保护范围约束。保存后重新连接 Session 生效。</p><label class="row"><input type="checkbox" v-model="config.side_overrides[side].follow_orientation" :disabled="busy" :aria-label="`${sideLabel(side)}跟随控制器姿态`" />跟随控制器姿态</label><PicoCoordinateEditor v-model="config.side_overrides[side]" :side="side" :disabled="busy" /></section></div>
     </section>
-    <section class="panel connection"><div class="section-heading"><div><h2>接收服务与输入测试</h2><p class="muted">USB 连接后开启头显应用的 NetShare，填入电脑 USB 网卡 IPv4，再打开 Controller / Send。</p></div></div>
+    <p v-if="simulation" class="muted">连接仿真后，在「遥操与录制」查看本次会话的 Pico 客户端地址与输入状态。</p>
+    <section v-else class="panel connection"><div class="section-heading"><div><h2>接收服务与输入测试</h2><p class="muted">USB 连接后开启头显应用的 NetShare，填入电脑 USB 网卡 IPv4，再打开 Controller / Send。</p></div></div>
       <div class="row"><button class="primary" :disabled="busy || session.active || !bridgeValid" @click="run(async () => { snapshot = await picoApi.start({...ports, state_topic:config.state_topic, diagnostics_topic:config.diagnostics_topic}); message = '接收服务已就绪，请在头显连接电脑。' })">启动接收</button><button :disabled="busy || session.active || !snapshot?.process?.owned" @click="run(async () => { await picoApi.stop(); if (snapshot?.process) snapshot.process.owned = false; setFresh(false); message = '接收已停止' })">停止接收</button><button :disabled="busy" @click="run(async () => { log = (await picoApi.log()).log || '暂无日志' })">查看日志</button><span v-if="snapshot?.bridge_running" class="muted">{{ snapshot.process?.owned ? '本工作台启动' : '外部接收服务' }}</span></div>
       <details><summary>话题、超时与网络端口</summary><fieldset class="fields" :disabled="busy"><label>状态话题<input v-model="config.state_topic" /></label><label>诊断话题<input v-model="config.diagnostics_topic" /></label><label>输入过期阈值 (s)<input type="number" min=".01" step=".05" v-model.number="config.stale_timeout_s" /></label><label class="row"><input type="checkbox" v-model="config.autostart_bridge" />连接会话时自动启动默认端口接收服务</label><label v-for="(_, key) in ports" :key="key">{{ key }}<input type="number" min="1" max="65535" v-model.number="ports[key]" :disabled="session.active || snapshot?.process?.owned" /></label></fieldset><p class="muted">端口仅用于本页启动接收。TCP 与 gRPC 端口须不同；官方 PC Service 会占用相同端口。</p><p v-if="!bridgeValid" class="notice warn">请检查话题名称与端口；TCP 和 gRPC 端口不能相同。</p></details><pre v-if="log" class="log mono">{{ log }}</pre>
     </section>
-    <PicoInputPreview :key="selected" :state-topic="config.state_topic" :diagnostics-topic="config.diagnostics_topic" :side="sides.length === 2 ? 'both' : sides[0]" :transforms="config.side_overrides" :grip-threshold="config.grip_threshold" :stale-timeout="config.stale_timeout_s" @status="receiveStatus" @freshness="setFresh" />
-    <section class="panel"><h2>采集内容</h2><p class="muted">保存 Pico 原始状态和诊断，用于回溯输入问题；训练动作仍为机器人实际执行命令。</p><button :disabled="busy || !bridgeValid" @click="addRawTopics">将 Pico 数据加入 MCAP 清单</button><p class="mono topics">{{ base.recording?.ros_topics?.join(' · ') || '使用当前默认录制清单' }}</p></section>
+    <PicoInputPreview v-if="!simulation" :key="selected" :state-topic="config.state_topic" :diagnostics-topic="config.diagnostics_topic" :side="sides.length === 2 ? 'both' : sides[0]" :transforms="config.side_overrides" :grip-threshold="config.grip_threshold" :stale-timeout="config.stale_timeout_s" @status="receiveStatus" @freshness="setFresh" />
+    <section v-if="!simulation" class="panel"><h2>采集内容</h2><p class="muted">保存 Pico 原始状态和诊断，用于回溯输入问题；训练动作仍为机器人实际执行命令。</p><button :disabled="busy || !bridgeValid" @click="addRawTopics">将 Pico 数据加入 MCAP 清单</button><p class="mono topics">{{ base.recording?.ros_topics?.join(' · ') || '使用当前默认录制清单' }}</p></section>
   </template>
   <div v-if="errors.length && catalog" class="notice err" role="alert"><p v-for="item in errors" :key="item">{{ item }}</p></div>
   <div class="mapping-actions"><span class="muted">{{ dirty && catalog ? '有未保存的更改' : '映射随设备配置保存' }}</span><button :disabled="!catalog || busy || loading" @click="restore"><RotateCcw aria-hidden="true" />恢复默认映射</button><button :disabled="!enabled" @click="save(false)">应用并返回设备配置</button><button class="primary" :disabled="!enabled" @click="save(true)"><Save aria-hidden="true" />{{ busy ? '保存中…' : '保存映射' }}</button></div>

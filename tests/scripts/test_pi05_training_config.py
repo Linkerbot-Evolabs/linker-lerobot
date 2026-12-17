@@ -1,5 +1,6 @@
 """Resolve the documented 20 -> 30 resume configuration without loading a model."""
 
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -48,6 +49,30 @@ def advance(parameter, optimizer, scheduler, count):
         scheduler.step()
         rates.append(optimizer.param_groups[0]["lr"])
     return rates
+
+
+@pytest.mark.parametrize(("enabled", "effective_delay"), [(True, 20), (False, 0)])
+def test_cli_training_rtc_switch_exports_effective_delay(tmp_path, enabled, effective_delay):
+    cfg = config(tmp_path, 20)
+    cfg.save_pretrained(tmp_path)
+    cfg = TrainPipelineConfig.from_pretrained(
+        tmp_path, cli_args=[f"--policy.rtc_training_enabled={str(enabled).lower()}"]
+    )
+    assert cfg.policy.rtc_training_enabled is enabled
+    assert cfg.policy.rtc_training_max_delay == effective_delay
+
+    export = tmp_path / "export"
+    cfg.save_pretrained(export)
+    cfg.policy.save_pretrained(export)
+    assert json.loads((export / "config.json").read_text())["rtc_training_max_delay"] == effective_delay
+    restored = TrainPipelineConfig.from_pretrained(export)
+    assert restored.policy.rtc_training_enabled is enabled
+    assert restored.policy.rtc_training_max_delay == effective_delay
+
+
+def test_enabled_rtc_training_requires_positive_delay():
+    with pytest.raises(ValueError, match="rtc_training_max_delay"):
+        PI05Config(device="cpu", rtc_training_enabled=True, rtc_training_max_delay=0)
 
 
 @pytest.mark.parametrize("delay", [0, 20])

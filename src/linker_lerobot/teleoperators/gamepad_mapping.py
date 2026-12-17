@@ -53,7 +53,7 @@ DEFAULT_BINDINGS = dict.fromkeys(INPUTS, "none") | {
     "ls": "rerecord_episode",
 }
 ACTION_GROUPS = {
-    "基础": {"none": "不绑定", "clutch": "机械臂使能（按住）"},
+    "基础": {"none": "不绑定", "clutch": "机械臂使能（按住）", "switch_side": "切换当前控制侧"},
     "机械臂平移（基坐标系）": {
         f"arm:{axis}:{sign}": f"{axis.upper()} {sign} · {label}"
         for axis, labels in (("x", ("正向", "负向")), ("y", ("正向", "负向")), ("z", ("升高", "降低")))

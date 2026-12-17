@@ -7,6 +7,7 @@ import logging
 import re
 import time
 from pathlib import Path
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response, StreamingResponse
@@ -28,6 +29,7 @@ from linker_lerobot.web.schemas import (
     RolloutRequest,
     SessionStartRequest,
     SessionValidateRequest,
+    SimulationDragRequest,
 )
 
 logger = logging.getLogger(__name__)
@@ -74,7 +76,7 @@ def _decode_configs(body: SessionStartRequest):
         if preset is None:
             raise HTTPException(404, f"preset {body.preset!r} not found")
         robot_d = robot_d or preset.robot
-        teleop_d = teleop_d if teleop_d is not None else preset.teleop
+        teleop_d = teleop_d if "teleop" in body.model_fields_set else preset.teleop
         fps = body.fps if "fps" in body.model_fields_set else preset.fps
         primitive_speed = (
             body.primitive_speed if "primitive_speed" in body.model_fields_set else preset.primitive_speed
@@ -321,7 +323,15 @@ def _validate_config(body: SessionStartRequest, decoded=None) -> dict:
         robot_cfg.hand_for(side).type != "none" for side in robot_sides
     ):
         errors.append("core 环境不提供机械手手势，请使用无手预设或安装 full profile")
-    real_hardware = any(
+    simulation = getattr(robot_cfg, "simulation", None)
+    if simulation is not None:
+        if not Path(simulation.urdf_path).is_file():
+            errors.append(f"仿真工作站 URDF 文件不存在: {simulation.urdf_path}")
+        if simulation.workcell and not Path(simulation.workcell).expanduser().is_file():
+            errors.append(f"仿真资产配置文件不存在: {simulation.workcell}")
+        if body.hand_mode != "inprocess":
+            errors.append("仿真 O6 手势请使用工作台进程内执行")
+    real_hardware = simulation is None and any(
         robot_cfg.arm_for(side).type != "mock" or robot_cfg.hand_for(side).type not in {"mock", "none"}
         for side in robot_sides
     )
@@ -336,6 +346,7 @@ def _validate_config(body: SessionStartRequest, decoded=None) -> dict:
             errors.append(f"{side} URDF 文件不存在: {arm.urdf_path}")
         if (
             ee_teleop
+            and simulation is None
             and side in teleop_sides
             and not body.observe_only
             and not body.teleop_is_joint_space
@@ -436,7 +447,7 @@ def _validate_config(body: SessionStartRequest, decoded=None) -> dict:
         warnings.append("只读观察模式不会发送动作，也不能录制 episode")
     site_mapping = None
     site_errors: list[str] = []
-    if getattr(teleop_cfg, "type", "") == "linker_pico":
+    if simulation is None and getattr(teleop_cfg, "type", "") == "linker_pico":
         site_warnings, site_errors, site_mapping = _pico_site_validation(body, teleop_cfg, robot_cfg)
         warnings.extend(site_warnings)
     summary = {
@@ -506,9 +517,10 @@ def start_session(body: SessionStartRequest):
             raise HTTPException(428, "operator_ack is required before starting a real action session")
         if body.mode == "direct" and not body.observe_only and not body.direct_ack:
             raise HTTPException(428, "direct_ack is required before starting direct mode")
-        if st.mock and getattr(teleop_cfg, "type", None) == "linker_keyboard":
+        mock_hardware = st.mock and robot_cfg.simulation is None
+        if mock_hardware and getattr(teleop_cfg, "type", None) == "linker_keyboard":
             teleop_cfg.mock_events = True
-        if st.mock and st.mock_camera is None:
+        if mock_hardware and st.mock_camera is None:
             try:
                 from linker_lerobot.cameras.mock_publisher import MockCameraPublisher
 
@@ -542,6 +554,7 @@ def start_session(body: SessionStartRequest):
                 hand_mode=body.hand_mode,
                 teleop_is_joint_space=body.teleop_is_joint_space,
                 preset_name=body.preset,
+                browser_keyboard=robot_cfg.simulation is not None,
                 policy=body.policy,
                 policy_id=body.policy_id,
                 policy_groups=body.policy_groups,
@@ -637,6 +650,11 @@ def policy_action(body: PolicyActionRequest):
     return {"accepted_sequence": body.sequence}
 
 
+@router.post("/simulation/demo/{operation}")
+def simulation_demo(operation: Literal["start", "stop"]):
+    return _await_request(_require_session().request("simulation_demo", operation=operation))
+
+
 @router.post("/initial-pose", status_code=202)
 def initial_pose(body: InitialPoseRequest):
     session = _require_session()
@@ -717,6 +735,32 @@ def home():
 def primitive(body: PrimitiveRequest):
     _await_request(_require_session().select_primitive(body.side, body.name))
     return {"ok": True}
+
+
+def _station_scene(session_id):
+    session = _require_session()
+    if session._session_id != session_id or not getattr(session.robot, "simulation", None):
+        raise HTTPException(409, "当前仿真会话已变更")
+    return session
+
+
+@router.get("/simulation/{session_id}/camera/{camera}.jpg")
+def station_simulation_frame(session_id: str, camera: str, size: str = "640x480"):
+    session = _station_scene(session_id)
+    view = session.robot.simulation.scene_view
+    if view is None:
+        raise HTTPException(409, "等待仿真相机就绪")
+    try:
+        image, token = view.frame(camera, size)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return Response(image, media_type="image/jpeg", headers={"Cache-Control": "no-store", "X-Frame-Id": token})
+
+
+@router.post("/simulation/{session_id}/drag")
+def station_simulation_drag(session_id: str, body: SimulationDragRequest):
+    session = _station_scene(session_id)
+    return _await_request(session.request("simulation_drag", **body.model_dump()))
 
 
 @router.get("/camera/{key}.mjpeg")
@@ -833,3 +877,51 @@ def data_root():
         "datasets_dir": str(st.data.datasets_dir),
         "episodes_dir": str(Path(st.data.episodes.root)),
     }
+
+
+@router.websocket("/sim-keyboard/{session_id}")
+async def simulation_keyboard(ws: WebSocket, session_id: str):
+    from linker_lerobot.teleoperators.keyboard_arm_hand import LinkerKeyboardTeleop
+
+    session = get_state().session
+    origin = ws.headers.get("origin")
+    if origin and origin != f"{'https' if ws.url.scheme == 'wss' else 'http'}://{ws.url.netloc}":
+        await ws.close(code=1008)
+        return
+    if (
+        not session
+        or session._session_id != session_id
+        or session.config.robot.simulation is None
+        or session.config.observe_only
+        or not session.alive
+        or not isinstance(session.teleop, LinkerKeyboardTeleop)
+        or not session.teleop.browser_input
+    ):
+        await ws.close(code=1008)
+        return
+    keyboard = session.teleop
+    if keyboard.browser_claimed:
+        await ws.close(code=1008)
+        return
+    keyboard.browser_claimed = True
+    allowed = set("wsadfvikjluo123456789[]ghzxncrq") | {"space", "tab", "enter", "page_up", "page_down"}
+    try:
+        await ws.accept()
+        while session.alive and session is get_state().session:
+            keys = await asyncio.wait_for(ws.receive_json(), timeout=keyboard.browser_timeout)
+            if (
+                not isinstance(keys, list)
+                or len(keys) > len(allowed)
+                or not all(isinstance(k, str) and k in allowed for k in keys)
+                or len(set(keys)) != len(keys)
+            ):
+                await ws.close(code=1008)
+                return
+            keyboard.browser_keys(keys)
+    except WebSocketDisconnect:
+        pass
+    except (TimeoutError, ValueError):
+        await ws.close(code=1008)
+    finally:
+        keyboard.release_browser()
+        keyboard.browser_claimed = False

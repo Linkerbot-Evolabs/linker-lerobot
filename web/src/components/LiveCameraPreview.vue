@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from 'vue'
-import { Camera } from '@lucide/vue'
+import CameraPreviewTile from '@/components/CameraPreviewTile.vue'
 
 const props = defineProps<{ camera: string; snapshot?: boolean }>()
 const image = ref<HTMLImageElement | null>(null)
@@ -23,16 +23,11 @@ onBeforeUnmount(() => { disposed = true; if (timer) clearTimeout(timer); image.v
 </script>
 
 <template>
-  <div class="cam">
+  <CameraPreviewTile :label="camera">
     <img ref="image" :src="source" :alt="camera" @load="schedule(200)" @error="schedule(1000)" />
-    <div class="cap"><Camera aria-hidden="true" /><span>{{ camera }}</span></div>
-  </div>
+  </CameraPreviewTile>
 </template>
 
 <style scoped>
-.cam { position:relative; min-width:0; background:#131519; border-radius:6px; overflow:hidden; aspect-ratio:4/3; }
-.cam img { width:100%; height:100%; object-fit:contain; display:block; }
-.cap { position:absolute; max-width:calc(100% - 24px); left:12px; bottom:10px; display:flex; align-items:center; gap:7px; font-size:11px; color:#eef1f5; background:#131519cc; padding:4px 8px; border-radius:4px; }
-.cap span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.cap svg { width:12px; height:12px; flex:none; }
+img { width:100%; height:100%; object-fit:contain; display:block; }
 </style>

@@ -175,6 +175,44 @@ class TrainingCheckpointMetricsTests(unittest.TestCase):
         self.assertEqual(self.best_info()["step"], 6)
         self.assertAlmostEqual(self.best_info()["loss"], 0.1)
 
+    def test_rolling_last_resumes_and_only_exports_best_model(self):
+        options = {"keep_only_best_and_last": True}
+        self.run_training([0.1, 0.1], **options)
+        root = self.output / "checkpoints"
+        state = root / "last" / "training_state"
+        model_file = Path("pretrained_model") / "train_config.json"
+        self.assertEqual(self.best_info()["step"], 2)
+        self.assertEqual(load_training_step(state), 2)
+        self.assertTrue((root / "last" / model_file).samefile(root / "best" / model_file))
+        self.assertFalse((root / "best" / "training_state").exists())
+        original = (root / "best" / model_file).read_bytes()
+        unrelated = root / "000001"
+        unrelated.mkdir()
+        self.run_training([0.8, 0.8, 0.9], steps=5, resume=True, **options)
+        self.assertEqual(load_training_step(state), 5)
+        self.assertEqual((root / "best" / model_file).read_bytes(), original)
+        self.assertEqual(self.best_info()["step"], 2)
+        self.assertEqual([p.name for p in (root / ".rolling").iterdir() if p.is_dir()], ["000005"])
+        self.assertTrue(unrelated.is_dir())
+        self.run_training([0.01], steps=6, resume=True, **options)
+        self.assertEqual(self.best_info()["step"], 6)
+        self.assertEqual(load_training_step(state), 6)
+
+    def test_failed_rolling_save_preserves_last_for_retry(self):
+        options = {"keep_only_best_and_last": True}
+        self.run_training([0.1, 0.1], **options)
+        root = self.output / "checkpoints"
+        with (
+            patch.object(lerobot_train, "save_checkpoint", side_effect=OSError("disk full")),
+            self.assertRaisesRegex(OSError, "disk full"),
+        ):
+            self.run_training([0.2, 0.2], steps=4, resume=True, **options)
+        self.assertEqual(load_training_step(root / "last" / "training_state"), 2)
+        self.assertEqual(self.best_info()["step"], 2)
+        self.run_training([0.01, 0.01], steps=4, resume=True, **options)
+        self.assertEqual(load_training_step(root / "last" / "training_state"), 4)
+        self.assertEqual(self.best_info()["step"], 4)
+
     def test_final_partial_window_can_be_best(self):
         self.run_training([0.8, 0.8, 0.1])
         self.assertEqual(self.best_info()["step"], 3)

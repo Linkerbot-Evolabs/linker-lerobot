@@ -25,6 +25,7 @@ LT/RT input for controllers whose axes have not yet been checked.
 from __future__ import annotations
 
 import logging
+import os
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -60,6 +61,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class LinkerGamepadTeleopConfig(TeleoperatorConfig):
     sides: list[str] = field(default_factory=lambda: ["right"])
+    switchable_sides: bool = False  # One input device drives the selected side.
     hand_model: str | None = None
     hand_models: dict[str, str | None] = field(default_factory=dict)
     primitive_menu: list[str] | None = None
@@ -86,7 +88,7 @@ class LinkerGamepadTeleopConfig(TeleoperatorConfig):
     gripper_from_triggers: bool = False  # True for SO-101 style grippers, False -> triggers drive progress
 
     def __post_init__(self) -> None:
-        validate_sides(self.sides, device="linker_gamepad", exactly=1)
+        validate_sides(self.sides, device="linker_gamepad", exactly=None if self.switchable_sides else 1)
         validate_hand_models(self)
         validate_bindings(
             self.input_bindings,
@@ -150,6 +152,7 @@ class LinkerGamepadTeleop(Teleoperator):
         self._last_hand_poll = None
         self._pending_primitive = dict.fromkeys(self.sides, -1)
         self._progress = dict.fromkeys(self.sides, -1.0)
+        self.simulation_hand = False
         self._gripper = dict.fromkeys(self.sides, -1.0)
         self._events = new_events()
         self.logs: dict[str, Any] = {}
@@ -198,6 +201,7 @@ class LinkerGamepadTeleop(Teleoperator):
     def connect(self, calibrate: bool = True) -> None:
         if self._joy is not None:
             raise DeviceAlreadyConnectedError("LinkerGamepadTeleop already connected")
+        os.environ.setdefault("SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS", "1")
         import pygame
 
         if self._motion is not None:
@@ -299,6 +303,8 @@ class LinkerGamepadTeleop(Teleoperator):
 
     def _binding_disabled_reason(self, key):
         action = self._bindings[key]
+        if action == "switch_side" and len(self.sides) != 2:
+            return "当前只配置了单侧"
         if action == "none":
             return "未绑定"
         if key in {"lt", "rt"} and not self.config.use_triggers:
@@ -337,7 +343,13 @@ class LinkerGamepadTeleop(Teleoperator):
         elif action in {"next_subtask", "stop_recording", "mark_invalid", "rerecord_episode"}:
             self._events[action] = True
         elif self.config.control_hand:
-            if action in {"primitive_next", "primitive_previous"}:
+            if (
+                self.simulation_hand
+                and action in {"hand_close", "hand_open"}
+                and hand_model_for(self.config, side) == "o6"
+            ):
+                self._pending_primitive[side] = self.menu.id_of("fist" if action == "hand_close" else "open")
+            elif action in {"primitive_next", "primitive_previous"}:
                 self.menu.step(1 if action == "primitive_next" else -1)
             else:
                 name = (
@@ -383,6 +395,20 @@ class LinkerGamepadTeleop(Teleoperator):
             elif value >= 0.5 and key not in self._direction_down:
                 self._direction_down.add(key)
                 pressed.append(key)
+        switch_side = len(self.sides) == 2 and any(self._bindings[key] == "switch_side" for key in pressed)
+        # Never transfer a held clutch, trigger, or stick to the other arm.
+        if switch_side and all(
+            value <= 0.05
+            for key, value in values.items()
+            if self._bindings[key] not in {"none", "switch_side"}
+        ):
+            self._active_side = next(s for s in self.sides if s != side)
+            self._gripper[side] = self._progress[side] = -1.0
+            self._held_key = None
+            self._held_down.clear()
+            if self._motion is not None:
+                self._motion.reset()
+            return TeleopAction(sides=tuple(self.sides)).to_dict()
         held_down = {
             key
             for key, value in values.items()
@@ -444,7 +470,10 @@ class LinkerGamepadTeleop(Teleoperator):
             else 0.0
             for action in ("hand_open", "hand_close")
         )
-        if self.config.gripper_from_triggers:
+        if self.simulation_hand and hand_model_for(self.config, side) == "o6":
+            # LT/RT select an O6 pose once on the press edge; no prior primitive is needed.
+            self._progress[side] = -1.0
+        elif self.config.gripper_from_triggers:
             if rt > 0.05:
                 self._gripper[side] = rt
             elif lt > 0.05:
@@ -454,14 +483,18 @@ class LinkerGamepadTeleop(Teleoperator):
                 self._progress[side] = rt
             elif lt > 0.05:
                 self._progress[side] = max(0.0, 1.0 - lt)
-        ta = TeleopAction(sides=tuple(self.sides), engaged=engaged)
+        ta = TeleopAction(
+            sides=tuple(self.sides),
+            engaged=engaged,
+            engaged_sides={s: s == side and engaged for s in self.sides},
+        )
         if self._held_key is not None:
             ta.hold_primitive_id[side] = self.menu.id_of(self._bindings[self._held_key].split(":", 1)[1])
         ta.ee_delta[side] = delta
         for s in self.sides:
             ta.primitive_id[s] = self._pending_primitive[s] if self.config.control_hand else -1
-            ta.progress[s] = self._progress[s] if self.config.control_hand else -1.0
-            ta.gripper[s] = self._gripper[s] if self.config.control_hand else -1.0
+            ta.progress[s] = self._progress[s] if self.config.control_hand and s == side else -1.0
+            ta.gripper[s] = self._gripper[s] if self.config.control_hand and s == side else -1.0
             self._pending_primitive[s] = -1  # one-tick pulse
         self.logs["read_pos_dt_s"] = time.perf_counter() - t0
         return ta.to_dict()
@@ -474,6 +507,9 @@ class LinkerGamepadTeleop(Teleoperator):
     def status(self) -> dict[str, Any]:
         return {
             "active_side": self._active_side,
+            "simulation_hand": self.simulation_hand,
+            "require_clutch": self.config.require_clutch,
+            "switchable_sides": len(self.sides) == 2,
             "fine": self._fine,
             "speed_mode": self._speed_mode,
             "speed_scale": {"low": self.config.fine_scale, "medium": self.config.medium_scale, "high": 1.0}[

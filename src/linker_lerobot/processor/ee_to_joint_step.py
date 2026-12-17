@@ -9,7 +9,7 @@ deltas into a held target pose (clutch semantics via ``engaged``) and uses our
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
+from dataclasses import InitVar, dataclass, field
 
 import numpy as np
 
@@ -62,6 +62,7 @@ class EEDeltaToJointsStep(RobotActionProcessorStep):
     """
 
     arms: list[ArmIkSpec] = field(default_factory=list)
+    models: InitVar[dict | None] = field(default=None, kw_only=True)
     target_filter_alpha: float = 1.0
     hold_when_disengaged: bool = True
     _models: dict = field(default_factory=dict, init=False, repr=False)
@@ -77,9 +78,9 @@ class EEDeltaToJointsStep(RobotActionProcessorStep):
     _hold_pending_sides: set[str] = field(default_factory=set, init=False, repr=False)
     _hold_dispatch_sides: set[str] = field(default_factory=set, init=False, repr=False)
 
-    def __post_init__(self) -> None:
+    def __post_init__(self, models=None) -> None:
         for spec in self.arms:
-            model = RobotModel(
+            model = (models or {}).get(spec.side) or RobotModel(
                 spec.urdf_path,
                 spec.ee_frame,
                 spec.joint_names,

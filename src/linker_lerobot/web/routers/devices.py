@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import glob
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -70,7 +71,9 @@ def catalog():
             for n in names(TeleoperatorConfig)
             if n.startswith("linker_") or n in ("so101_leader", "so100_leader", "keyboard", "gamepad")
         ],
-        "cameras": [n for n in names(CameraConfig) if n in ("opencv", "intelrealsense", "ros2_image")],
+        "cameras": [
+            n for n in names(CameraConfig) if n in ("opencv", "intelrealsense", "ros2_image", "mujoco")
+        ],
     }
 
 
@@ -78,15 +81,10 @@ def catalog():
 def hand_model_capabilities(model: str, backend: str = "ros2_control_forward"):
     """Declared model/backend support only; live readiness comes from the Session."""
     from linker_lerobot.hands.capabilities import model_capabilities
-    from linker_lerobot.robots.config import LinkerHandCbConfig, MockHandConfig, Ros2ControlForwardHandConfig
+    from linker_lerobot.robots.config import HandConfig
 
-    classes = {
-        "mock": MockHandConfig,
-        "linkerhand_cb": LinkerHandCbConfig,
-        "ros2_control_forward": Ros2ControlForwardHandConfig,
-    }
     try:
-        return model_capabilities(model, classes[backend](model=model))
+        return model_capabilities(model, HandConfig.get_choice_class(backend)(model=model))
     except ImportError as exc:
         raise HTTPException(503, f"手势依赖不可用：{exc}") from exc
     except (ValueError, KeyError, NotImplementedError) as exc:
@@ -250,7 +248,10 @@ def list_presets():
 @router.get("/preset-policy")
 def preset_policy():
     try:
-        return load_policy(get_state().data.root).public()
+        result = load_policy(get_state().data.root).public()
+        if os.environ.get("LINKER_SIM_STATION") == "1":
+            result["preferred_template"] = "dual_o6_mujoco"
+        return result
     except PresetPolicyError as exc:
         raise HTTPException(503, str(exc)) from exc
 
@@ -353,18 +354,9 @@ def gamepad_mapping(
         items = builtin_catalog(model)
         if backend is not None:
             from linker_lerobot.hands.capabilities import model_capabilities
-            from linker_lerobot.robots.config import (
-                LinkerHandCbConfig,
-                MockHandConfig,
-                Ros2ControlForwardHandConfig,
-            )
+            from linker_lerobot.robots.config import HandConfig
 
-            classes = {
-                "mock": MockHandConfig,
-                "linkerhand_cb": LinkerHandCbConfig,
-                "ros2_control_forward": Ros2ControlForwardHandConfig,
-            }
-            cfg = classes[backend](model=model)
+            cfg = HandConfig.get_choice_class(backend)(model=model)
             if force is not None:
                 if backend == "mock":
                     cfg.simulate_force = force

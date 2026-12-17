@@ -61,6 +61,8 @@ class PI05Config(PreTrainedConfig):
 
     # Real-Time Chunking (RTC) configuration
     rtc_config: RTCConfig | None = None
+    # Omitted by legacy recipes, which select training RTC through the delay alone.
+    rtc_training_enabled: bool | None = None
     # Maximum clean action-prefix length sampled for training; zero preserves ordinary PI05.
     rtc_training_max_delay: int = 0
 
@@ -170,12 +172,18 @@ class PI05Config(PreTrainedConfig):
             raise ValueError("native_alignment requires compile_model=False and use_amp=False")
 
     def validate_rtc_training(self) -> None:
-        """Reject invalid delays before constructing or restoring model parameters."""
+        """Resolve the effective delay used by training and recorded in exported checkpoints."""
+        if self.rtc_training_enabled is not None and type(self.rtc_training_enabled) is not bool:
+            raise ValueError("rtc_training_enabled must be a boolean or None")
         if (
             type(self.rtc_training_max_delay) is not int
             or not 0 <= self.rtc_training_max_delay < self.chunk_size
         ):
             raise ValueError("rtc_training_max_delay must be an integer with 0 <= delay < chunk_size")
+        if self.rtc_training_enabled is True and self.rtc_training_max_delay == 0:
+            raise ValueError("rtc_training_enabled=true requires rtc_training_max_delay > 0")
+        if self.rtc_training_enabled is False:
+            self.rtc_training_max_delay = 0
 
     def validate_features(self) -> None:
         """Validate and set up input/output features."""

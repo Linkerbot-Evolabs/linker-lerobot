@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from copy import deepcopy
+from pathlib import Path
 
 from linker_lerobot.assets import ar507_right_tcp_urdf, mock_arm_urdf
 from linker_lerobot.data import Preset
@@ -133,6 +134,58 @@ _core_robot.description = "纯 Mock：软件右臂 + 合成相机，无机械手
 _core_robot.robot["hand"] = {"type": "none"}
 _core_robot.teleop["hand_model"] = None
 BUILTIN_PRESETS.append(_core_robot)
+
+
+def _simulation_preset() -> Preset:
+    from linker_lerobot.robots.dual_o6_scene import CAMERA_NAMES
+    from linker_lerobot.sim_workbench.config import WorkbenchConfig
+
+    repo = Path(__file__).resolve().parents[3]
+    config_path = Path(
+        os.environ.get("LINKER_SIM_CONFIG", repo / "configs/simulation/dual_o6_durian_in_box.toml")
+    )
+    # A hardware-only wheel may have no local scene assets. The path is editable in Setup.
+    config = WorkbenchConfig.read(config_path) if config_path.is_file() else None
+    urdf = str(config.urdf) if config else os.environ.get("LINKER_SIM_WORKCELL_URDF", "")
+    fps = config.fps if config else 30
+    robot = {
+        "type": "linker_arm_hand",
+        "side": "both",
+        "simulation": {
+            "urdf_path": urdf,
+            "scene": config.scene if config else "durian_in_box",
+            **({"workcell": str(config.workcell)} if config and config.workcell else {}),
+        },
+        "cameras": {
+            name: {
+                "type": "mujoco",
+                "source": name,
+                "width": config.width if config else 224,
+                "height": config.height if config else 224,
+                "fps": fps,
+            }
+            for name in CAMERA_NAMES
+        },
+    }
+    for side in ("right", "left"):
+        robot[f"{side}_arm"] = {"type": "mujoco"}
+        robot[f"{side}_hand"] = {"type": "mujoco", "model": "o6"}
+    return Preset(
+        name="dual_o6_mujoco",
+        description="MuJoCo · 双臂与 O6 双手 · 抓模拟榴莲入盒",
+        robot=robot,
+        teleop={
+            "type": "linker_keyboard",
+            "sides": ["right", "left"],
+            "hand_model": "o6",
+            "switchable_sides": True,
+            "require_clutch": True,
+        },
+        fps=fps,
+    )
+
+
+BUILTIN_PRESETS.append(_simulation_preset())
 
 
 def available_presets():

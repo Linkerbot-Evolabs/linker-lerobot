@@ -100,6 +100,36 @@ test('Pico input can be observed during a session while bridge controls stay loc
   } finally { stream.close() }
 })
 
+test('Pico wrist speed defaults follow the station and retain per-arm edits', async ({ page }) => {
+  await page.goto('/setup')
+  const device = page.getByLabel('遥操设备', { exact: true })
+  const config = page.getByRole('textbox', { name: '遥操 JSON' })
+  await page.getByLabel('采集环境').selectOption('simulation')
+  await page.getByRole('button', { name: /^dual_o6_mujoco / }).click()
+  await device.selectOption('linker_pico')
+  await page.getByText('高级 JSON', { exact: true }).click()
+  expect(JSON.parse(await config.inputValue())).toMatchObject({
+    transport: 'simservice_ws', linear_speed_m_s: .1, angular_speed_rad_s: 1.5,
+  })
+  const mapping = page.getByRole('link', { name: '自定义 Pico 按键与坐标方向 →' })
+  await mapping.click()
+  const left = page.getByLabel('左侧旋转速度上限 (rad/s)')
+  const right = page.getByLabel('右侧旋转速度上限 (rad/s)')
+  await expect(left).toHaveValue('1.5')
+  await expect(right).toHaveValue('1.5')
+  await right.fill('0.8')
+  await page.getByRole('button', { name: '应用并返回设备配置' }).click()
+  await mapping.click()
+  await expect(left).toHaveValue('1.5')
+  await expect(right).toHaveValue('0.8')
+  await page.getByRole('link', { name: '返回设备配置', exact: true }).click()
+  await page.getByLabel('采集环境').selectOption('station')
+  await page.getByRole('button', { name: /^mock_right_o6 / }).click()
+  await device.selectOption('linker_pico')
+  await page.getByText('高级 JSON', { exact: true }).click()
+  expect(JSON.parse(await config.inputValue())).toMatchObject({ linear_speed_m_s: .1, angular_speed_rad_s: .09 })
+})
+
 async function dualDraft(page: Page) {
   await page.goto('/setup')
   await page.getByRole('button', { name: /^mock_dual_o6_pico / }).click()

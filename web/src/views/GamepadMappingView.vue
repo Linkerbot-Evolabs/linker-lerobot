@@ -69,7 +69,12 @@ async function choose(id: string) {
   name.value = base.value.name
   const existing = base.value.teleop?.type === 'linker_gamepad' ? base.value.teleop
     : id === 'draft' ? activeDraft.value?.teleopByType?.linker_gamepad : null
-  const cfg = existing ?? { ...gamepadMotionDefaults, type: 'linker_gamepad', sides: [base.value.robot.side === 'left' ? 'left' : 'right'] }
+  const robot = base.value.robot
+  const sides = robot.simulation && robot.side === 'both' ? ['right', 'left'] : [robot.side === 'left' ? 'left' : 'right']
+  const cfg = existing ?? {
+    ...gamepadMotionDefaults, type: 'linker_gamepad', sides,
+    ...(sides.length === 2 ? { switchable_sides: true, input_bindings: { rs: 'switch_side' } } : {}),
+  }
   teleop.value = { control_arm: true, control_hand: true, use_triggers: true, enable_home: true,
     require_clutch: true, joystick_index: 0, deadzone: 0.12, fine_scale: 0.3, medium_scale: 0.6, initial_speed_mode: 'high', ...clone(cfg) }
   const side = teleop.value.sides?.[0] ?? 'right'
@@ -79,7 +84,10 @@ async function choose(id: string) {
     teleop.value.hand_model = model
   } else {
     delete teleop.value.hand_model
-    teleop.value.hand_models = { [side]: model }
+    teleop.value.hand_models = Object.fromEntries((teleop.value.sides as string[]).map(s => {
+      const handConfig = robot[`${s}_hand`] ?? robot.hand
+      return [s, handConfig?.type === 'none' ? null : handConfig?.model ?? cfg.hand_models?.[s] ?? null]
+    }))
   }
   bindings.value = { ...cfg.input_bindings }
   await loadMapping()
@@ -174,7 +182,7 @@ async function commit(save: boolean) {
 }
 function reset() {
   if (!catalog.value) return
-  bindings.value = { ...catalog.value.defaults }; message.value = '已恢复默认映射，保存后生效。'
+  bindings.value = { ...catalog.value.defaults, ...(teleop.value.switchable_sides ? { rs: 'switch_side' } : {}) }; message.value = '已恢复默认映射，保存后生效。'
 }
 </script>
 

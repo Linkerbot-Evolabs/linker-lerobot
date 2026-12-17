@@ -85,6 +85,12 @@ export function initialPreset(policy: PresetPolicy, saved: Preset[], builtin: Pr
   const remembered = rememberedPreset(policy)
   const match = (remembered?.source === 'builtin' ? builtin : saved).find(item => item.name === remembered?.name)
   if (match && remembered) return { preset: match, source: remembered.source }
+  if (policy.preferred_template) {
+    const station = saved.find(p => p.name === policy.preferred_template && p.robot.simulation) ?? saved.find(p => p.robot.simulation)
+    if (station) return { preset: station, source: 'saved' as const }
+    const template = builtin.find(p => p.name === policy.preferred_template)
+    if (template) return { preset: template, source: 'builtin' as const }
+  }
   return saved[0] ? { preset: saved[0], source: 'saved' as const }
     : builtin[0] ? { preset: builtin[0], source: 'builtin' as const } : null
 }

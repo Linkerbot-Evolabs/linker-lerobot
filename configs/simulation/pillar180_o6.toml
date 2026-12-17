@@ -1,0 +1,57 @@
+# Dual seven-axis arms on a 180 mm pillar, with O6 hands. All poses are in
+# metres and radians. The camera extrinsics are virtual views for simulation.
+[joints]
+left_arm = [
+  "left_ar5_joint1", "left_ar5_joint2", "left_ar5_joint3", "left_ar5_joint4",
+  "left_ar5_joint5", "left_ar5_joint6", "left_ar5_joint7",
+]
+right_arm = [
+  "right_ar5_joint1", "right_ar5_joint2", "right_ar5_joint3", "right_ar5_joint4",
+  "right_ar5_joint5", "right_ar5_joint6", "right_ar5_joint7",
+]
+
+[links]
+left_base = "arm_left_AR5_5_07L_W4C4A2_base"
+left_link1 = "AR5_5_07L_W4C4A2_link1"
+left_link2 = "AR5_5_07L_W4C4A2_link2"
+left_link3 = "AR5_5_07L_W4C4A2_link3"
+left_link4 = "AR5_5_07L_W4C4A2_link4"
+left_link5 = "AR5_5_07L_W4C4A2_link5"
+left_link6 = "AR5_5_07L_W4C4A2_link6"
+left_link7 = "AR5_5_07L_W4C4A2_link7"
+left_tcp = "arm_left_AR5_5_07L_flange"
+right_base = "arm_right_AR5_5_07R_W4C4A2_base"
+right_link1 = "AR5_5_07R_W4C4A2_link1"
+right_link2 = "AR5_5_07R_W4C4A2_link2"
+right_link3 = "AR5_5_07R_W4C4A2_link3"
+right_link4 = "AR5_5_07R_W4C4A2_link4"
+right_link5 = "AR5_5_07R_W4C4A2_link5"
+right_link6 = "AR5_5_07R_W4C4A2_link6"
+right_link7 = "AR5_5_07R_W4C4A2_link7"
+right_tcp = "arm_right_AR5_5_07R_flange"
+
+[home]
+left_arm = [0.01295, -0.74222, -0.14676, -1.38373, 1.49189, -0.20605, 0.13090]
+right_arm = [-0.01295, -0.74222, 0.14676, -1.38373, -1.49189, -0.20605, -0.13090]
+
+[actuators.left_arm]
+kp = 450.0
+
+[actuators.right_arm]
+kp = 450.0
+
+[cameras.base_0_rgb]
+parent = "work_base"
+pos = [0.09, -0.02, 0.27]
+xyaxes = [0, -1, 0, 0.92, 0, 0.392]
+resolution = [1920, 1200]
+focal = [1030, 1030]
+principal = [960, 600]
+
+[scene]
+table_collision = "col_worktable_surface"
+ball_xy = [0.30, -0.24]
+ball_grasp_offset = [-0.004, -0.004, -0.004]
+# Y compensation in metres for the station's rate-limited finger opening.
+station_durian_release_y = -0.010
+box_xy = [0.3425, -0.09]

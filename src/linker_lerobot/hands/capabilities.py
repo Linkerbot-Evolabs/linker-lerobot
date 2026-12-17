@@ -9,7 +9,7 @@ def feedback_capabilities(config) -> tuple[str, ...]:
     backend = config.type
     if backend == "none":
         return ()
-    if backend not in {"mock", "linkerhand_cb", "ros2_control_forward"}:
+    if backend not in {"mujoco", "mock", "linkerhand_cb", "ros2_control_forward"}:
         raise ValueError(f"Unknown hand backend {backend!r}")
     signals = ["position"]
     if (backend == "mock" and config.simulate_force) or (backend == "linkerhand_cb" and config.force_feature):

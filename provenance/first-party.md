@@ -1,5 +1,7 @@
 # First-party implementations and retained third-party notices
 
+## Linker LeRobot v0.3.0 release
+
 The recording, MCAP conversion, Pico bridge, hand hardware plugin, and camera
 integration in this repository are Linker implementations. They were developed
 for Linker hardware; the company's internal framework was used only as a
@@ -10,6 +12,13 @@ no internal framework package is imported or linked at runtime.
 The project owner provided this provenance statement. Detailed development
 records remain in the private release record; this file records the public
 attribution position.
+
+## MuJoCo Pico operator extension
+
+The simulation client and workbench use the `teleop_remote.v1` schema, generated
+Python binding and envelope helpers in `src/linker_lerobot/pico/teleop_remote/`.
+Session and neutral-input checks follow `SimService` commit `4bb8639a`.
+The device bridge continues to use the PXREAService protocol listed below.
 
 ## Retained third-party components
 

@@ -41,7 +41,7 @@ export interface RosTopics {
   details?: Record<string, { publishers: number; subscribers: number; recordable: boolean; error: string | null }>
 }
 export interface Preset { name: string; description: string; robot: Record<string, any>; teleop: Record<string, any> | null; fps: number; hand_mode?: string; primitive_speed?: number; recording?: RecordingSelection; include_images?: boolean }
-export interface PresetPolicy { data_root: string; default_preset: string | null; locked_presets: string[]; baseline_id: string | null }
+export interface PresetPolicy { preferred_template?: string; data_root: string; default_preset: string | null; locked_presets: string[]; baseline_id: string | null }
 export type VideoEncoder = 'auto' | 'libsvtav1' | 'av1_nvenc'
 export interface ConversionMetrics {
   phase: string; completed: number; total: number | null; unit: string; message: string
@@ -128,7 +128,7 @@ export const devicesApi = {
 }
 export const sessionApi = {
   controlExecution: (body: Record<string, unknown>) => api.post<import('@/utils/armExecution').ExecutionProbe>('/api/session/control-execution', body),
-  initialPose: (operation: 'save' | 'restore' | 'restore_both' | 'cancel' | 'resume', options: { side?: import('@/stores/session').InitialPoseSide; overwrite?: boolean; expected_session_id?: string; expected_operation_id?: string } = {}) => api.post<import('@/stores/session').InitialPoseStatus>('/api/session/initial-pose', { operation, ...options }),
+  initialPose: (operation: 'save' | 'restore' | 'restore_both' | 'cancel' | 'resume', options: { side?: import('@/stores/session').InitialPoseSide; instant?: boolean; overwrite?: boolean; expected_session_id?: string; expected_operation_id?: string } = {}) => api.post<import('@/stores/session').InitialPoseStatus>('/api/session/initial-pose', { operation, ...options }),
   selectTask: (task_id: string | null) => api.put('/api/session/task', { task_id }),
   armRecovery: (operation: string, side?: string, recovery_action?: string) => api.post<import('@/stores/session').Snapshot>('/api/session/arm/recovery', { operation, side, recovery_action }),
   configureRecording: (body: RecordingSelection) => api.put<RecordingPlan>('/api/session/recording', body),

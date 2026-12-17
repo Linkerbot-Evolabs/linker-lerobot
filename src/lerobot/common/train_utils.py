@@ -13,9 +13,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import errno
+import os
 import shutil
+from contextlib import contextmanager
 from pathlib import Path
 
+from filelock import FileLock
 from huggingface_hub import HfApi, snapshot_download
 from torch.optim import Optimizer
 from torch.optim.lr_scheduler import LRScheduler
@@ -101,6 +105,69 @@ def update_last_checkpoint(checkpoint_dir: Path) -> Path:
         last_checkpoint_dir.unlink()
     relative_target = checkpoint_dir.relative_to(checkpoint_dir.parent)
     last_checkpoint_dir.symlink_to(relative_target)
+
+
+@contextmanager
+def rolling_checkpoint(checkpoint_dir: Path):
+    """Publish a complete new last checkpoint, then reclaim only our previous backing directories."""
+    root = checkpoint_dir.parent
+    storage = root / ".rolling"
+    storage.mkdir(exist_ok=True, parents=True)
+    last = root / LAST_CHECKPOINT_LINK
+    destination = storage / checkpoint_dir.name
+    marker = ".rolling-checkpoint"
+    with FileLock(str(storage / "write.lock")):
+        current = last.resolve() if last.is_symlink() else None
+        if (
+            current is not None
+            and current.parent == storage.resolve()
+            and int(current.name) >= int(destination.name)
+        ):
+            raise ValueError(f"A later or equal checkpoint is already published at {last}")
+        # Also recover a never-published candidate or a superseded checkpoint after an interrupted save.
+        for entry in storage.iterdir():
+            if (
+                entry.name.isdecimal()
+                and not entry.is_symlink()
+                and (entry / marker).is_file()
+                and entry.resolve() != current
+            ):
+                shutil.rmtree(entry)
+        # A killed process must never leave an unmarked numeric directory that blocks retry.
+        staging = storage / "pending"
+        staging.mkdir(exist_ok=True)
+        (staging / marker).touch()
+        if destination.exists():
+            raise FileExistsError(f"Unmanaged checkpoint already exists at {destination}")
+        staging.rename(destination)
+        best_temp = storage / "best.tmp"
+        if best_temp.exists():
+            shutil.rmtree(best_temp)
+        try:
+            yield destination
+            # POSIX rename atomically switches readers from the complete old snapshot to the new one.
+            link = storage / "next"
+            link.unlink(missing_ok=True)
+            link.symlink_to(destination.relative_to(root))
+            link.replace(last)
+        except BaseException:
+            if last.resolve() != destination.resolve():
+                shutil.rmtree(destination)
+            if best_temp.exists():
+                shutil.rmtree(best_temp)
+            raise
+        if current is not None and current.parent == storage.resolve() and (current / marker).is_file():
+            shutil.rmtree(current)
+
+
+def link_or_copy_checkpoint_file(source: str, destination: str):
+    """Use immutable local weights in both exports without storing another copy."""
+    try:
+        os.link(source, destination)
+    except OSError as exc:
+        if exc.errno not in (errno.EXDEV, errno.EOPNOTSUPP, errno.EPERM, errno.EMLINK):
+            raise
+        shutil.copy2(source, destination)
 
 
 def recover_best_checkpoint(best_dir: Path) -> None:

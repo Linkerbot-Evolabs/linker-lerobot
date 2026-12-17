@@ -1,0 +1,17 @@
+# Calibrated replay for the default 30 Hz durian fixture. Coordinates are in world metres.
+# %%
+durian = np.array([0.30, -0.24, 0.809])
+grasp_point = durian + [0.015, 0, 0]
+box_rim_center = np.array([0.3425, -0.09, 0.8215])
+over_box = box_rim_center + [0.035, 0.005, 0.11]
+robot.goto(grasp_point + [0, 0, 0.12], grip="open")
+robot.goto(grasp_point + [0, 0, 0.04])
+robot.goto(grasp_point)
+robot.gripper("close")
+# %%
+robot.goto(grasp_point + [-0.01677077, -0.00577012, 0.13120582])
+robot.goto(over_box)
+robot.goto(over_box - [0, 0, 0.11])
+robot.gripper("open")
+robot.goto(over_box + [0, 0, 0.04])
+robot.wait(60)

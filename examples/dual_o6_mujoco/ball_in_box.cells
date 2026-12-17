@@ -1,0 +1,17 @@
+# Fast-RUA sandbox cells for checking the default 30 Hz fixture without model weights.
+# The fixed pickup position and release point are expressed in world metres.
+# %%
+ball = np.array([0.30, -0.24, 0.803308]) + [-0.004, -0.004, -0.004]
+box_rim_center = np.array([0.3425, -0.09, 0.8215])
+release_point = box_rim_center + [0.04, 0, 0.10]
+robot.goto(ball + [0, 0, 0.12], grip="open")
+robot.goto(ball + [0, 0, 0.04])
+robot.goto(ball)
+robot.gripper("close")
+# %%
+robot.goto(ball + [-0.01677077, -0.00577012, 0.13120582])
+robot.goto(release_point)
+robot.goto(release_point - [0, 0, 0.115])
+robot.gripper("open")
+robot.goto(release_point + [0, 0, 0.04])
+robot.wait(60)
